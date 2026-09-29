@@ -1,0 +1,50 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table customer {
+  customer_id integer [not null]
+  customer_name varchar
+  created_at timestamp
+}
+
+Table users {
+  id integer [primary key]
+  username varchar
+  role varchar
+  created_at timestamp
+}
+
+Table contract {
+  id integer [primary key]
+  title varchar
+  body text [note: 'Content of the post']
+  user_id integer [not null]
+  status varchar
+  created_at timestamp
+}
+
+//Ref user_posts: esimerkki.user_id ?> users.id // many-to-one
+
+//Ref: users.id <? customer.customer_id
+
+//Ref: users.id <? customer.customer_name
+
+
+
+Records users(id, username, role) {
+  0, 'Alica', 'admin'
+  1, 'Bob', 'admin'
+  2, 'Candice', 'visitor'
+  3, 'David', 'visitor'
+}
+
+Records customer(customer_id, customer_name, created_at) {
+  1, 'kuusakoski', '2026-01-01'
+  3, 'Noppa Pages', '2026-02-28'
+}
+
+Records contract(id, title, user_id) {
+  0, 'Welcome to the forum!', 0
+  1, 'Guidelines', 1
+  2, 'Hello all!', 3
+}
