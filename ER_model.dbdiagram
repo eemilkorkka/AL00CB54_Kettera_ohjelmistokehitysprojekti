@@ -8,88 +8,27 @@
     "relationshipMode": "All",
     "tablePositions": [
       {
-        "name": "customer",
-        "schemaName": "public",
-        "x": 392.856101845119,
-        "y": 339.72624055985784
-      },
-      {
         "name": "users",
         "schemaName": "public",
-        "x": -25.83764838945962,
-        "y": 18.942413457057654
+        "x": 51.0005346725639,
+        "y": 24.000033396687883
+      },
+      {
+        "name": "customer",
+        "schemaName": "public",
+        "x": 51.0005346725639,
+        "y": 234.00003339668788
       },
       {
         "name": "contract",
         "schemaName": "public",
-        "x": 392.856101845119,
-        "y": 18.942413457057654
+        "x": 323.7700659225639,
+        "y": 234.00003339668788
       }
     ],
     "tableGroupCollapseStates": [],
     "stickyNoteLayouts": [],
-    "referencePaths": [
-      {
-        "firstFieldNames": [
-          "user_id"
-        ],
-        "firstTableName": "posts",
-        "firstSchemaName": "public",
-        "firstRelation": "0..*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "users",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "users",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "customer_id"
-        ],
-        "secondTableName": "customer",
-        "secondSchemaName": "public",
-        "secondRelation": "0..*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "users",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "customer_name"
-        ],
-        "secondTableName": "customer",
-        "secondSchemaName": "public",
-        "secondRelation": "0..*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "user_id"
-        ],
-        "firstTableName": "esimerkki",
-        "firstSchemaName": "public",
-        "firstRelation": "0..*",
-        "secondFieldNames": [
-          "id"
-        ],
-        "secondTableName": "users",
-        "secondSchemaName": "public",
-        "secondRelation": "1",
-        "checkPoints": []
-      }
-    ]
+    "referencePaths": []
   },
   "views": {}
 }

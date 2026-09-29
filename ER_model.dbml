@@ -7,10 +7,16 @@ Table customer {
   created_at timestamp
 }
 
+ENUM role {
+  admin
+  internal_user
+  external_user
+}
+
 Table users {
   id integer [primary key]
   username varchar
-  role varchar
+  role role
   created_at timestamp
 }
 
@@ -34,8 +40,8 @@ Table contract {
 Records users(id, username, role) {
   0, 'Alica', 'admin'
   1, 'Bob', 'admin'
-  2, 'Candice', 'visitor'
-  3, 'David', 'visitor'
+  2, 'Candice', 'external_user'
+  3, 'David', 'internal_user'
 }
 
 Records customer(customer_id, customer_name, created_at) {
