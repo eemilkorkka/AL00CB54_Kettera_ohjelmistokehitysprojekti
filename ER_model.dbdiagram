@@ -24,6 +24,12 @@
         "schemaName": "public",
         "x": 323.7700659225639,
         "y": 234.00003339668788
+      },
+      {
+        "name": "comment",
+        "schemaName": "public",
+        "x": 51.0005346725639,
+        "y": 508.00003339668785
       }
     ],
     "tableGroupCollapseStates": [],
