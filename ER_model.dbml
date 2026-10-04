@@ -38,12 +38,9 @@ Table comment {
   created_at timestamp
 }
 
-//Ref user_posts: esimerkki.user_id ?> users.id // many-to-one
+Ref: comment.user_id > users.id // many-to-one: kommentteja voi olla useampia, mutta kommentti kuuluu aina yhdelle käyttäjälle.
 
-//Ref: users.id <? customer.customer_id
-
-//Ref: users.id <? customer.customer_name
-
+Ref: comment.contract_id > contract.id // many-to-one: sopimuksessa voi olla useampia kommentteja, mutta kommentti kuuluu aina yhdelle sopimukselle.
 
 
 Records users(id, username, role) {
