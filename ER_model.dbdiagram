@@ -14,22 +14,28 @@
         "y": 24.000033396687883
       },
       {
-        "name": "customer",
-        "schemaName": "public",
-        "x": 22.743093366528022,
-        "y": 254.64976997718867
-      },
-      {
         "name": "contract",
         "schemaName": "public",
-        "x": 457.4494997934259,
-        "y": 270.9521935933736
+        "x": 559.3979609891027,
+        "y": 89.64892763285985
       },
       {
         "name": "comment",
         "schemaName": "public",
-        "x": 51.0005346725639,
-        "y": 508.00003339668785
+        "x": -138.18677438404885,
+        "y": 374.95454358784787
+      },
+      {
+        "name": "contract_invitations",
+        "schemaName": "public",
+        "x": -81.082653137582,
+        "y": 640.4886696522799
+      },
+      {
+        "name": "contract_block",
+        "schemaName": "public",
+        "x": 489.9064589988451,
+        "y": 479.4308889630816
       }
     ],
     "tableGroupCollapseStates": [],
@@ -78,6 +84,111 @@
         "secondTableName": "users",
         "secondSchemaName": "public",
         "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "contract_id"
+        ],
+        "firstTableName": "contract_invitations",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "contract",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "contract_id"
+        ],
+        "firstTableName": "contract_invitations",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "user_id"
+        ],
+        "secondTableName": "contract_invitations",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "user_id"
+        ],
+        "firstTableName": "contract_invitations",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "id"
+        ],
+        "secondTableName": "users",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "block_id"
+        ],
+        "firstTableName": "contract_block",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "block_id"
+        ],
+        "secondTableName": "contract_vuokralainen",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "block_id"
+        ],
+        "firstTableName": "contract_block",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "block_id"
+        ],
+        "secondTableName": "contract_vuokranantaja",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "block_id"
+        ],
+        "firstTableName": "contract_block",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "block_id"
+        ],
+        "secondTableName": "muut_ehdot",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "contract",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "contract_id"
+        ],
+        "secondTableName": "contract_block",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
         "checkPoints": []
       }
     ]
