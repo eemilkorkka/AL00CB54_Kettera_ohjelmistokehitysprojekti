@@ -6,6 +6,7 @@ ENUM user_type {
   external
 }
 
+// Adminit ovat aina sisäisiä käyttäjä, mutta member ja stakeholder voivat olla joko sisäisiä tai ulkoisia käyttäjiä.
 ENUM user_role {
   admin
   member
@@ -76,8 +77,8 @@ Ref: contract.id <> contract_block.contract_id
 Records users(id, username, role) {
   0, 'Alica', 'admin'
   1, 'Bob', 'admin'
-  2, 'Candice', 'external_user'
-  3, 'David', 'internal_user'
+  2, 'Candice', 'stakeholder'
+  3, 'David', 'member'
 }
 
 Records contract(id, title, user_id) {
