@@ -5,7 +5,6 @@ CREATE TABLE `users` (
   `role` ENUM('admin', 'member', 'stakeholder') NOT NULL,
   `type` ENUM('internal', 'external') NOT NULL DEFAULT 'internal',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
 );
 
 CREATE TABLE `contract` (
