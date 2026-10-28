@@ -1,4 +1,6 @@
-CREATE TABLE `users` (
+CREATE DATABASE sopimus_db;
+
+CREATE TABLE IF NOT EXISTS `users` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `username` VARCHAR(255) NOT NULL,
   `password` VARCHAR(255) NOT NULL,
@@ -7,7 +9,7 @@ CREATE TABLE `users` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 );
 
-CREATE TABLE `contract` (
+CREATE TABLE IF NOT EXISTS `contract` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the post',
@@ -17,7 +19,7 @@ CREATE TABLE `contract` (
   FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 );
 
-CREATE TABLE `contract_block` (
+CREATE TABLE IF NOT EXISTS `contract_block` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `contract_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
@@ -26,7 +28,7 @@ CREATE TABLE `contract_block` (
   FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`)
 );
 
-CREATE TABLE `contract_invitations` (
+CREATE TABLE IF NOT EXISTS `contract_invitations` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `contract_id` INT NOT NULL,
   `user_id` INT NOT NULL,
@@ -36,7 +38,7 @@ CREATE TABLE `contract_invitations` (
   FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 );
 
-CREATE TABLE `comment` (
+CREATE TABLE IF NOT EXISTS `comment` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `body` TEXT COMMENT 'Content of the comment',
   `user_id` INT NOT NULL,
