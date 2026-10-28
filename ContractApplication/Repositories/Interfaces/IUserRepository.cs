@@ -9,7 +9,7 @@ namespace ContractApplication.Repositories.Interfaces
 {
     interface IUserRepository
     {
-        IEnumerable<User> GetAll();
+        List<User> GetAll();
         User FindByUsername(string username);
         User FindById(int id);
         void Create(User user);

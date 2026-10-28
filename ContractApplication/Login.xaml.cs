@@ -31,7 +31,13 @@ namespace ContractApplication
 
         private void loginButton_Click(object sender, RoutedEventArgs e)
         {
-            authController.Login(username.Text, password.Password);
+            var result = authController.Login(username.Text, password.Password);
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
         }
     }
 }

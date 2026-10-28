@@ -18,26 +18,24 @@ namespace ContractApplication.Controllers
             userRepository = new UserRepository();
         }
 
-        public void Login(string username, string password)
+        public Result Login(string username, string password)
         {
             User user = userRepository.FindByUsername(username);
 
             if (user == null)
             {
-                MessageBox.Show("Virheelliset käyttäjätiedot!", "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
+                return new Result(false, "Virheelliset käyttäjätiedot!");
             }
 
 
             if (!BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
             {
-                MessageBox.Show("Virheelliset käyttäjätiedot!", "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
+                return new Result(false, "Virheelliset käyttäjätiedot!");
             }
 
-            MessageBox.Show("Kirjautuminen onnistui!");
-
             // Luo sessio, ohjaa käyttäjä kotisivulle.
+
+            return new Result(true);
         }
 
         public void Logout()

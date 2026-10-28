@@ -57,7 +57,7 @@ namespace ContractApplication.Repositories
             return null;
         }
 
-        public IEnumerable<User> GetAll()
+        public List<User> GetAll()
         {
             throw new NotImplementedException();
         }
