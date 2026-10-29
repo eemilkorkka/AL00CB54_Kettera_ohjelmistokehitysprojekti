@@ -21,14 +21,8 @@ namespace ContractApplication.Controllers
         public Result Login(string username, string password)
         {
             User user = userRepository.FindByUsername(username);
-
-            if (user == null)
-            {
-                return new Result(false, "Virheelliset käyttäjätiedot!");
-            }
-
-
-            if (!BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
+                
+            if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
             {
                 return new Result(false, "Virheelliset käyttäjätiedot!");
             }

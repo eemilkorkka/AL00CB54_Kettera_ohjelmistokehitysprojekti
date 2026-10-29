@@ -3,6 +3,7 @@ using ContractApplication.Repositories.Interfaces;
 using MySqlConnector;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -14,6 +15,15 @@ namespace ContractApplication.Repositories
 {
     class UserRepository : IUserRepository
     {
+        /*
+            Repository luokka, joka sisältää varsinaiset CRUD operaatiot (CREATE, READ, UPDATE, DELETE) users taululle. Toimii ikään kuin Modelin ja Controllerin välissä.
+            Tällöin itse Controllerin koodi pysyy siistinä, sillä sielä voidaan kutsua esim. Create() tai FindById() metodeja ilman, että tietokanta logiikkaa tarvitsisi
+            kirjoittaa Controller luokkaan.
+        
+            Controlleri voi keskittyä käyttäjän antaman syötteen validointiin ja käyttäjän siirtämiseen ikkunasta toiseen, 
+            esim. sisäänkirjautumisen jälkeen => ohjaa käyttäjä kotinäytölle.
+        */
+
         private Database database;
 
         public UserRepository()
