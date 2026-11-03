@@ -11,7 +11,7 @@ namespace ContractApplication.Controllers
 {
     internal class AuthController
     {
-        UserRepository userRepository;
+        private UserRepository userRepository;
 
         public AuthController()
         {
@@ -21,13 +21,17 @@ namespace ContractApplication.Controllers
         public Result Login(string username, string password)
         {
             User user = userRepository.FindByUsername(username);
-                
+
             if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
             {
                 return new Result(false, "Virheelliset käyttäjätiedot!");
             }
 
             // Luo sessio, ohjaa käyttäjä kotisivulle.
+
+            Session.Initialize(user);
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
 
             return new Result(true);
         }
