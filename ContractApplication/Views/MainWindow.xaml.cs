@@ -19,6 +19,14 @@ namespace ContractApplication
         public MainWindow()
         {
             InitializeComponent();
+
+            var list = new List<Models.Contract>
+            {
+                new Models.Contract { Id = 1, Title = "Vuokrasopimus - Luhtikatu 4H", Customer = "Pekka Niska", Status = "Luonnos", Updated = DateTime.Now },
+                new Models.Contract { Id = 2, Title = "Liikehuoneisto - Kauppakatu 3", Customer = "Sepon suksi ja saha Oy", Status = "Odottaa", Updated = DateTime.Now.AddDays(-1) },
+                new Models.Contract { Id = 3, Title = "Vuokrasopimus - Kauppakatu 5", Customer = "Kirsi Vaanikka", Status = "Hyväksytty", Updated = DateTime.Now.AddDays(-2) }
+            };
+            contractList.ItemsSource = list;
         }
     }
 }
