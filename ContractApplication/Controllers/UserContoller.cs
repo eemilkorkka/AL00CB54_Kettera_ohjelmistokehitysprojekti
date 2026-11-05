@@ -1,0 +1,47 @@
+﻿using ContractApplication.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ContractApplication.Models;
+using BCrypt.Net;
+
+namespace ContractApplication.Controllers
+{
+    internal class UserContoller
+    {
+        private UserRepository userRepository;
+
+        public UserContoller()
+        {
+            userRepository = new UserRepository();
+        }
+
+        public Result CreateNewUser(string firstName, string lastName, string email, string username, string password, string role, string type)
+        {
+            try
+            {
+                if (userRepository.FindByUsername(username) != null && userRepository.FindByEmail(email) != null)
+                    return new Result(false, "Tämä käyttäjä on jo olemassa.");
+
+                if (email != string.Empty && !email.Contains("@"))
+                    return new Result(false, "Virheellinen sähköpostiosoite.");
+
+                if (password.Length < 12)
+                    return new Result(false, "Salasanan tulee olla vähintään 12 merkkiä pitkä.");
+
+                if (role == "Admin" && type == "External")
+                    return new Result(false, "Admin ei voi olla tyyppiä External.");
+
+                string passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
+                userRepository.Create(firstName, lastName, email, username, passwordHash, role, type);
+
+                return new Result(true);
+            } catch (Exception ex)
+            {
+                return new Result(false, "Käyttäjätiliä ei pystytty luomaan.");
+            }
+        }
+    }
+}

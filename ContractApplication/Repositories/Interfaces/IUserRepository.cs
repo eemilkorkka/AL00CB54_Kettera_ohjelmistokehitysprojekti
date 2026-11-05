@@ -11,7 +11,8 @@ namespace ContractApplication.Repositories.Interfaces
     {
         List<User> GetAll();
         User FindByUsername(string username);
+        User FindByEmail(string email);
         User FindById(int id);
-        void Create(User user);
+        void Create(string firstName, string lastName, string email, string username, string passwordHash, string role, string type);
     }
 }

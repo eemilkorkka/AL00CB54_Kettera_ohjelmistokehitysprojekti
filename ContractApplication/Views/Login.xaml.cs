@@ -38,6 +38,8 @@ namespace ContractApplication
                 MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
+            this.Close();
         }
     }
 }

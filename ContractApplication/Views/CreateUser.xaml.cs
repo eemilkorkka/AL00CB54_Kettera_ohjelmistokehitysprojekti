@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ContractApplication.Controllers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +20,32 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class CreateUser : Window
     {
+        private UserContoller userContoller;
+
         public CreateUser()
         {
             InitializeComponent();
+
+            userContoller = new UserContoller();
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            var result = userContoller.CreateNewUser(
+                firstName.Text, 
+                lastName.Text, 
+                email.Text, 
+                username.Text, 
+                password.Password,
+               ((ComboBoxItem)role.SelectedItem).Content.ToString(),
+               ((ComboBoxItem)type.SelectedItem).Content.ToString()
+            );
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
         }
     }
 }
