@@ -31,9 +31,17 @@ namespace ContractApplication.Repositories
             database = new Database();
         }
 
-        public void Create(User user)
+        public void Create(string firstName, string lastName, string email, string username, string passwordHash, string role, string type)
         {
-            throw new NotImplementedException();
+            try
+            {
+                string[] fields = { "firstName", "lastName", "email", "username", "password", "role", "type" };
+                object[] values = { firstName, lastName, email, username, passwordHash, role, type };
+                database.Insert("users", fields, values);
+            } catch (Exception ex) 
+            {
+                throw;
+            }
         }
 
         public User FindById(int id)
@@ -52,14 +60,47 @@ namespace ContractApplication.Repositories
                 while (reader.Read())
                 {
                     int id = reader.GetInt32(0);
-                    string _username = reader.GetString(1);
-                    string passwordHash = reader.GetString(2);
-                    Enum.TryParse(reader.GetString(3), out User.RoleEnum role);
-                    Enum.TryParse(reader.GetString(4), out User.UserType type);
+                    string firstName = reader.GetString(1);
+                    string lastName = reader.GetString(2);
+                    string email = reader.IsDBNull(3) ? "" : reader.GetString(3); 
+                    string _username = reader.GetString(4);
+                    string passwordHash = reader.GetString(5);
+                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
+                    Enum.TryParse(reader.GetString(7), out User.UserType type);
 
-                    return new User(id, _username, passwordHash, role, type);
+                    return new User(id, firstName, lastName, email, _username, passwordHash, role, type);
                 }
             } finally 
+            {
+                reader?.Dispose();
+            }
+
+            return null;
+        }
+
+        public User FindByEmail(string email)
+        {
+            MySqlDataReader reader = database.SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
+                new WhereCondition("email", "=", email)
+            });
+
+            try
+            {
+                while (reader.Read())
+                {
+                    int id = reader.GetInt32(0);
+                    string firstName = reader.GetString(1);
+                    string lastName = reader.GetString(2);
+                    string _email = reader.IsDBNull(3) ? "" : reader.GetString(3);
+                    string _username = reader.GetString(4);
+                    string passwordHash = reader.GetString(5);
+                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
+                    Enum.TryParse(reader.GetString(7), out User.UserType type);
+
+                    return new User(id, firstName, lastName, _email, _username, passwordHash, role, type);
+                }
+            }
+            finally
             {
                 reader?.Dispose();
             }
