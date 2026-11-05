@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Models
 {
-    class User
+    public class User
     {
         public enum RoleEnum
         {
