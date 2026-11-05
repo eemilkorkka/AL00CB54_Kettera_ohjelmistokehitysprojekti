@@ -20,18 +20,18 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class CreateUser : Window
     {
-        private UserContoller userContoller;
+        private UserController userController;
 
         public CreateUser()
         {
             InitializeComponent();
 
-            userContoller = new UserContoller();
+            userController = new UserController();
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            var result = userContoller.CreateNewUser(
+            var result = userController.CreateNewUser(
                 firstName.Text, 
                 lastName.Text, 
                 email.Text, 

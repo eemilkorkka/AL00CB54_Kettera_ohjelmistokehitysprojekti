@@ -9,11 +9,11 @@ using BCrypt.Net;
 
 namespace ContractApplication.Controllers
 {
-    internal class UserContoller
+    internal class UserController
     {
         private UserRepository userRepository;
 
-        public UserContoller()
+        public UserController()
         {
             userRepository = new UserRepository();
         }
