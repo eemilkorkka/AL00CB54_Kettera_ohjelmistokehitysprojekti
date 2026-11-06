@@ -6,32 +6,28 @@
         xmlns:local="clr-namespace:ContractApplication.Views"
         mc:Ignorable="d"
         Title="Hyväskyntätilanne" Height="450" Width="800">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="39*"/>
-            <ColumnDefinition Width="27*"/>
-            <ColumnDefinition Width="46*"/>
-            <ColumnDefinition Width="47*"/>
-            <ColumnDefinition Width="641*"/>
-        </Grid.ColumnDefinitions>
-        <Rectangle HorizontalAlignment="Left" Height="54" Stroke="Black" VerticalAlignment="Top" Width="800" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="130" Margin="31,87,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="24" Margin="31,87,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="36" Margin="31,111,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="36" Margin="31,147,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="34" Margin="31,183,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Rectangle HorizontalAlignment="Left" Height="81" Margin="31,236,0,0" Stroke="Black" VerticalAlignment="Top" Width="738" Grid.ColumnSpan="5"/>
-        <Button Content="Kutsu vuokralainen" HorizontalAlignment="Left" Height="31" Margin="5,276,0,0" VerticalAlignment="Top" Width="121" Grid.ColumnSpan="4" Grid.Column="1"/>
-        <Label Content="Hyväksymisvastuulliset" HorizontalAlignment="Left" Height="24" Margin="5,87,0,0" VerticalAlignment="Top" Width="133" Grid.ColumnSpan="4" Grid.Column="1"/>
-        <TextBlock Grid.ColumnSpan="5" HorizontalAlignment="Left" Height="29" Margin="10,10,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="218"><Run Language="fi-fi" Text="Hyväksyntä - Koivukatu 12 A 4"/></TextBlock>
-        <TextBox Grid.Column="1" Grid.ColumnSpan="3" Height="26" Margin="0,116,0,0" TextWrapping="Wrap" Text="Liisa Virtanen&#xD;&#xA;Vuokraus" VerticalAlignment="Top" TextChanged="TextBox_TextChanged" HorizontalAlignment="Left" Width="120"/>
-        <TextBox Grid.Column="1" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="26" Margin="0,152,0,0" TextWrapping="Wrap" Text="Pekka Laine&#xD;&#xA;Talous" VerticalAlignment="Top" Width="120"/>
-        <TextBox Grid.Column="1" Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="29" Margin="0,188,0,0" TextWrapping="Wrap" Text="Jari Mäkinen&#xD;&#xA;Lakiasiat" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged_1"/>
-        <TextBox Grid.Column="1" Grid.ColumnSpan="4" HorizontalAlignment="Left" Height="35" Margin="0,236,0,0" TextWrapping="Wrap" Text="Vuokralaisen kutsuminen&#xD;&#xA;Sopimuksen voi lähettää vuokralaiselle vasta kun KAIKKI hyväksymisvastuulliset ovat hyväksyneet sen. Odottaa vielä: Jari Mäkinen." VerticalAlignment="Top" Width="464"/>
-        <TextBox Grid.Column="4" HorizontalAlignment="Left" Height="29" Margin="427,10,0,0" TextWrapping="Wrap" Text="Matti Meikäläinen - Sisäinen käyttäjä" VerticalAlignment="Top" Width="204"/>
-        <TextBox Grid.Column="4" HorizontalAlignment="Left" Height="26" Margin="344,116,0,0" TextWrapping="Wrap" Text="Hyväksytty 25.10.2026 klo 14:20" VerticalAlignment="Top" Width="266" TextChanged="TextBox_TextChanged_2"/>
-        <TextBox Grid.Column="4" HorizontalAlignment="Left" Height="26" Margin="344,152,0,0" TextWrapping="Wrap" Text="Hyväksytty 26.10.2026 klo 09:05" VerticalAlignment="Top" Width="266" TextChanged="TextBox_TextChanged_2"/>
-        <TextBox Grid.Column="4" HorizontalAlignment="Left" Height="26" Margin="344,188,0,0" TextWrapping="Wrap" Text="Odottaa hyväksyntää" VerticalAlignment="Top" Width="266" TextChanged="TextBox_TextChanged_2"/>
-
+    <Grid Margin="0,0,0,-6">
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Center" Height="46" VerticalAlignment="Top" Width="801">
+            <Label Content="Hyväksyntä - Koivukatu 12 A 4" HorizontalAlignment="Left" Height="38" Margin="9,10,0,0" VerticalAlignment="Top" Width="274" FontWeight="Bold"/>
+        </Border>
+        <Label Content="Matti Meikäläinen - Sisäinen käyttäjä" HorizontalAlignment="Left" Height="34" Margin="580,12,0,0" VerticalAlignment="Top" Width="210"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="164" Margin="33,75,0,0" VerticalAlignment="Top" Width="730"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="24" Margin="33,75,0,0" VerticalAlignment="Top" Width="730"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="46" Margin="33,99,0,0" VerticalAlignment="Top" Width="730">
+            <StackPanel/>
+        </Border>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="46" Margin="33,145,0,0" VerticalAlignment="Top" Width="730"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="48" Margin="33,191,0,0" VerticalAlignment="Top" Width="730"/>
+        <Label Content="Hyväksymisvastuulliset" HorizontalAlignment="Left" Margin="33,73,0,0" VerticalAlignment="Top"/>
+        <Label Content="Liisa Virtanen&#xD;&#xA;Vuokraus" HorizontalAlignment="Left" Height="36" Margin="33,104,0,0" VerticalAlignment="Top" Width="173" FontSize="9"/>
+        <Label Content="Pekka Laine&#xD;&#xA;Talous" HorizontalAlignment="Left" Height="41" Margin="33,150,0,0" VerticalAlignment="Top" Width="157" FontSize="9"/>
+        <Label Content="Jari Mäkinen&#xD;&#xA;Lakiasiat" HorizontalAlignment="Left" Height="38" Margin="33,196,0,0" VerticalAlignment="Top" Width="121" FontSize="9"/>
+        <Label Content="Hyväksytty 25.10.2026 klo 14:20" HorizontalAlignment="Left" Height="36" Margin="565,109,0,0" VerticalAlignment="Top" Width="198" HorizontalContentAlignment="Right"/>
+        <Label Content="Hyväksytty 26.10.2026 klo 09:05" HorizontalAlignment="Left" Height="36" Margin="565,153,0,0" VerticalAlignment="Top" Width="198" HorizontalContentAlignment="Right"/>
+        <Label Content="Odottaa hyväksyntää" HorizontalAlignment="Left" Height="36" Margin="565,0,0,0" VerticalAlignment="Center" Width="198" HorizontalContentAlignment="Right"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="65" Margin="33,253,0,0" VerticalAlignment="Top" Width="730"/>
+        <Label Content="Vuokralaisen kutsuminen" HorizontalAlignment="Left" Height="25" Margin="50,253,0,0" VerticalAlignment="Top" Width="131" FontSize="9" FontWeight="Bold"/>
+        <Label Content="Sopimuksen voi lähettää vuokralaiselle vasta kun KAIKKI hyväksymisvastuulliset ovat hyväksyneet sen. Odottaa vielä: Jari Mäkinen." HorizontalAlignment="Left" Height="23" Margin="50,271,0,0" VerticalAlignment="Top" Width="652" FontSize="9"/>
+        <Button Content="Kutsu vuokralainen" HorizontalAlignment="Left" Height="19" Margin="50,294,0,0" VerticalAlignment="Top" Width="140"/>
     </Grid>
 </Window>

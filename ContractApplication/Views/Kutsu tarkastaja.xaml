@@ -6,7 +6,47 @@
         xmlns:local="clr-namespace:ContractApplication"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
+    <Grid Height="450" VerticalAlignment="Top">
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Center" Height="51" VerticalAlignment="Top" Width="800">
+            <Label Content="Kutsu tarkastajat - Koivukatu 12 A 4" HorizontalAlignment="Left" Height="30" Margin="9,0,0,0" VerticalAlignment="Center" Width="209" FontWeight="Bold"/>
+        </Border>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="170" Margin="27,91,0,0" VerticalAlignment="Top" Width="740">
+            <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Center" Height="39" Margin="0,94,0,0" VerticalAlignment="Top" Width="740">
+                <StackPanel>
+                    <Label Content="Jari Mäkinen&#xD;&#xA;Lakiasiat" FontSize="9"/>
+                </StackPanel>
+            </Border>
+        </Border>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="26" Margin="27,284,0,0" VerticalAlignment="Top" Width="740">
+            <Label Content="Vain sopimuksen luoja ja kutsutut sisäiset käyttäjät voivat lukea, kommentoida ja muokata sopimusta." Margin="0,0,0,-1"/>
+        </Border>
+        <Button Content="Lähetä kutsut" HorizontalAlignment="Left" Height="31" Margin="27,352,0,0" VerticalAlignment="Top" Width="89" Click="Button_Click" FontWeight="Bold"/>
+        <Button Content="Peruuta" HorizontalAlignment="Left" Height="31" Margin="121,352,0,0" VerticalAlignment="Top" Width="89" Click="Button_Click_1" FontWeight="Bold"/>
+        <Label Content="Valitse sisäiset käyttäjät jotka saavat lukea ja kommentoida. Merkitse hyväksymisvastuulliset erikseen." HorizontalAlignment="Left" Height="30" Margin="27,56,0,0" VerticalAlignment="Top" Width="549"/>
+        <Label Content="Sisäiset käyttäjät" HorizontalAlignment="Left" Height="26" Margin="27,91,0,0" VerticalAlignment="Top" Width="734"/>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="32" Margin="27,117,0,0" VerticalAlignment="Top" Width="740">
+            <StackPanel>
+                <Label Content="Liisa Virtanen&#xD;&#xA;Vuokraus" FontSize="9"/>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="38" Margin="27,149,0,0" VerticalAlignment="Top" Width="740">
+            <StackPanel Margin="1,-1,-1,1">
+                <Label Content="Pekka Laine&#xD;&#xA;Talous" FontSize="9" Height="35"/>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="36" VerticalAlignment="Top" Width="740" Margin="27,225,0,0">
+            <StackPanel>
+                <Label Content="Sari Hakala&#xD;&#xA;Vuokraus" FontSize="9"/>
+            </StackPanel>
+        </Border>
+        <Label Content="Matti Meikäläinen - Sisäinen käyttäjä" HorizontalAlignment="Left" Height="30" Margin="581,10,0,0" VerticalAlignment="Top" Width="209"/>
+        <CheckBox Content="Tarkastaja" HorizontalAlignment="Left" Height="16" Margin="588,125,0,0" VerticalAlignment="Top" Width="77"/>
+        <CheckBox Content="Hyväksyjä" HorizontalAlignment="Left" Height="16" Margin="670,125,0,0" VerticalAlignment="Top" Width="77" Checked="CheckBox_Checked"/>
+        <CheckBox Content="Tarkastaja" HorizontalAlignment="Left" Height="16" Margin="588,160,0,0" VerticalAlignment="Top" Width="77"/>
+        <CheckBox Content="Tarkastaja" HorizontalAlignment="Left" Height="16" Margin="588,196,0,0" VerticalAlignment="Top" Width="77"/>
+        <CheckBox Content="Tarkastaja" HorizontalAlignment="Left" Height="16" Margin="588,235,0,0" VerticalAlignment="Top" Width="77"/>
+        <CheckBox Content="Hyväksyjä" HorizontalAlignment="Left" Height="16" Margin="670,160,0,0" VerticalAlignment="Top" Width="77" Checked="CheckBox_Checked"/>
+        <CheckBox Content="Hyväksyjä" HorizontalAlignment="Left" Height="16" Margin="670,196,0,0" VerticalAlignment="Top" Width="77" Checked="CheckBox_Checked"/>
+        <CheckBox Content="Hyväksyjä" HorizontalAlignment="Left" Height="16" Margin="670,235,0,0" VerticalAlignment="Top" Width="77" Checked="CheckBox_Checked"/>
     </Grid>
 </Window>
