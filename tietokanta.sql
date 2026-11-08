@@ -1,5 +1,6 @@
 CREATE DATABASE sopimus_db;
 USE sopimus_db;
+DROP DATABASE sopimus_db;
 
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -23,13 +24,21 @@ CREATE TABLE IF NOT EXISTS `contract` (
   CONSTRAINT fk_contract_user FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 );
 
+CREATE TABLE IF NOT EXISTS `contract_block_category` (
+  `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS `contract_block` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `contract_id` INT NOT NULL,
+  `category_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the block',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`)
+  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`),
+  CONSTRAINT fk_contract_block_category FOREIGN KEY (`category_id`) REFERENCES `contract_block_category` (`id`)
 );
 
 CREATE TABLE IF NOT EXISTS `contract_invitations` (
