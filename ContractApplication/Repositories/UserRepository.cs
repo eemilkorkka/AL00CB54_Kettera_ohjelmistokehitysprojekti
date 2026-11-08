@@ -24,20 +24,13 @@ namespace ContractApplication.Repositories
             esim. sisäänkirjautumisen jälkeen => ohjaa käyttäjä kotinäytölle.
         */
 
-        private Database database;
-
-        public UserRepository()
-        {
-            database = new Database();
-        }
-
         public void Create(string firstName, string lastName, string email, string username, string passwordHash, string role, string type)
         {
             try
             {
                 string[] fields = { "firstName", "lastName", "email", "username", "password", "role", "type" };
                 object[] values = { firstName, lastName, email, username, passwordHash, role, type };
-                database.Insert("users", fields, values);
+                Database.GetDatabase().Insert("users", fields, values);
             } catch (Exception ex) 
             {
                 throw;
@@ -51,7 +44,7 @@ namespace ContractApplication.Repositories
 
         public User FindByUsername(string username)
         {
-            MySqlDataReader reader = database.SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
+            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
                 new WhereCondition("username", "=", username)
             });
 
@@ -80,7 +73,7 @@ namespace ContractApplication.Repositories
 
         public User FindByEmail(string email)
         {
-            MySqlDataReader reader = database.SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
+            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
                 new WhereCondition("email", "=", email)
             });
 
