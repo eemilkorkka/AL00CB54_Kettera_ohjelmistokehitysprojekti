@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using ContractApplication.Models;
 using BCrypt.Net;
+using System.Diagnostics;
+using System.Windows;
 
 namespace ContractApplication.Controllers
 {
@@ -22,8 +24,8 @@ namespace ContractApplication.Controllers
         {
             try
             {
-                if (userRepository.FindByUsername(username) != null && userRepository.FindByEmail(email) != null)
-                    return new Result(false, "Tämä käyttäjä on jo olemassa.");
+                //if (userRepository.FindByUsername(username) != null && userRepository.FindByEmail(email) != null)
+                //    return new Result(false, "Tämä käyttäjä on jo olemassa.");
 
                 if (email != string.Empty && !email.Contains("@"))
                     return new Result(false, "Virheellinen sähköpostiosoite.");
@@ -38,8 +40,10 @@ namespace ContractApplication.Controllers
                 userRepository.Create(firstName, lastName, email, username, passwordHash, role, type);
 
                 return new Result(true);
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
+                MessageBox.Show(ex.Message);
                 return new Result(false, "Käyttäjätiliä ei pystytty luomaan.");
             }
         }
