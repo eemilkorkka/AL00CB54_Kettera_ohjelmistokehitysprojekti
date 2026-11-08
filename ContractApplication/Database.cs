@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -167,6 +168,11 @@ namespace ContractApplication
             }
         }
 
+        //public MySqlDataReader SelectJoin(string table, string[] fields, List<JoinClause> joinClauses)
+        //{
+
+        //}
+
         public void UpdateWhere(string table, string[] fields, object[] values, List<WhereCondition> conditions)
         {
             string whereClause = ConstructWhereClause(conditions);
@@ -195,6 +201,36 @@ namespace ContractApplication
                             string currentField = fields[i];
                             cmd.Parameters.AddWithValue(currentField, values[i]);
                         }
+
+                        for (int i = 0; i < conditions.Count; i++)
+                        {
+                            cmd.Parameters.AddWithValue($"@value{i}", conditions[i].Value);
+                        }
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        public void DeleteWhere(string table, List<WhereCondition> conditions)
+        {
+            string whereClause = ConstructWhereClause(conditions);
+            string sql = $"DELETE FROM {table}";
+
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(builder.ConnectionString))
+                {
+                    conn.Open();
+
+                    using (var cmd = conn.CreateCommand())
+                    {
+                        cmd.CommandText = $"{sql} {whereClause}";
 
                         for (int i = 0; i < conditions.Count; i++)
                         {
