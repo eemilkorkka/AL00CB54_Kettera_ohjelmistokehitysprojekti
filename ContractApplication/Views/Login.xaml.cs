@@ -1,4 +1,5 @@
 ﻿using ContractApplication.Controllers;
+using ContractApplication.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+
 
 namespace ContractApplication
 {
@@ -31,15 +33,19 @@ namespace ContractApplication
 
         private void loginButton_Click(object sender, RoutedEventArgs e)
         {
-            var result = authController.Login(username.Text, password.Password);
+            //var result = authController.Login(username.Text, password.Password);
 
-            if (!result.Success)
-            {
-                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            //if (!result.Success)
+            //{
+            //    MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+            //    return;
+            //}
 
-            this.Close();
+            //this.Close();
+
+            UserRepository repo = new UserRepository();
+            var user = repo.FindByUsername("test_admin");
+            MessageBox.Show(user.FirstName);
         }
     }
 }

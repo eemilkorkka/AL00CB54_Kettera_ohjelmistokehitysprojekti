@@ -32,10 +32,10 @@ namespace ContractApplication.Views
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             var result = userController.CreateNewUser(
-                firstName.Text, 
-                lastName.Text, 
-                email.Text, 
-                username.Text, 
+                firstName.Text,
+                lastName.Text,
+                email.Text,
+                username.Text,
                 password.Password,
                ((ComboBoxItem)role.SelectedItem).Content.ToString(),
                ((ComboBoxItem)type.SelectedItem).Content.ToString()

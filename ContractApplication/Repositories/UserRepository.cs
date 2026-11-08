@@ -1,6 +1,7 @@
 ﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
 using MySqlConnector;
+using SqlKata.Execution;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -10,10 +11,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using static ContractApplication.Models.User;
 
 namespace ContractApplication.Repositories
 {
-    class UserRepository : IUserRepository
+    class UserRepository
     {
         /*
             Repository luokka, joka sisältää varsinaiset CRUD operaatiot (CREATE, READ, UPDATE, DELETE) users taululle. Toimii ikään kuin Modelin ja Controllerin välissä.
@@ -28,9 +30,17 @@ namespace ContractApplication.Repositories
         {
             try
             {
-                string[] fields = { "firstName", "lastName", "email", "username", "password", "role", "type" };
-                object[] values = { firstName, lastName, email, username, passwordHash, role, type };
-                Database.GetDatabase().Insert("users", fields, values);
+                Database.Instance.Query("users").Insert(new
+                {
+                    firstName,
+                    lastName,
+                    email,
+                    username,
+                    password = passwordHash,
+                    role,
+                    type
+                });
+
             } catch (Exception ex) 
             {
                 throw;
@@ -44,61 +54,44 @@ namespace ContractApplication.Repositories
 
         public User FindByUsername(string username)
         {
-            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
-                new WhereCondition("username", "=", username)
-            });
+            var row = Database.Instance.Query("users")
+            .Where("username", username)
+            .FirstOrDefault();
 
-            try
-            {
-                while (reader.Read())
-                {
-                    int id = reader.GetInt32(0);
-                    string firstName = reader.GetString(1);
-                    string lastName = reader.GetString(2);
-                    string email = reader.IsDBNull(3) ? "" : reader.GetString(3); 
-                    string _username = reader.GetString(4);
-                    string passwordHash = reader.GetString(5);
-                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
-                    Enum.TryParse(reader.GetString(7), out User.UserType type);
+            if (row == null)
+                return null;
 
-                    return new User(id, firstName, lastName, email, _username, passwordHash, role, type);
-                }
-            } finally 
-            {
-                reader?.Dispose();
-            }
-
-            return null;
+            return new User(
+                row.id,
+                row.firstName,
+                row.lastName,
+                row.email,                               
+                row.username,
+                row.password,
+                Enum.Parse<RoleEnum>(row.role),
+                Enum.Parse<UserType>(row.type)
+            );
         }
 
         public User FindByEmail(string email)
         {
-            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
-                new WhereCondition("email", "=", email)
-            });
+            var row = Database.Instance.Query("users")
+            .Where("email", email)
+            .FirstOrDefault();
 
-            try
-            {
-                while (reader.Read())
-                {
-                    int id = reader.GetInt32(0);
-                    string firstName = reader.GetString(1);
-                    string lastName = reader.GetString(2);
-                    string _email = reader.IsDBNull(3) ? "" : reader.GetString(3);
-                    string _username = reader.GetString(4);
-                    string passwordHash = reader.GetString(5);
-                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
-                    Enum.TryParse(reader.GetString(7), out User.UserType type);
+            if (row == null)
+                return null;
 
-                    return new User(id, firstName, lastName, _email, _username, passwordHash, role, type);
-                }
-            }
-            finally
-            {
-                reader?.Dispose();
-            }
-
-            return null;
+            return new User(
+                row.id,
+                row.firstName,
+                row.lastName,
+                row.email,
+                row.username,
+                row.password,
+                Enum.Parse<RoleEnum>(row.role),
+                Enum.Parse<UserType>(row.type)
+            );
         }
 
         public List<User> GetAll()
