@@ -3,7 +3,10 @@ USE sopimus_db;
 
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-  `username` VARCHAR(255) NOT NULL,
+  `firstName` VARCHAR(255) NOT NULL,
+  `lastName` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255),
+  `username` VARCHAR(255) UNIQUE NOT NULL,
   `password` VARCHAR(60) NOT NULL,
   `role` ENUM('Admin', 'Member', 'Stakeholder') NOT NULL,
   `type` ENUM('Internal', 'External') NOT NULL DEFAULT 'internal',
@@ -51,5 +54,5 @@ CREATE TABLE IF NOT EXISTS `comment` (
 
 -- Luodaan testi käyttäjä, jonka käyttäjänimi on test_admin ja salasana on admin123. Raakatekstin sijaan salasanat kirjataan hash-arvoina, jotka generoidaan
 -- Bcrypt algoritmia käyttäen
-INSERT INTO users (username, password, role, type) VALUES ("test_admin", "$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW", "admin", "internal");
+INSERT INTO users (firstName, lastName, username, password, role, type) VALUES ("Matti", "Meikäläinen", "test_admin", "$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW", "admin", "internal");
 

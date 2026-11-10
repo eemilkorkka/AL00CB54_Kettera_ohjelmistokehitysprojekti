@@ -38,23 +38,32 @@ namespace ContractApplication
                 new WhereCondition("employeeNumber", "=", 1002)
             };
 
-            database.UpdateWhere("employees", new string[] { "firstName", "lastName" }, new string[] { "John", "Doe" }, whereConditions); 
+            Database.GetDatabase().UpdateWhere("employees", new string[] { "firstName", "lastName" }, new string[] { "John", "Doe" }, whereConditions); 
 
             kääntyy SQL kieleksi: UPDATE employees SET firstName = "John", lastName = "Doe" WHERE employeeNumber = 1002;
         */
 
         private MySqlConnectionStringBuilder builder;
+        private static Database database;
 
-        public Database()
+        private Database()
         {
             builder = new MySqlConnectionStringBuilder
             {
                 Server = "localhost",
                 UserID = "root",
-                Database = "contractApp",
+                Database = "sopimus_db",
                 Password = "",
                 Port = 3306,
             };
+        }
+
+        public static Database GetDatabase()
+        {
+            if (database == null)
+                database = new Database();
+
+            return database;
         }
 
         public void Insert(string table, string[] fields, object[] values)

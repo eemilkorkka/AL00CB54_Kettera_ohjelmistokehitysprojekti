@@ -1,7 +1,16 @@
 ﻿using System;
+using System.Text;
 using System.Collections.Generic;
 using System.Windows;
 using ContractApplication.Models;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
 
 namespace ContractApplication
 {
@@ -32,6 +41,7 @@ namespace ContractApplication
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Uusi sopimus -näkymä tulee tähän.");
+
         }
     }
 }
