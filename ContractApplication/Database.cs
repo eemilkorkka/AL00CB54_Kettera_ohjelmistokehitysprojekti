@@ -24,11 +24,11 @@ namespace ContractApplication
         {
             _connectionString = new MySqlConnectionStringBuilder
             {
-                Server = "172.27.47.183",
+                Server = "localhost",
                 UserID = "root",
                 Database = "sopimus_db",
                 Password = "",
-                Port = 3307,
+                Port = 3306,
             }.ConnectionString;
         }
 
