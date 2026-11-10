@@ -12,7 +12,7 @@ namespace ContractApplication.Repositories.Interfaces
         List<Category> GetAll();
         Category? FindByName(string username);
         Category? FindById(int id);
-        void Create(string name);
+        Category Create(string name);
         void Delete(int id);
         void Update(int id);
     }

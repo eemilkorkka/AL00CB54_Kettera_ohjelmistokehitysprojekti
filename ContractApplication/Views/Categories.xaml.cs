@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
+using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Repositories;
 
@@ -15,6 +16,7 @@ namespace ContractApplication.Views
     {
         public ObservableCollection<Category> CategoryItems { get; }
         private CategoryRepository categoryRepo;
+        private CategoryController categoryController;
 
         public Categories()
         {
@@ -22,30 +24,47 @@ namespace ContractApplication.Views
             DataContext = this;
             
             CategoryItems = new ObservableCollection<Category>();
-            categoryRepo = new CategoryRepository();
+            categoryController = new CategoryController();
             
             PopulateCategoriesCollection();
         }
 
         private void PopulateCategoriesCollection()
         {
-            try
-            {
-                var categories = categoryRepo.GetAll();
+            var result = categoryController.GetAllCategoriesWithBlockCount();
 
-                if (categories != null)
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (result != null && result is Result<List<Category>> resultWithData)
+            {
+                foreach (var category in resultWithData.Data)
                 {
-                    foreach (var category in categories)
-                    {
-                        category.CreatedAt = category.CreatedAt.Date;
-                        CategoryItems.Add(category);
-                    }
+                    category.CreatedAt = category.CreatedAt.Date;
+                    CategoryItems.Add(category);
                 }
             }
-            catch (Exception ex)
+        }
+
+        private void CreateCategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            var result = categoryController.CreateNewCategory(newCategory.Text);
+
+            if (!result.Success)
             {
-                Debug.WriteLine(ex.Message);
-                MessageBox.Show("Tapahtui virhe kategorioita hakiessa!", "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (result is Result<Category> resultWithData)
+            {
+                var category = resultWithData.Data;
+                if (category == null) return;
+
+                CategoryItems.Add(category);
             }
         }
     }
