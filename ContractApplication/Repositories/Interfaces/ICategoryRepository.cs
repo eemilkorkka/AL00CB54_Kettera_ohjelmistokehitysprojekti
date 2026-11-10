@@ -10,8 +10,8 @@ namespace ContractApplication.Repositories.Interfaces
     interface ICategoryRepository
     {
         List<Category> GetAll();
-        Category FindByName(string username);
-        Category FindById(int id);
+        Category? FindByName(string username);
+        Category? FindById(int id);
         void Create(string name);
         void Delete(int id);
         void Update(int id);

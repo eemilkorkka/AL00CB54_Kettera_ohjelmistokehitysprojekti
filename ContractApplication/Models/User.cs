@@ -30,6 +30,8 @@ namespace ContractApplication.Models
         public RoleEnum Role { get; set; }
         public UserType Type { get; set; }
 
+        public User() { }
+
         public User(int id, string firstName, string lastName, string email, string username, string passwordHash, RoleEnum role, UserType type)
         {
             Id = id;
