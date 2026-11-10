@@ -1,80 +1,45 @@
-﻿//using ContractApplication.Models;
-//using ContractApplication.Repositories.Interfaces;
-//using MySqlConnector;
+﻿using ContractApplication.Models;
+using ContractApplication.Repositories.Interfaces;
+using MySqlConnector;
+using SqlKata.Execution;
+using System.Xml.Linq;
 
-//namespace ContractApplication.Repositories
-//{
-//    class CategoryRepository : ICategoryRepository
-//    {
-//        public void Create(string name)
-//        {
-//            try
-//            {
-//                Database.GetDatabase().Insert("contract_block_category", new string[] { "name" }, new object[] { name });
-//            }
-//            catch
-//            {
-//                throw;
-//            }
-//        }
+namespace ContractApplication.Repositories
+{
+    class CategoryRepository : ICategoryRepository
+    {
+        public void Create(string name)
+        {
+            Database.Instance.Query("contract_block_category").Insert(new
+            {
+                name
+            });
+        }
 
-//        public void Delete(int id)
-//        {
-//            try
-//            {
-//                Database.GetDatabase().DeleteWhere("contract_block_category", new List<WhereCondition>
-//                {
-//                    new WhereCondition("id", "=", id)
-//                });
-//            }
-//            catch
-//            {
-//                throw;
-//            }
-//        }
+        public void Delete(int id)
+        {
+            Database.Instance.Query("contract_block_category").Where("id", "=", id).AsDelete();
+        }
 
-//        public Category FindById(int id)
-//        {
-//            throw new NotImplementedException();
-//        }
+        public Category? FindById(int id)
+        {
+            throw new NotImplementedException();
+        }
 
-//        public Category FindByName(string username)
-//        {
-//            throw new NotImplementedException();
-//        }
+        public Category? FindByName(string username)
+        {
+            throw new NotImplementedException();
+        }
 
-//        public List<Category> GetAll()
-//        {
-//            List<Category> categories = new List<Category>();   
-//            MySqlDataReader reader = Database.GetDatabase().SelectAll("contract_block_category");
+        public List<Category> GetAll()
+        {
+            var categories = Database.Instance.Query("contract_block_category").Get<Category>();
+            return categories.ToList();
+        }
 
-//            try
-//            {
-//                while (reader.Read())
-//                {
-//                    int id = reader.GetInt32(0);
-//                    string name = reader.GetString(1);
-//                    DateTime createdAt = reader.GetDateTime(2);
-
-//                    categories.Add(new Category(id, name, createdAt));
-//                    reader.NextResult();
-//                }
-//            }
-//            catch
-//            {
-//                throw;
-//            }
-//            finally
-//            {
-//                reader?.Dispose();
-//            }
-
-//            return categories;
-//        }
-
-//        public void Update(int id)
-//        {
-//            throw new NotImplementedException();
-//        }
-//    }
-//}
+        public void Update(int id)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

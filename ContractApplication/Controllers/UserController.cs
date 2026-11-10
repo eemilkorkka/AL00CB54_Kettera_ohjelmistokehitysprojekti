@@ -24,8 +24,8 @@ namespace ContractApplication.Controllers
         {
             try
             {
-                //if (userRepository.FindByUsername(username) != null && userRepository.FindByEmail(email) != null)
-                //    return new Result(false, "Tämä käyttäjä on jo olemassa.");
+                if (userRepository.FindByUsername(username) != null && userRepository.FindByEmail(email) != null)
+                    return new Result(false, "Tämä käyttäjä on jo olemassa.");
 
                 if (email != string.Empty && !email.Contains("@"))
                     return new Result(false, "Virheellinen sähköpostiosoite.");
