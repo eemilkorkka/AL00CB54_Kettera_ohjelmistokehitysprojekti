@@ -97,12 +97,13 @@
 
                                             <Label Content="{Binding Name}" />
                                             <Label Grid.Column="1" Content="{Binding BlockCount}" />
-                                            <Label Grid.Column="2"
-                                       Content="{Binding CreatedAt, StringFormat=d.M.yyyy}" />
+                                            <Label Grid.Column="2" ContentStringFormat="dd.MM.yyyy"
+                                       Content="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" />
 
                                             <StackPanel Grid.Column="3" Orientation="Horizontal">
-                                                <Button Content="Nimeä uudelleen" />
-                                                <Button Content="Poista" />
+                                                <Button Content="Nimeä uudelleen" Background="Transparent" BorderThickness="0" />
+                                                <Label Content="·" />
+                                                <Button Content="Poista" Background="Transparent" BorderThickness="0" />
                                             </StackPanel>
                                         </Grid>
                                     </Border>
@@ -110,8 +111,10 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
+
                 </Grid>
             </Border>
+            <Label Grid.Row="2" Grid.ColumnSpan="2" Margin="0 10 0 0" Content="Kategoriaa ei voi poistaa, jos siinä on palikoita." Foreground="#8C8F94" />
         </Grid>
     </Grid>
 </Window>

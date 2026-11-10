@@ -1,5 +1,6 @@
 ﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
+using ContractApplication.Views;
 using MySqlConnector;
 using SqlKata.Execution;
 using System.Xml.Linq;
@@ -33,8 +34,15 @@ namespace ContractApplication.Repositories
 
         public List<Category> GetAll()
         {
-            var categories = Database.Instance.Query("contract_block_category").Get<Category>();
-            return categories.ToList();
+            var categories = Database.Instance.Query("contract_block_category as c")
+                .Select("c.id", "c.name", "c.created_at as CreatedAt")
+                .SelectRaw("COUNT(b.id) AS blockCount")
+                .LeftJoin("contract_block as b", "b.category_id", "c.id")
+                .GroupBy("c.id")
+                .Get<Category>()
+                .ToList();
+
+            return categories;
         }
 
         public void Update(int id)
