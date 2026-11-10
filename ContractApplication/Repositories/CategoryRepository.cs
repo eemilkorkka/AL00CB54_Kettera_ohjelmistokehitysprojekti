@@ -9,12 +9,17 @@ namespace ContractApplication.Repositories
 {
     class CategoryRepository : ICategoryRepository
     {
-        public void Create(string name)
+        public Category Create(string name)
         {
-            Database.Instance.Query("contract_block_category").Insert(new
+            int id = Database.Instance.Query("contract_block_category").InsertGetId<int>(new
             {
                 name
             });
+
+            return Database.Instance.Query("contract_block_category")
+                .Select("id", "name", "created_at as CreatedAt")
+                .Where("id", id)
+                .FirstOrDefault<Category>();
         }
 
         public void Delete(int id)
