@@ -103,7 +103,7 @@
                                             <StackPanel Grid.Column="3" Orientation="Horizontal">
                                                 <Button Content="Nimeä uudelleen" Background="Transparent" BorderThickness="0" />
                                                 <Label Content="·" />
-                                                <Button Content="Poista" Background="Transparent" BorderThickness="0" />
+                                                <Button Name="DeleteCategoryButton" Content="Poista" Click="DeleteCategoryButton_Click" Background="Transparent" BorderThickness="0" />
                                             </StackPanel>
                                         </Grid>
                                     </Border>

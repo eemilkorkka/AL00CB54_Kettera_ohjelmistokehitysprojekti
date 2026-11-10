@@ -3,6 +3,7 @@ using ContractApplication.Repositories.Interfaces;
 using ContractApplication.Views;
 using MySqlConnector;
 using SqlKata.Execution;
+using System.Windows;
 using System.Xml.Linq;
 
 namespace ContractApplication.Repositories
@@ -24,12 +25,18 @@ namespace ContractApplication.Repositories
 
         public void Delete(int id)
         {
-            Database.Instance.Query("contract_block_category").Where("id", "=", id).AsDelete();
+            Database.Instance.Query("contract_block_category").Where("id", id).Delete();
         }
 
         public Category? FindById(int id)
         {
-            throw new NotImplementedException();
+            return Database.Instance.Query("contract_block_category as c")
+                .Select("c.id", "c.name", "c.created_at as CreatedAt")
+                .SelectRaw("COUNT(b.id) AS blockCount")
+                .LeftJoin("contract_block as b", "b.category_id", "c.id")
+                .Where("c.id", id)
+                .GroupBy("c.id")
+                .FirstOrDefault<Category>();
         }
 
         public Category? FindByName(string username)
