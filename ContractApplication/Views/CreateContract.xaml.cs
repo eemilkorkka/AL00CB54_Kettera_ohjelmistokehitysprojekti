@@ -44,5 +44,31 @@ namespace ContractApplication.Views
         {
 
         }
+
+
+        private void AddBlock_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void MoveUp_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void MoveDown_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void EditPart_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void RemovePart_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
