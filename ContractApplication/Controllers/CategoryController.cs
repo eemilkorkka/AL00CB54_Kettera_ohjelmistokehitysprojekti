@@ -47,5 +47,32 @@ namespace ContractApplication.Controllers
                 return new Result(false, "Tapahtui virhe kategorioita hakiessa!");
             }
         }
+
+        public Result DeleteCategory(int id)
+        {
+            try
+            {
+                var category = categoryRepo.FindById(id);
+
+                if (category == null)
+                    return new Result(false, "Kategoriaa ei löytynyt.");
+
+                if (category.BlockCount > 0)
+                    return new Result(false, "Kategoriassa on palikoita, joten sitä ei voi poistaa!");
+
+                categoryRepo.Delete(id);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe kategoriaa poistaessa!");
+            }
+        }
+
+        public Result UpdateCategory(int id)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

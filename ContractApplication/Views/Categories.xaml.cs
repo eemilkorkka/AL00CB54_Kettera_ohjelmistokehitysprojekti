@@ -1,10 +1,11 @@
-﻿using System;
+﻿using ContractApplication.Controllers;
+using ContractApplication.Models;
+using ContractApplication.Repositories;
+using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
-using ContractApplication.Controllers;
-using ContractApplication.Models;
-using ContractApplication.Repositories;
+using System.Windows.Controls;
 
 namespace ContractApplication.Views
 {
@@ -66,6 +67,22 @@ namespace ContractApplication.Views
 
                 CategoryItems.Add(category);
             }
+        }
+
+        private void DeleteCategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = (Button)sender;
+            Category category = (Category)button.DataContext;
+
+            var result = categoryController.DeleteCategory(category.Id);
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            CategoryItems.Remove(category);
         }
     }
 }
