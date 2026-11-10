@@ -23,7 +23,7 @@ namespace ContractApplication.Controllers
     {
         public T? Data { get; set; }
 
-        public Result(T data, bool success, string message) : base(success, message)
+        public Result(T data, bool success) : base(success)
         {
             Data = data;
         }
