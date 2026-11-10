@@ -24,5 +24,25 @@ namespace ContractApplication.Views
         {
             InitializeComponent();
         }
+
+        private void Preview_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void InviteReviewers_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void NewBlock_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void SaveDraft_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

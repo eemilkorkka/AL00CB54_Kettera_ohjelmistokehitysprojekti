@@ -51,7 +51,7 @@ namespace ContractApplication
             {
                 Server = "localhost",
                 UserID = "root",
-                Database = "",
+                Database = "contractApp",
                 Password = "",
                 Port = 3306,
             };
