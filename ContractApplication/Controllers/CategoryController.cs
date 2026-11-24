@@ -70,9 +70,24 @@ namespace ContractApplication.Controllers
             }
         }
 
-        public Result UpdateCategory(int id)
+        public Result UpdateCategory(int id, string newName)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var category = categoryRepo.FindById(id);
+
+                if (category == null)
+                    return new Result(false, "Kategoriaa ei löytynyt.");
+
+                categoryRepo.Update(id, newName);
+                return new Result(true);
+
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe kategorian uudelleen nimeämisessä!");
+            }
         }
     }
 }

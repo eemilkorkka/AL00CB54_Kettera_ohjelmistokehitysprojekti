@@ -84,5 +84,17 @@ namespace ContractApplication.Views
 
             CategoryItems.Remove(category);
         }
+
+        private void RenameCategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = (Button)sender;
+            Category category = (Category)button.DataContext;
+            RenameCategory renameCategoryWindow = new RenameCategory(category.Id);
+
+            renameCategoryWindow.ShowDialog();
+
+            CategoryItems.Clear();
+            PopulateCategoriesCollection();
+        }
     }
 }
