@@ -57,9 +57,12 @@ namespace ContractApplication.Repositories
             return categories;
         }
 
-        public void Update(int id)
+        public void Update(int id, string newName)
         {
-            throw new NotImplementedException();
+            Database.Instance.Query("contract_block_category").Where("id", id).Update(new
+            {
+                name = newName
+            });
         }
     }
 }

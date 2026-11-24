@@ -14,6 +14,6 @@ namespace ContractApplication.Repositories.Interfaces
         Category? FindById(int id);
         Category Create(string name);
         void Delete(int id);
-        void Update(int id);
+        void Update(int id, string newName);
     }
 }

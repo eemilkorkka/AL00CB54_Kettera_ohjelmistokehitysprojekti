@@ -101,7 +101,7 @@
                                        Content="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" />
 
                                             <StackPanel Grid.Column="3" Orientation="Horizontal">
-                                                <Button Content="Nimeä uudelleen" Background="Transparent" BorderThickness="0" />
+                                                <Button Content="Nimeä uudelleen" Background="Transparent" BorderThickness="0" Click="RenameCategoryButton_Click" />
                                                 <Label Content="·" />
                                                 <Button Name="DeleteCategoryButton" Content="Poista" Click="DeleteCategoryButton_Click" Background="Transparent" BorderThickness="0" />
                                             </StackPanel>

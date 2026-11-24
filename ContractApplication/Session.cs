@@ -16,8 +16,8 @@ namespace ContractApplication
         public static string LastName { get; private set; }
         public static string Email { get; private set; }
         public static string Username { get; private set; }
-        public static User.RoleEnum Role { get; private set; }
-        public static User.UserType Type { get; private set; }
+        public static Role Role { get; private set; }
+        public static UserType Type { get; private set; }
 
         public static void Initialize(User user)
         {
