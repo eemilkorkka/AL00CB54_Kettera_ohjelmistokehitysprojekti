@@ -1,5 +1,6 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Repositories;
+using ContractApplication.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,12 +24,15 @@ namespace ContractApplication
     public partial class LoginWindow : Window
     {
         private AuthController authController;
+        private ContractRepository contractRepository;
 
         public LoginWindow()
         {
             InitializeComponent();
 
             authController = new AuthController();
+            contractRepository = new ContractRepository();
+            var contract = contractRepository.FindById(1);
         }
 
         private void loginButton_Click(object sender, RoutedEventArgs e)

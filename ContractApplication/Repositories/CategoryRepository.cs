@@ -18,7 +18,7 @@ namespace ContractApplication.Repositories
             });
 
             return Database.Instance.Query("contract_block_category")
-                .Select("id", "name", "created_at as CreatedAt")
+                .Select("id", "name", "createdAt")
                 .Where("id", id)
                 .FirstOrDefault<Category>();
         }
@@ -31,9 +31,9 @@ namespace ContractApplication.Repositories
         public Category? FindById(int id)
         {
             return Database.Instance.Query("contract_block_category as c")
-                .Select("c.id", "c.name", "c.created_at as CreatedAt")
+                .Select("c.id", "c.name", "c.createdAt")
                 .SelectRaw("COUNT(b.id) AS blockCount")
-                .LeftJoin("contract_block as b", "b.category_id", "c.id")
+                .LeftJoin("contract_block as b", "b.categoryId", "c.id")
                 .Where("c.id", id)
                 .GroupBy("c.id")
                 .FirstOrDefault<Category>();
@@ -47,9 +47,9 @@ namespace ContractApplication.Repositories
         public List<Category> GetAll()
         {
             var categories = Database.Instance.Query("contract_block_category as c")
-                .Select("c.id", "c.name", "c.created_at as CreatedAt")
+                .Select("c.id", "c.name", "c.createdAt")
                 .SelectRaw("COUNT(b.id) AS blockCount")
-                .LeftJoin("contract_block as b", "b.category_id", "c.id")
+                .LeftJoin("contract_block as b", "b.categoryId", "c.id")
                 .GroupBy("c.id")
                 .Get<Category>()
                 .ToList();

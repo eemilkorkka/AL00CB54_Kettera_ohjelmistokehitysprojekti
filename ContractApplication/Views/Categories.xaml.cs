@@ -16,7 +16,6 @@ namespace ContractApplication.Views
     public partial class Categories : Window
     {
         public ObservableCollection<Category> CategoryItems { get; }
-        private CategoryRepository categoryRepo;
         private CategoryController categoryController;
 
         public Categories()
@@ -67,6 +66,8 @@ namespace ContractApplication.Views
 
                 CategoryItems.Add(category);
             }
+
+            newCategory.Text = "";
         }
 
         private void DeleteCategoryButton_Click(object sender, RoutedEventArgs e)
