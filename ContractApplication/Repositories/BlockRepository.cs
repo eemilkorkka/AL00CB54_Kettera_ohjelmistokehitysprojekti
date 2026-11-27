@@ -9,25 +9,24 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Repositories
 {
-    class ContractBlockRepository : IContractBlockRepository
+    class BlockRepository : IBlockRepository
     {
         public void Copy()
         {
             throw new NotImplementedException();
         }
 
-        public void Create(int contractId, string title, string body, int categoryId)
+        public void Create(string title, string body, int categoryId)
         {
-            Database.Instance.Query("contract_block").Insert(new
+            Database.Instance.Query("block").Insert(new
             {
                 title,
                 body,
-                contractId,
                 categoryId
             });
         }
 
-        public List<ContractBlock> GetAllByListingId(int id)
+        public void Copy(int originalBlockId)
         {
             throw new NotImplementedException();
         }

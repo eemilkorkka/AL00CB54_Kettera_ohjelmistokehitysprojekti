@@ -19,22 +19,17 @@ namespace ContractApplication.Views
     /// <summary>
     /// Interaction logic for ContractBlockCreation.xaml
     /// </summary>
-    public partial class ContractBlockCreation : Window
+    public partial class BlockCreation : Window
     {
         public List<Category> Categories { get; set; }
         public int SelectedCategory { get; set; }
         private CategoryController categoryController;
-        private ContractBlockController contractBlockController;
+        private BlockController blockController;
 
-        // Tämä annetaan argumenttia kun palikanluonti ikkuna näytetään
-        // esimerkki: ContractBlockCreation window = new ContractBlockCreation(contract.Id)
-        // window.Show();
-        private int contractId;
-
-        public ContractBlockCreation()
+        public BlockCreation()
         {
             categoryController = new CategoryController();
-            contractBlockController = new ContractBlockController();
+            blockController = new BlockController();
             Categories = new List<Category>();
 
             var result = categoryController.GetAllCategoriesWithBlockCount();
@@ -62,7 +57,7 @@ namespace ContractApplication.Views
 
         public void Save_Click(object sender, RoutedEventArgs e)
         {
-            var result = contractBlockController.CreateNewContractBlock(1, blockName.Text, body.Text, SelectedCategory);
+            var result = blockController.CreateNewBlock(blockName.Text, body.Text, SelectedCategory);
 
             if (!result.Success)
             {

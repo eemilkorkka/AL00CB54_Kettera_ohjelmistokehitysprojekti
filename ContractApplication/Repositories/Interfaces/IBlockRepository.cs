@@ -7,10 +7,9 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Repositories.Interfaces
 {   
-    interface IContractBlockRepository
+    interface IBlockRepository
     {
-        void Create(int contractId, string title, string body, int categoryId);
-        void Copy();
-        List<ContractBlock> GetAllByListingId(int id);
+        void Create(string title, string body, int categoryId);
+        void Copy(int originalBlockId);
     }
 }

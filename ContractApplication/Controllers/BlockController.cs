@@ -9,20 +9,20 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Controllers
 {
-    internal class ContractBlockController
+    internal class BlockController
     {
-        private ContractBlockRepository contractBlockRepo;
+        private BlockRepository contractBlockRepo;
 
-        public ContractBlockController()
+        public BlockController()
         {
-            contractBlockRepo = new ContractBlockRepository();
+            contractBlockRepo = new BlockRepository();
         }
 
-        public Result CreateNewContractBlock(int contractId, string title, string body, int categoryId)
+        public Result CreateNewBlock(string title, string body, int categoryId)
         {
             try
             {
-                contractBlockRepo.Create(contractId, title, body, categoryId);
+                contractBlockRepo.Create(title, body, categoryId);
                 return new Result(true);
             }
             catch (Exception ex)

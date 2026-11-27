@@ -49,7 +49,7 @@ namespace ContractApplication.Repositories
             var categories = Database.Instance.Query("contract_block_category as c")
                 .Select("c.id", "c.name", "c.createdAt")
                 .SelectRaw("COUNT(b.id) AS blockCount")
-                .LeftJoin("contract_block as b", "b.categoryId", "c.id")
+                .LeftJoin("block as b", "b.categoryId", "c.id")
                 .GroupBy("c.id")
                 .Get<Category>()
                 .ToList();

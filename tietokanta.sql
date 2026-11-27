@@ -30,15 +30,33 @@ CREATE TABLE IF NOT EXISTS `contract_block_category` (
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS `contract_block` (
+-- Palikka templatet
+CREATE TABLE IF NOT EXISTS `block` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-  `contractId` INT NOT NULL,
   `categoryId` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the block',
+  `originalBlockId` INT NULL,
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contractId`) REFERENCES `contract` (`id`),
-  CONSTRAINT fk_contract_block_category FOREIGN KEY (`categoryId`) REFERENCES `contract_block_category` (`id`)
+  CONSTRAINT fk_block_category FOREIGN KEY (`categoryId`)
+    REFERENCES `contract_block_category` (`id`),
+  CONSTRAINT fk_block_original FOREIGN KEY (`originalBlockId`)
+    REFERENCES `block` (`id`) ON DELETE SET NULL
+);
+
+-- Palikat, jotka kuuluvat johonkin tiettyyn sopimukseen
+CREATE TABLE IF NOT EXISTS `contract_block` (
+  `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  `contractId` INT NOT NULL,
+  `position` INT NOT NULL,
+  `sourceBlockId` INT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `body` TEXT COMMENT 'Content of the block',
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contractId`)
+    REFERENCES `contract` (`id`) ON DELETE CASCADE,
+  CONSTRAINT fk_contract_block_source FOREIGN KEY (`sourceBlockId`)
+    REFERENCES `block` (`id`) ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS `contract_invitations` (
