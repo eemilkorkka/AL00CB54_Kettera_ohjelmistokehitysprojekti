@@ -79,8 +79,7 @@
 
                 <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Orientation="Horizontal">
                     <Button Name="Save" Content="Tallenna" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,16,0" Click="Save_Click" />
-                    <Button Name="Copy" Content="Kopioi uudeksi palikaksi" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,16,0" />
-                    <Button Name="Cancel" Content="Peruuta"  Style="{StaticResource SecondaryButtonStyle}"/>
+                    <Button Name="Cancel" Content="Peruuta"  Style="{StaticResource SecondaryButtonStyle}" Click="Cancel_Click" />
                 </StackPanel>
             </Grid>
         </Border>

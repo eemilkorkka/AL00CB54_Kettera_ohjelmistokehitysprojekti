@@ -1,6 +1,7 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Repositories;
+using ContractApplication.Services;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -17,6 +18,7 @@ namespace ContractApplication.Views
     {
         public ObservableCollection<Category> CategoryItems { get; }
         private CategoryController categoryController;
+        private CategoryService categoryService;
 
         public Categories()
         {
@@ -25,27 +27,19 @@ namespace ContractApplication.Views
             
             CategoryItems = new ObservableCollection<Category>();
             categoryController = new CategoryController();
+            categoryService = new CategoryService();
             
             PopulateCategoriesCollection();
         }
 
         private void PopulateCategoriesCollection()
         {
-            var result = categoryController.GetAllCategoriesWithBlockCount();
+            var categories = categoryService.LoadCategories();
 
-            if (!result.Success)
+            foreach (var category in categories)
             {
-                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            if (result != null && result is Result<List<Category>> resultWithData)
-            {
-                foreach (var category in resultWithData.Data)
-                {
-                    category.CreatedAt = category.CreatedAt.Date;
-                    CategoryItems.Add(category);
-                }
+                category.CreatedAt = category.CreatedAt.Date;
+                CategoryItems.Add(category);
             }
         }
 

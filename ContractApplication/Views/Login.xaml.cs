@@ -24,15 +24,12 @@ namespace ContractApplication
     public partial class LoginWindow : Window
     {
         private AuthController authController;
-        private ContractRepository contractRepository;
 
         public LoginWindow()
         {
             InitializeComponent();
 
             authController = new AuthController();
-            contractRepository = new ContractRepository();
-            var contract = contractRepository.FindById(1);
         }
 
         private void loginButton_Click(object sender, RoutedEventArgs e)

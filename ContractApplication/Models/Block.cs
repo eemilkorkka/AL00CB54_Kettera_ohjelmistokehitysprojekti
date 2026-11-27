@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Models
 {
-    class Block
+    public class Block
     {
         public int Id { get; set; }
         public int CategoryId { get; set; }
         public int? OriginalBlockId { get; set; }
-        public string Title { get; set; }
-        public string Body { get; set; }
+        public required string Title { get; set; }
+        public required string Body { get; set; }
         public DateTime CreatedAt { get; set; }
 
         public Block() { }

@@ -1,69 +1,92 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ContractApplication.Services;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace ContractApplication.Views
 {
     /// <summary>
-    /// Interaction logic for ContractBlockCreation.xaml
+    /// Interaction logic for BlockCreation.xaml
     /// </summary>
     public partial class BlockCreation : Window
     {
-        public List<Category> Categories { get; set; }
+        private CategoryService categoryService = new CategoryService();
+        public List<Category> Categories { get; private set; } = new List<Category>();
         public int SelectedCategory { get; set; }
-        private CategoryController categoryController;
-        private BlockController blockController;
+        private BlockController blockController = new BlockController();
+        private int? blockIdToCopy;
 
         public BlockCreation()
         {
-            categoryController = new CategoryController();
-            blockController = new BlockController();
-            Categories = new List<Category>();
+            InitializeWindow(null);
+        }
 
-            var result = categoryController.GetAllCategoriesWithBlockCount();
+        public BlockCreation(int blockIdToCopy)
+        {
+            this.blockIdToCopy = blockIdToCopy;
+            InitializeWindow(blockIdToCopy);
+        }
 
-            if (!result.Success)
-            {
-                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            if (result is Result<List<Category>> categoriesData)
-            {
-                if (categoriesData.Data == null)
-                {
-                    MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
-
-                Categories = categoriesData.Data;
-            }
+        private void InitializeWindow(int? blockIdToCopy)
+        {
+            Categories = categoryService.LoadCategories();
 
             InitializeComponent();
             this.DataContext = this;
+
+            if (blockIdToCopy.HasValue)
+            {
+                var blockResult = blockController.GetBlockById(blockIdToCopy.Value);
+
+                if (!blockResult.Success)
+                {
+                    MessageBox.Show(blockResult.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                if (blockResult is Result<Block> block)
+                {
+                    if (block.Data != null)
+                    {
+                        blockName.Text = block.Data.Title;
+                        body.Text = block.Data.Body;
+                        SelectedCategory = block.Data.CategoryId;
+                        this.Title = $"Kopioi palikka: {block.Data.Title}";
+                    }
+                    else
+                    {
+                        MessageBox.Show(blockResult.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
         }
 
         public void Save_Click(object sender, RoutedEventArgs e)
         {
-            var result = blockController.CreateNewBlock(blockName.Text, body.Text, SelectedCategory);
+            Result result;
+
+            if (blockIdToCopy.HasValue)
+                result = blockController.CopyBlock(blockName.Text, body.Text, SelectedCategory, blockIdToCopy.Value);
+            else
+                result = blockController.CreateNewBlock(blockName.Text, body.Text, SelectedCategory);
 
             if (!result.Success)
             {
-                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    result.Error,
+                    "Virhe",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+
                 return;
             }
+
+            this.Close();
+        }
+
+        public void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
     }
 }

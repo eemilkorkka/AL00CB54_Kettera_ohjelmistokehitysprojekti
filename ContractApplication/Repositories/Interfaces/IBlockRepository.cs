@@ -9,7 +9,10 @@ namespace ContractApplication.Repositories.Interfaces
 {   
     interface IBlockRepository
     {
+        public Block? FindById(int id);
+
         void Create(string title, string body, int categoryId);
-        void Copy(int originalBlockId);
+        void Update(int id, string title, string body, int categoryId);
+        void Copy(string title, string body, int categoryId, int originalBlockId);
     }
 }
