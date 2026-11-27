@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS `contract` (
 
 CREATE TABLE IF NOT EXISTS `contract_block` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  `category` VARCHAR(255) NOT NULL,
   `contract_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the block',
