@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using ContractApplication.Models;
 using BCrypt.Net;
+using System.Diagnostics;
+using System.Windows;
 
 namespace ContractApplication.Controllers
 {
@@ -38,8 +40,10 @@ namespace ContractApplication.Controllers
                 userRepository.Create(firstName, lastName, email, username, passwordHash, role, type);
 
                 return new Result(true);
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
+                MessageBox.Show(ex.Message);
                 return new Result(false, "Käyttäjätiliä ei pystytty luomaan.");
             }
         }

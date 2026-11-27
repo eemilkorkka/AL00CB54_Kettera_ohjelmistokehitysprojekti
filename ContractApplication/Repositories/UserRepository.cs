@@ -1,15 +1,6 @@
 ﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
-using MySqlConnector;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+using SqlKata.Execution;
 
 namespace ContractApplication.Repositories
 {
@@ -26,79 +17,45 @@ namespace ContractApplication.Repositories
 
         public void Create(string firstName, string lastName, string email, string username, string passwordHash, string role, string type)
         {
-            try
+            Database.Instance.Query("users").Insert(new
             {
-                string[] fields = { "firstName", "lastName", "email", "username", "password", "role", "type" };
-                object[] values = { firstName, lastName, email, username, passwordHash, role, type };
-                Database.GetDatabase().Insert("users", fields, values);
-            } catch (Exception ex) 
-            {
-                throw;
-            }
-        }
-
-        public User FindById(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public User FindByUsername(string username)
-        {
-            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
-                new WhereCondition("username", "=", username)
+                firstName,
+                lastName,
+                email,
+                username,
+                password = passwordHash,
+                role,
+                type
             });
-
-            try
-            {
-                while (reader.Read())
-                {
-                    int id = reader.GetInt32(0);
-                    string firstName = reader.GetString(1);
-                    string lastName = reader.GetString(2);
-                    string email = reader.IsDBNull(3) ? "" : reader.GetString(3); 
-                    string _username = reader.GetString(4);
-                    string passwordHash = reader.GetString(5);
-                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
-                    Enum.TryParse(reader.GetString(7), out User.UserType type);
-
-                    return new User(id, firstName, lastName, email, _username, passwordHash, role, type);
-                }
-            } finally 
-            {
-                reader?.Dispose();
-            }
-
-            return null;
         }
 
-        public User FindByEmail(string email)
+        public User? FindById(int id)
         {
-            MySqlDataReader reader = Database.GetDatabase().SelectWhere(new string[] { "*" }, "users", new List<WhereCondition> {
-                new WhereCondition("email", "=", email)
-            });
+            var user = Database.Instance.Query("users")
+                .Where("id", id)
+                .FirstOrDefault<User>();
 
-            try
-            {
-                while (reader.Read())
-                {
-                    int id = reader.GetInt32(0);
-                    string firstName = reader.GetString(1);
-                    string lastName = reader.GetString(2);
-                    string _email = reader.IsDBNull(3) ? "" : reader.GetString(3);
-                    string _username = reader.GetString(4);
-                    string passwordHash = reader.GetString(5);
-                    Enum.TryParse(reader.GetString(6), out User.RoleEnum role);
-                    Enum.TryParse(reader.GetString(7), out User.UserType type);
+            return user;
+        }
 
-                    return new User(id, firstName, lastName, _email, _username, passwordHash, role, type);
-                }
-            }
-            finally
-            {
-                reader?.Dispose();
-            }
+        public User? FindByUsername(string username)
+        {
+            var user = Database.Instance.Query("users")
+                .Select("id", "firstName", "lastName", "email", "username", "password as PasswordHash", "role", "type")
+                .Where("username", username)
+                .FirstOrDefault<User>();
 
-            return null;
+            return user;
+        }
+
+        public User? FindByEmail(string email)
+        {
+            var user = Database.Instance.Query("users")
+                .Select("id", "firstName", "lastName", "email", "username", "password as PasswordHash", "role", "type")
+                .Where("email", email)
+                .FirstOrDefault<User>();
+
+            return user;
         }
 
         public List<User> GetAll()
