@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ContractApplication.Controllers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +20,15 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class ContractBlockCategory : Window
     {
+        private ContractBlocksController controller = new ContractBlocksController();
         public ContractBlockCategory()
         {
             InitializeComponent();
+            controller.Load();
+
+
+            // Sit niitä juttuja... ja erikseen nappi actionsit jne jne
+
         }
 
         private void ListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

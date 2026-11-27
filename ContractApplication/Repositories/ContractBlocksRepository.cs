@@ -13,7 +13,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace ContractApplication.Repositories
 {
-    class ContractBlockRepository : IContractBlocksRepository
+    class ContractBlocksRepository : IContractBlocksRepository
     {
 
         public List<ContractBlock> GetAll()

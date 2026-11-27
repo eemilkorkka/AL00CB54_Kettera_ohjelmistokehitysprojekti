@@ -24,11 +24,16 @@
                     <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Matti Meikäläinen * Sisäinen käyttäjä" />
                 </Grid>
             </Border>
-            <ListBox Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="28,10,595,10" SelectionChanged="ListBox_SelectionChanged_1"/>
+
             <Button Content="Uusi palikka" HorizontalAlignment="Left" Margin="233,12,0,0" Grid.Row="1" VerticalAlignment="Top" Height="24" Width="88" Background="Black" Foreground="White"/>
             <Button Content="Kopioi valittu" HorizontalAlignment="Left" Margin="326,12,0,0" Grid.Row="1" VerticalAlignment="Top" Height="24" Width="88"/>
             <Button Content="Muokkaa" HorizontalAlignment="Left" Margin="419,12,0,0" Grid.Row="1" VerticalAlignment="Top" Height="24" Width="67"/>
-            <DataGrid Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="210,41,10,10"/>
+
+            
+            <ListBox Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="28,10,595,10" SelectionChanged="ListBox_SelectionChanged_1"/> <!-- Kategoriat tänne -->
+            
+            <DataGrid Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}"  Margin="210,41,10,10"/> <!-- Blokit näkyy tässä-->
+            
 
         </Grid>
     </Grid>
