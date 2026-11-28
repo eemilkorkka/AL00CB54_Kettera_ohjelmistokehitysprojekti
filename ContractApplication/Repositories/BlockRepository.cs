@@ -11,11 +11,21 @@ namespace ContractApplication.Repositories
 {
     class BlockRepository : IBlockRepository
     {
+        public List<Block> GetAll()
+        {
+            return Database.Instance.Query("block as b")
+                .Select("b.*", "c.name as categoryName")
+                .LeftJoin("contract_block_category as c", "b.categoryId", "c.id")
+                .Get<Block>()
+                .ToList();
+        }
+
         public Block? FindById(int id)
         {
-            return Database.Instance.Query("block")
-                .Select("id", "title", "body", "categoryId", "createdAt", "originalBlockId")
-                .Where("id", id)
+            return Database.Instance.Query("block as b")
+                .Select("b.*", "c.name as categoryName")
+                .LeftJoin("contract_block_category as c", "b.categoryId", "c.id")
+                .Where("b.id", id)
                 .FirstOrDefault<Block>();
         }
 

@@ -22,7 +22,7 @@
                 <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
             </Grid>
         </Border>
-        <Grid Grid.Row="1" Margin="20 20 20 20">
+        <Grid Grid.Row="1" Margin="24 24 24 24">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto" />
                 <RowDefinition Height="auto" />

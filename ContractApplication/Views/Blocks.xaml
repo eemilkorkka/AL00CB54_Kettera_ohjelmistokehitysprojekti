@@ -1,0 +1,146 @@
+﻿<Window x:Class="ContractApplication.Views.Blocks"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContractApplication.Views"
+        mc:Ignorable="d"
+        Title="Blocks" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Border Height="auto"
+         VerticalAlignment="Stretch"
+         BorderThickness="1"
+         BorderBrush="#D6D6D9"
+         Padding="14 0 14 0">
+            <Grid>
+                <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="Vuokrasopimuspalikat" />
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
+            </Grid>
+        </Border>
+        
+        <Grid Grid.Row="1" Margin="24 24 24 24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="4*" />
+            </Grid.ColumnDefinitions>
+
+            <Border BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="4" Padding="6">
+                <StackPanel>
+                    <Label Content="Kategoriat" Foreground="#8C8F94" />
+
+                    <ListBox 
+                     ItemsSource="{Binding Categories}"
+                     SelectedIndex="{Binding SelectedCategoryIndex, Mode=TwoWay}"
+                     x:Name="CategoryList"
+                     Margin="0 6 0 0"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="CategoryList_SelectionChanged">
+
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Foreground" Value="#8C8F94" />
+                                <Setter Property="FontSize" Value="13" />
+                                <Setter Property="Margin" Value="0 0 0 2" />
+                                <Setter Property="Cursor" Value="Hand" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd"
+                                    Background="Transparent"
+                                    CornerRadius="6"
+                                    Padding="10 8">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#F5F6F7" />
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#F1F3F4" />
+                                                    <Setter Property="Foreground" Value="#1F2328" />
+                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Display}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="20 0 0 0" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="4">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Row="0" Grid.ColumnSpan="4" Background="#D6D6D9" CornerRadius="4 4 0 0" Padding="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Content="Palikan nimi" Foreground="#8C8F94" />
+                            <Label Grid.Column="1" Content="Kategoria" Foreground="#8C8F94" />
+                            <Label Grid.Column="2" Content="Päivitetty" Foreground="#8C8F94" />
+                            <Label Grid.Column="3" Content="Käytössä" Foreground="#8C8F94" />
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="4" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding BlocksToDisplay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition />
+                                                <ColumnDefinition />
+                                                <ColumnDefinition />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Content="{Binding Title}" />
+                                            <Label Grid.Column="1" Content="{Binding CategoryName}" />
+                                            <Label Grid.Column="2" ContentStringFormat="dd.MM.yyyy"
+                                                    Content="{Binding UpdatedAt, StringFormat=dd.MM.yyyy}" />
+                                            <Label Grid.Column="3" ContentStringFormat="dd.MM.yyyy"
+                                                    Content="{Binding ContractCount}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

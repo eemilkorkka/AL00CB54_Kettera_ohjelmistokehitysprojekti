@@ -18,6 +18,20 @@ namespace ContractApplication.Controllers
             contractBlockRepo = new BlockRepository();
         }
 
+        public Result GetAllBlocks()
+        {
+            try
+            {
+                var blocks = contractBlockRepo.GetAll();
+                return new Result<List<Block>>(blocks, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe palikoita hakiessa.");
+            }
+        }
+
         public Result CreateNewBlock(string title, string body, int categoryId)
         {
             try
