@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS `block` (
   `body` TEXT COMMENT 'Content of the block',
   `originalBlockId` INT NULL,
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updatedAt` TIMESTAMP,
   CONSTRAINT fk_block_category FOREIGN KEY (`categoryId`)
     REFERENCES `contract_block_category` (`id`),
   CONSTRAINT fk_block_original FOREIGN KEY (`originalBlockId`)
