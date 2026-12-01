@@ -29,6 +29,7 @@ namespace ContractApplication.Views
 
         private List<Block> allBlocks = new List<Block>();
         private List<Block> blocksToDisplay = new List<Block>();
+        private Block selectedBlock = null;
         private BlockController blockController;
         private int selectedCategoryIndex = 0;
 
@@ -71,11 +72,25 @@ namespace ContractApplication.Views
             }
         }
 
+        public Block SelectedBlock
+        {
+            get => selectedBlock;
+            set
+            {
+                if (selectedBlock != value)
+                {
+                    selectedBlock = value;
+                    OnPropertyChanged(nameof(SelectedBlock));
+                }
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         public Blocks()
         {
             InitializeComponent();
+            loggedInUserInfo.Content = Session.Display();
             this.DataContext = this;
 
             categoryService = new CategoryService();
@@ -95,7 +110,6 @@ namespace ContractApplication.Views
             CategoryList.SelectedIndex = SelectedCategoryIndex;
 
             blockController = new BlockController();
-            var blocksResult = blockController.GetAllBlocks();
             LoadBlocks();
         }
 
@@ -122,7 +136,7 @@ namespace ContractApplication.Views
 
             if (selectedCategory == "Kaikki")
             {
-                LoadBlocks();
+                BlocksToDisplay = allBlocks;
                 return;
             }
 
@@ -137,6 +151,27 @@ namespace ContractApplication.Views
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private void newBlockButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockCreation window = new BlockCreation();
+            window.Show();
+            this.Close();
+        }
+
+        private void copyButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockCreation window = new BlockCreation(selectedBlock.Id);
+            window.Show();
+            this.Close();
+        }
+
+        private void editButton_Click(object sender, RoutedEventArgs e)
+        {
+            EditBlock window = new EditBlock(selectedBlock.Id);
+            window.Show();
+            this.Close();
         }
     }
 }

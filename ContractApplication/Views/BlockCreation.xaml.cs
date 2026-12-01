@@ -86,6 +86,8 @@ namespace ContractApplication.Views
 
         public void Cancel_Click(object sender, RoutedEventArgs e)
         {
+            Blocks window = new Blocks();
+            window.Show();
             this.Close();
         }
     }

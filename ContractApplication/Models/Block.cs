@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,13 +16,16 @@ namespace ContractApplication.Models
         public required string Title { get; set; }
         public required string Body { get; set; }
         public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         #endregion
 
         public string CategoryName { get; set; }
+        public int ContractCount { get; set; }
+        public string Display => $"{ContractCount} sopimuksessa";
 
         public Block() { }
 
-        public Block(int id, int categoryId, string title, string body, DateTime createdAt, string categoryName, int? originalBlockId = null)
+        public Block(int id, int categoryId, string title, string body, DateTime createdAt, DateTime updatedAt, string categoryName, int contractCount, int? originalBlockId = null)
         {
             Id = id;
             CategoryId = categoryId;
@@ -29,7 +33,9 @@ namespace ContractApplication.Models
             Title = title;
             Body = body;
             CreatedAt = createdAt;
+            UpdatedAt = updatedAt;
             CategoryName = categoryName;
+            ContractCount = contractCount;
         }
     }
 }

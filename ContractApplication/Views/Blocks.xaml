@@ -4,8 +4,12 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ContractApplication.Views"
+        xmlns:converters="clr-namespace:ContractApplication.Converters"
         mc:Ignorable="d"
         Title="Blocks" Height="450" Width="800">
+    <Window.Resources>
+        <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter" />
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50" />
@@ -19,7 +23,7 @@
          Padding="14 0 14 0">
             <Grid>
                 <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="Vuokrasopimuspalikat" />
-                <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
             </Grid>
         </Border>
         
@@ -83,64 +87,104 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="20 0 0 0" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="4">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
+            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="20 0 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                    </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0 0 0 20">
+                    <Button Name="newBlockButton" Content="Uusi palikka" Style="{StaticResource PrimaryButtonStyle}" Click="newBlockButton_Click" />
+                    <Button Name="copyButton" Content="Kopioi valittu" Style="{StaticResource SecondaryButtonStyle}" Margin="12 0 0 0" Click="copyButton_Click" />
+                    <Button Name="editButton" Content="Muokkaa" Style="{StaticResource SecondaryButtonStyle}" Margin="12 0 0 0" Click="editButton_Click" />
+                </StackPanel>
+                
+                <Border Grid.Row="1" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="4">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
 
-                    <Border Grid.Row="0" Grid.ColumnSpan="4" Background="#D6D6D9" CornerRadius="4 4 0 0" Padding="4">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition />
-                                <ColumnDefinition />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
 
-                            <Label Content="Palikan nimi" Foreground="#8C8F94" />
-                            <Label Grid.Column="1" Content="Kategoria" Foreground="#8C8F94" />
-                            <Label Grid.Column="2" Content="Päivitetty" Foreground="#8C8F94" />
-                            <Label Grid.Column="3" Content="Käytössä" Foreground="#8C8F94" />
-                        </Grid>
-                    </Border>
+                        <Border Grid.Row="0" Grid.ColumnSpan="4" Background="#D6D6D9" CornerRadius="4 4 0 0" Padding="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
 
-                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="4" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl ItemsSource="{Binding BlocksToDisplay}">
-                            <ItemsControl.ItemTemplate>
+                                <Label Content="Palikan nimi" Foreground="#8C8F94" />
+                                <Label Grid.Column="1" Content="Kategoria" Foreground="#8C8F94" />
+                                <Label Grid.Column="2" Content="Päivitetty" Foreground="#8C8F94" />
+                                <Label Grid.Column="3" Content="Käytössä" Foreground="#8C8F94" />
+                            </Grid>
+                        </Border>
+
+                        <ListBox Grid.Row="1" Grid.ColumnSpan="4"
+                     ItemsSource="{Binding BlocksToDisplay}"
+                     SelectedItem="{Binding SelectedBlock, Mode=TwoWay}"
+                     x:Name="BlockList"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Bd"
+                                        Background="Transparent"
+                                        CornerRadius="4"
+                                        Padding="6"
+                                        Margin="0 0 0 1">
+                                                    <ContentPresenter />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="#F5F6F7" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="#E8EAED" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+
+                            <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Padding="6">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition />
-                                                <ColumnDefinition />
-                                                <ColumnDefinition />
-                                                <ColumnDefinition />
-                                            </Grid.ColumnDefinitions>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
 
-                                            <Label Content="{Binding Title}" />
-                                            <Label Grid.Column="1" Content="{Binding CategoryName}" />
-                                            <Label Grid.Column="2" ContentStringFormat="dd.MM.yyyy"
-                                                    Content="{Binding UpdatedAt, StringFormat=dd.MM.yyyy}" />
-                                            <Label Grid.Column="3" ContentStringFormat="dd.MM.yyyy"
-                                                    Content="{Binding ContractCount}" />
-                                        </Grid>
-                                    </Border>
+                                        <Label Content="{Binding Title}" />
+                                        <Label Grid.Column="1" Content="{Binding CategoryName}" />
+                                        <Label Grid.Column="2" Content="{Binding UpdatedAt, Converter={StaticResource DateTimeToStringConverter}}" />
+                                        <Label Grid.Column="3" Content="{Binding Display}" />
+                                    </Grid>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
 
-                </Grid>
-            </Border>
+                    </Grid>
+                </Border>
+            </Grid>
         </Grid>
     </Grid>
 </Window>
