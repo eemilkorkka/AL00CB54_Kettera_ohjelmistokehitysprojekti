@@ -32,9 +32,6 @@ namespace ContractApplication
             canvas.Children.Add(label);
 
             this.Content = canvas;
-
-            Blocks blocks = new Blocks();
-            blocks.Show();
         }
     }
 }

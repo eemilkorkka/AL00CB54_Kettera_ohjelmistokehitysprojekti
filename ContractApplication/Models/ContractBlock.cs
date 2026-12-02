@@ -1,18 +1,38 @@
-﻿namespace ContractApplication.Models
+﻿using System.ComponentModel;
+
+namespace ContractApplication.Models
 {
-    class ContractBlock
+    public class ContractBlock : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string name) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
         public int Id { get; set; }
         public int ContractId { get; set; }
-        public int Position { get; set; }
+        private int position;
+        public int Position
+        {
+            get => position;
+            set
+            {
+                if (position == value) return;
+                position = value;
+                OnPropertyChanged(nameof(Position));
+                OnPropertyChanged(nameof(DisplayNumber));
+            }
+        }
         public int? SourceBlockId { get; set; }
         public string Title { get; set; }
         public string Body { get; set; }
         public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+
+        public string DisplayNumber => $"{Position + 1}.";
 
         public ContractBlock() { }
 
-        public ContractBlock(int id, int contractId, int position, string title, string body, DateTime createdAt, int? sourceBlockId = null)
+        public ContractBlock(int id, int contractId, int position, string title, string body, DateTime createdAt, DateTime updatedAt, int? sourceBlockId = null)
         {
             Id = id;
             ContractId = contractId;
@@ -21,6 +41,7 @@
             Title = title;
             Body = body;
             CreatedAt = createdAt;
+            UpdatedAt = updatedAt;
         }
     }
 }
