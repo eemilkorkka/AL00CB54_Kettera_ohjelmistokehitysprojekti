@@ -27,8 +27,11 @@ namespace ContractApplication.Repositories
         {
             return Database.Instance.Query("block as b")
                 .Select("b.*", "c.name as categoryName")
+                .SelectRaw("COUNT(cb.id) as contractCount")
+                .LeftJoin("contract_block as cb", "b.id", "cb.sourceBlockId")
                 .LeftJoin("contract_block_category as c", "b.categoryId", "c.id")
                 .Where("b.id", id)
+                .GroupBy("b.id")
                 .FirstOrDefault<Block>();
         }
 
