@@ -1,5 +1,6 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Repositories;
+using ContractApplication.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
