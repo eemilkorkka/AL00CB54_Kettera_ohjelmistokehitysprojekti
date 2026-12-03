@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .lomake-laatikko {
+    background-color: #f9f9f9;
+    padding: 40px 50px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+  }
+
+  .roolit {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .rooli-valinta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .rooli-valinta input[type="radio"] {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    background-color: #777;
+    border-radius: 50%;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .rooli-valinta input[type="radio"]:checked {
+    background-color: #333;
+    border: 3px solid #aaa;
+  }
+
+  .kentta-rivi {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .kentta-rivi label {
+    width: 90px;
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .kentta-rivi input {
+    flex: 1;
+    height: 28px;
+    background-color: #ccc;
+    border: none;
+    padding: 0 8px;
+  }
+
+  .nappi {
+    margin-top: 15px;
+    width: 65px;
+    height: 30px;
+    background-color: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nappi:hover {
+    background-color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div class="lomake-laatikko">
+  <form>
+    
+    <div class="roolit">
+      <label class="rooli-valinta">
+        <input type="radio" name="rooli" value="yllapitaja">
+        ylläpitäjä
+      </label>
+      <label class="rooli-valinta">
+        <input type="radio" name="rooli" value="kayttaja">
+        käyttäjä
+      </label>
+    </div>
+
+    
+    <div class="kentta-rivi">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username">
+    </div>
+
+    <div class="kentta-rivi">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+    </div>
+
+    
+    <button type="submit" class="nappi"></button>
+  </form>
+</div>
+
+</body>
+</html>
