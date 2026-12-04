@@ -1,5 +1,6 @@
 CREATE DATABASE sopimus_db;
 USE sopimus_db;
+DROP DATABASE sopimus_db;
 
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -10,46 +11,73 @@ CREATE TABLE IF NOT EXISTS `users` (
   `password` VARCHAR(60) NOT NULL,
   `role` ENUM('Admin', 'Member', 'Stakeholder') NOT NULL,
   `type` ENUM('Internal', 'External') NOT NULL DEFAULT 'internal',
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS `contract` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the post',
-  `user_id` INT NOT NULL,
+  `userId` INT NOT NULL,
   `status` ENUM('completed', 'pending', 'rejected') NOT NULL DEFAULT 'pending',
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_contract_user FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_contract_user FOREIGN KEY (`userId`) REFERENCES `users` (`id`)
 );
 
-CREATE TABLE IF NOT EXISTS `contract_block` (
+CREATE TABLE IF NOT EXISTS `contract_block_category` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-  `contract_id` INT NOT NULL,
+  `name` VARCHAR(255) NOT NULL,
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Palikka templatet
+CREATE TABLE IF NOT EXISTS `block` (
+  `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  `categoryId` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the block',
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`)
+  `originalBlockId` INT NULL,
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updatedAt` TIMESTAMP,
+  CONSTRAINT fk_block_category FOREIGN KEY (`categoryId`)
+    REFERENCES `contract_block_category` (`id`),
+  CONSTRAINT fk_block_original FOREIGN KEY (`originalBlockId`)
+    REFERENCES `block` (`id`) ON DELETE SET NULL
+);
+
+-- Palikat, jotka kuuluvat johonkin tiettyyn sopimukseen
+CREATE TABLE IF NOT EXISTS `contract_block` (
+  `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  `contractId` INT NOT NULL,
+  `position` INT NOT NULL,
+  `sourceBlockId` INT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `body` TEXT COMMENT 'Content of the block',
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_contract_block_contract FOREIGN KEY (`contractId`)
+    REFERENCES `contract` (`id`) ON DELETE CASCADE,
+  CONSTRAINT fk_contract_block_source FOREIGN KEY (`sourceBlockId`)
+    REFERENCES `block` (`id`) ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS `contract_invitations` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-  `contract_id` INT NOT NULL,
-  `user_id` INT NOT NULL,
+  `contractId` INT NOT NULL,
+  `userId` INT NOT NULL,
   `status` ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_contract_invitations_contract FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`),
-  CONSTRAINT fk_contract_invitations_user FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_contract_invitations_contract FOREIGN KEY (`contractId`) REFERENCES `contract` (`id`),
+  CONSTRAINT fk_contract_invitations_user FOREIGN KEY (`userId`) REFERENCES `users` (`id`)
 );
 
 CREATE TABLE IF NOT EXISTS `comment` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `body` TEXT COMMENT 'Content of the comment',
-  `user_id` INT NOT NULL,
-  `contract_id` INT NOT NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_comment_user FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
-  CONSTRAINT fk_comment_contract FOREIGN KEY (`contract_id`) REFERENCES `contract` (`id`)
+  `userId` INT NOT NULL,
+  `contractId` INT NOT NULL,
+  `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_comment_user FOREIGN KEY (`userId`) REFERENCES `users` (`id`),
+  CONSTRAINT fk_comment_contract FOREIGN KEY (`contractId`) REFERENCES `contract` (`id`)
 );
 
 -- Luodaan testi käyttäjä, jonka käyttäjänimi on test_admin ja salasana on admin123. Raakatekstin sijaan salasanat kirjataan hash-arvoina, jotka generoidaan
