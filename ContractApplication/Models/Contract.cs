@@ -47,13 +47,14 @@ namespace ContractApplication.Models
 
         public Contract() { }
 
-        public Contract(int id, string title, int userId, ContractStatus status,
+        public Contract(int id, string title, int userId, ContractStatus status, List<ContractBlock> contractBlocks,
                         DateTime createdAt, DateTime updatedAt)
         {
             Id = id;
             Title = title;
             UserId = userId;
             Status = status;
+            Blocks = contractBlocks;
             CreatedAt = createdAt;
             UpdatedAt = updatedAt;
         }

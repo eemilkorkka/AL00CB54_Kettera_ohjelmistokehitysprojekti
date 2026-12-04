@@ -4,7 +4,7 @@ namespace ContractApplication.Models
 {
     public class ContractBlock : INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged(string name) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
@@ -23,12 +23,26 @@ namespace ContractApplication.Models
             }
         }
         public int? SourceBlockId { get; set; }
+
         public string Title { get; set; }
         public string Body { get; set; }
         public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
+
+        private DateTime? updatedAt;
+        public DateTime? UpdatedAt
+        {
+            get => updatedAt;
+            set
+            {
+                if (updatedAt == value) return;
+                updatedAt = value;
+                OnPropertyChanged(nameof(UpdatedAt));
+                OnPropertyChanged(nameof(Origin));
+            }
+        }
 
         public string DisplayNumber => $"{Position + 1}.";
+        public string Origin => UpdatedAt.HasValue ? "Muokattu tässä sopimuksessa" : "Alkuperäinen palikka";
 
         public ContractBlock() { }
 

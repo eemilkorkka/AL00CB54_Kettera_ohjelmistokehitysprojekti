@@ -112,9 +112,7 @@ namespace ContractApplication.Views
                 ContractBlockToEdit.Title = blockName.Text;
                 ContractBlockToEdit.Body = body.Text;
                 ContractBlockToEdit.UpdatedAt = DateTime.Now;
-
-                
-                return;
+                this.Close();
             }
             else if (!isContractBlock && BlockToEdit != null)
             {

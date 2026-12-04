@@ -51,7 +51,8 @@ namespace ContractApplication.Repositories
             {
                 title,
                 body,
-                categoryId
+                categoryId,
+                updatedAt = DateTime.Now
             });
         }
 

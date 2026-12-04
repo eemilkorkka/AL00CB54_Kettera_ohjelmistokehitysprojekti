@@ -3,16 +3,18 @@ using ContractApplication.Models;
 using ContractApplication.Services;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics.Contracts;
 using System.Windows;
 using System.Windows.Controls;
 using Block = ContractApplication.Models.Block;
+using Contract = ContractApplication.Models.Contract;
 
 namespace ContractApplication.Views
 {
     /// <summary>
-    /// Interaction logic for CreateContract.xaml
+    /// Interaction logic for ContractManagement.xaml
     /// </summary>
-    public partial class CreateContract : Window, INotifyPropertyChanged
+    public partial class ContractManagement : Window, INotifyPropertyChanged
     {
         public List<Category> Categories { get; private set; }
         private CategoryService categoryService;
@@ -55,14 +57,49 @@ namespace ContractApplication.Views
         }
 
         public Contract Contract { get; set; }
+        private int? contractId = null;
         public ObservableCollection<ContractBlock> ContractBlocks { get; set; } = new ObservableCollection<ContractBlock>();
         private ContractController contractController;
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        public CreateContract()
+        public ContractManagement(int contractId)
         {
             InitializeComponent();
+            Initialize();
+
+            this.contractId = contractId;
+            var result = contractController.GetContractById(contractId);
+
+            if (!result.Success || result is not Result<Contract> { Data: not null } contractResult)
+            {
+                MessageBox.Show(result.Error ?? "Sopimusta ei löytynyt.", "Virhe",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            Contract = contractResult.Data;
+            OnPropertyChanged(nameof(Contract));
+            contractName.Text = Contract.Title;
+
+            ContractBlocks.Clear();
+
+            foreach (var block in Contract.Blocks)
+                ContractBlocks.Add(block);
+
+            Invite.Visibility = this.contractId.HasValue ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public ContractManagement()
+        {
+            InitializeComponent();
+            Initialize();
+
+            Invite.Visibility = Visibility.Collapsed;
+        }
+
+        private void Initialize()
+        {
             this.DataContext = this;
 
             categoryService = new CategoryService();
@@ -179,6 +216,37 @@ namespace ContractApplication.Views
         }
 
         private void Save_Draft(object sender, RoutedEventArgs e)
+        {
+            if (contractId.HasValue)
+            {
+                EditExistingContract();
+            }
+            else
+            {
+                CreateNewContract();
+            }
+        }
+
+        private void EditExistingContract()
+        {
+            if (!contractId.HasValue)
+                return;
+
+            var result = contractController.EditContract(
+                contractId.Value,
+                contractName.Text,
+                ContractBlocks.ToList());
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            else
+                MessageBox.Show("Sopimus muokattu onnistuneesti!", "Sopimus muokattu", MessageBoxButton.OK);
+        }
+
+        private void CreateNewContract()
         {
             if (!Session.UserId.HasValue)
             {

@@ -20,7 +20,7 @@ CREATE TABLE `contract` (
   `userId` INT NOT NULL COMMENT 'Creator',
   `status` ENUM('draft', 'inReview', 'approved', 'rejected') NOT NULL DEFAULT 'draft',
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updatedAt` TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_contract_user FOREIGN KEY (`userId`) REFERENCES `users` (`id`)
 );
 

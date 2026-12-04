@@ -11,5 +11,6 @@ namespace ContractApplication.Repositories.Interfaces
     {
         public Contract? FindById(int id);
         public void Create(string title, int userId, List<ContractBlock> contractBlocks);
+        public void Update(int contractId, string title, List<ContractBlock> contractBlocks);
     }
 }

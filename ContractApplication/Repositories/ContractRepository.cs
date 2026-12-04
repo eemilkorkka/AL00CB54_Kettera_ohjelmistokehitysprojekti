@@ -22,7 +22,7 @@ namespace ContractApplication.Repositories.Interfaces
 
             if (contractBlocks.Count == 0) return;
 
-            string[] columns = new string[] { "contractId", "position", "sourceBlockId", "title", "body" };
+            string[] columns = new string[] { "contractId", "position", "sourceBlockId", "title", "body", "updatedAt" };
 
             var rows = contractBlocks.Select((b, i) => new object[]
             {
@@ -30,7 +30,36 @@ namespace ContractApplication.Repositories.Interfaces
                 i,                  
                 b.SourceBlockId,    
                 b.Title,
-                b.Body
+                b.Body,
+                b.UpdatedAt
+            });
+
+            Database.Instance.Query("contract_block").Insert(columns, rows);
+        }
+
+        public void Update(int contractId, string title, List<ContractBlock> contractBlocks)
+        {
+            Database.Instance.Query("contract").Where("id", contractId).Update(new
+            {
+                title,
+                updatedAt = DateTime.Now
+            });
+
+            // Poistetaan olemassa olevat sopimuspalikat
+            Database.Instance.Query("contract_block").Where("contractId", contractId).Delete();
+
+            if (contractBlocks.Count == 0) return;
+
+            string[] columns = new string[] { "contractId", "position", "sourceBlockId", "title", "body", "updatedAt" };
+
+            var rows = contractBlocks.Select((b, i) => new object[]
+            {
+                contractId,
+                i,
+                b.SourceBlockId,
+                b.Title,
+                b.Body,
+                b.UpdatedAt
             });
 
             Database.Instance.Query("contract_block").Insert(columns, rows);
@@ -38,21 +67,28 @@ namespace ContractApplication.Repositories.Interfaces
 
         public Contract? FindById(int id)
         {
-            throw new NotImplementedException();
             //var comments = commentRepo.GetAllByListingId(id);
-            //var contract = Database.Instance.Query("contract")
-            //    .Select("id", "title", "body", "userId", "status", "createdAt")
-            //    .Where("id", id).FirstOrDefault<Contract>();
 
-            //return new Contract(
-            //    contract.Id,
-            //    contract.Title,
-            //    contract.Body,
-            //    contract.UserId,
-            //    contract.Status,
-            //    comments,
-            //    contract.CreatedAt
-            //);
+            var contract = Database.Instance.Query("contract")
+                .Where("id", id)
+                .FirstOrDefault<Contract>();
+
+            if (contract == null)
+                return null;
+
+            var contractBlocks = Database.Instance.Query("contract_block")
+                .Where("contractId", contract.Id)
+                .Get<ContractBlock>();
+
+            return new Contract(
+                contract.Id,
+                contract.Title,
+                contract.UserId,
+                contract.Status,
+                contractBlocks.ToList(),
+                contract.CreatedAt,
+                contract.UpdatedAt
+            );
         }
 
     }
