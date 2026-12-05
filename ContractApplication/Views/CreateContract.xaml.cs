@@ -37,6 +37,8 @@ namespace ContractApplication.Views
 
         private void NewBlock_Click(object sender, RoutedEventArgs e)
         {
+            var ikkuna = new BlockCreation();
+            ikkuna.ShowDialog();
 
         }
 
