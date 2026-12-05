@@ -1,0 +1,106 @@
+﻿<Window x:Class="ContractApplication.Views.InviteReviewers"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContractApplication.Views"
+        mc:Ignorable="d"
+        Title="InviteReviewers" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Border Height="auto"
+             VerticalAlignment="Stretch"
+             BorderThickness="1"
+             BorderBrush="#D6D6D9"
+            Padding="14 0 14 0">
+            <Grid>
+                <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="Kutsu tarkistajat" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,16,20,20">
+
+                <TextBlock Foreground="#8C8F94" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"
+                           Text="Valitse sisäiset käyttäjät jotka saavat lukea ja kommentoida. Merkitse hyväksymisvastuulliset erikseen."/>
+
+                <Border BorderThickness="1" BorderBrush="#D6D6D9" CornerRadius="3"
+                        Background="White" SnapsToDevicePixels="True">
+                    <StackPanel>
+                        <Border BorderThickness="0,0,0,1"
+                                Background="#D6D6D9"
+                                CornerRadius="3,3,0,0" Padding="14,10">
+                            <TextBlock Text="SISÄISET KÄYTTÄJÄT" Foreground="#8C8F94"
+                                       FontSize="10" FontWeight="SemiBold"/>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding UserSelections}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border x:Name="RowBorder"
+                                            BorderBrush="#E6E6EA"
+                                            BorderThickness="0,1,0,0"
+                                            Padding="14,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                                                <Label Content="{Binding User.FirstName}" FontWeight="SemiBold" />
+                                                <Label Content="{Binding User.LastName}" FontWeight="SemiBold" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <CheckBox Content="Tarkastaja"
+                                  IsChecked="{Binding IsReviewer, Mode=TwoWay}"
+                                  Margin="16,0,0,0" VerticalContentAlignment="Center"/>
+                                                <CheckBox Content="Hyväksyjä"
+                                  IsChecked="{Binding IsApprover, Mode=TwoWay}"
+                                  Margin="16,0,0,0" VerticalContentAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}">
+                                            <Setter TargetName="RowBorder" Property="BorderThickness" Value="0"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,16,0,0" Padding="14,10" CornerRadius="3"
+                        Background="#FFF9E0" BorderBrush="#F0E2A0" BorderThickness="1">
+                    <TextBlock TextWrapping="Wrap" Foreground="#7A6A1E" FontSize="11"
+                               Text="Vain sopimuksen luoja ja kutsutut sisäiset käyttäjät voivat lukea, kommentoida ja muokata sopimusta."/>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button Name="sendInvites"
+                            Content="Lähetä kutsut"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="16,8" 
+                            Click="SendInvites_Click"
+                            />
+                    <Button Content="Peruuta"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            BorderBrush="#D6D6D9"
+                            Padding="16,8"
+                            Margin="8,0,0,0"
+                            IsCancel="True" Click="Cancel_Click"
+                            />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

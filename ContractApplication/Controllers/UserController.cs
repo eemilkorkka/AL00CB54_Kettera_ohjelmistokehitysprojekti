@@ -47,5 +47,19 @@ namespace ContractApplication.Controllers
                 return new Result(false, "Käyttäjätiliä ei pystytty luomaan.");
             }
         }
+
+        public Result GetAllInternalUsers()
+        {
+            try
+            {
+                var users = userRepository.GetAllInternalUsers();
+                return new Result<List<User>>(users, true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return new Result(false, "Tapahtui virhe sisäisiä käyttäjiä hakiessa.");
+            }
+        }
     }
 }

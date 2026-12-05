@@ -1,21 +1,19 @@
 ﻿using ContractApplication.Models;
+using ContractApplication.Repositories;
 using ContractApplication.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ContractApplication.Controllers
 {
     internal class ContractController
     {
         private ContractRepository contractRepository;
+        private UserRepository userRepository;
 
         public ContractController()
         {
             contractRepository = new ContractRepository();
+            userRepository = new UserRepository();
         }
 
         public Result GetContractById(int contractId)
@@ -61,6 +59,67 @@ namespace ContractApplication.Controllers
             {
                 Debug.WriteLine(ex.Message);
                 return new Result(false, "Sopimuksen muokkaus ei onnistunut, yritä uudelleen.");
+            }
+        }
+
+        public Result InviteReviewers(int contractId, List<ContractInvitation> invitations)
+        {
+            var contract = contractRepository.FindById(contractId);
+
+            if (contract == null)
+                return new Result(false, "Sopimusta ei löytynyt.");
+
+            if (Session.UserId != contract.UserId)
+                return new Result(false, "Vain sopimuksen luoja voi kutsuja tarkastajia.");
+
+            if (invitations == null || invitations.Count == 0)
+                return new Result(false, "Ei kutsuja lähetettäväksi.");
+
+            try
+            {
+                foreach (var invitation in invitations)
+                {
+                    var userToInvite = userRepository.FindById(invitation.UserId);
+                    if (userToInvite == null || userToInvite.Type != UserType.Internal)
+                        return new Result(false, $"Käyttäjää ei löytynyt tai käyttäjä ei ole sisäinen käyttäjä.");
+                }
+
+                contractRepository.InviteReviewers(contractId, invitations);
+                contractRepository.UpdateStatus(contractId, ContractStatus.InReview);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tarkastajien kutsuminen epäonnistui, yritä myöhemmin uudelleen.");
+            }
+        }
+
+        public Result GetInternalUsersWithInvitations(int contractId)
+        {
+            try
+            {
+                var users = contractRepository.GetInternalUsersWithInvitations(contractId);
+                return new Result<List<UserWithInvitation>>(users, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe käyttäjiä hakiessa.");
+            }
+        }
+
+        public Result GetInvitedUsers(int contractId)
+        {
+            try
+            {
+                var users = contractRepository.GetInvitedReviewersByContractId(contractId);
+                return new Result<List<User>>(users, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe sopimuksen tarkistajia hakiessa.");
             }
         }
     }

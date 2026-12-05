@@ -27,7 +27,7 @@ namespace ContractApplication.Models
         public string LastName { get; set; }
         public string? Email { get; set; } 
         public string Username { get; set; }
-        public string PasswordHash { get; set; }
+        public string? PasswordHash { get; set; }
         public Role Role { get; set; }
         public UserType Type { get; set; }
 
@@ -44,5 +44,11 @@ namespace ContractApplication.Models
             Role = role;
             Type = type;
         }
+    }
+
+    public class UserWithInvitation : User
+    {
+        public bool IsReviewer { get; set; }
+        public bool IsApprover { get; set; }
     }
 }

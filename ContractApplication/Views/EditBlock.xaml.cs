@@ -51,7 +51,8 @@ namespace ContractApplication.Views
         public EditBlock(int blockId)
         {
             this.blockId = blockId;
-            this.isContractBlock = false;
+            isContractBlock = false;
+            loggedInUserInfo.Content = Session.Display();
 
             Categories = categoryService.LoadCategories();
             var blockToEdit = LoadBlockData(blockId);
@@ -71,6 +72,7 @@ namespace ContractApplication.Views
             blockId = contractBlock.Id;
             isContractBlock = true;
             ContractBlockToEdit = contractBlock;
+            loggedInUserInfo.Content = Session.Display();
 
             Categories = categoryService.LoadCategories();
 

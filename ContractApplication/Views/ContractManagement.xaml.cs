@@ -3,7 +3,6 @@ using ContractApplication.Models;
 using ContractApplication.Services;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics.Contracts;
 using System.Windows;
 using System.Windows.Controls;
 using Block = ContractApplication.Models.Block;
@@ -16,7 +15,7 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class ContractManagement : Window, INotifyPropertyChanged
     {
-        public List<Category> Categories { get; private set; }
+        public List<Category> Categories { get; private set; } = new List<Category>();
         private CategoryService categoryService;
         private BlockController blockController;
         private List<Block> allBlocks = new List<Block>();
@@ -87,7 +86,7 @@ namespace ContractApplication.Views
             foreach (var block in Contract.Blocks)
                 ContractBlocks.Add(block);
 
-            Invite.Visibility = this.contractId.HasValue ? Visibility.Visible : Visibility.Collapsed;
+            Invite.Visibility = this.contractId.HasValue && Session.UserId == Contract.UserId ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public ContractManagement()
@@ -101,6 +100,7 @@ namespace ContractApplication.Views
         private void Initialize()
         {
             this.DataContext = this;
+            loggedInUserInfo.Content = Session.Display();
 
             categoryService = new CategoryService();
             blockController = new BlockController();
@@ -214,6 +214,16 @@ namespace ContractApplication.Views
             ContractBlocks.Remove(contractBlock);
             Renumber();
         }
+
+        private void Invite_Reviewers(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            InviteReviewers window = new InviteReviewers(contractId.Value);
+            window.Show();
+            this.Close();
+        } 
 
         private void Save_Draft(object sender, RoutedEventArgs e)
         {

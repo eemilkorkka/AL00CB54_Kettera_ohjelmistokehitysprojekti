@@ -58,6 +58,14 @@ namespace ContractApplication.Repositories
             return user;
         }
 
+        public List<User> GetAllInternalUsers()
+        {
+            return Database.Instance.Query("users")
+                .Where("type", UserType.Internal.ToString())
+                .Get<User>()
+                .ToList();
+        }
+
         public List<User> GetAll()
         {
             throw new NotImplementedException();

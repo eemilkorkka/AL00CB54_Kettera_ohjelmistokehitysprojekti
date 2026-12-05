@@ -1,4 +1,5 @@
-﻿using ContractApplication.Models;
+﻿using ContractApplication.Controllers;
+using ContractApplication.Models;
 using SqlKata.Execution;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,29 @@ namespace ContractApplication.Repositories.Interfaces
 {
     class ContractRepository : IContractRepository
     {
-        private CommentRepository commentRepo = new CommentRepository();
+        public Contract? FindById(int id)
+        {
+            var contract = Database.Instance.Query("contract")
+                .Where("id", id)
+                .FirstOrDefault<Contract>();
+
+            if (contract == null)
+                return null;
+
+            var contractBlocks = Database.Instance.Query("contract_block")
+                .Where("contractId", contract.Id)
+                .Get<ContractBlock>();
+
+            return new Contract(
+                contract.Id,
+                contract.Title,
+                contract.UserId,
+                contract.Status,
+                contractBlocks.ToList(),
+                contract.CreatedAt,
+                contract.UpdatedAt
+            );
+        }
 
         public void Create(string title, int userId, List<ContractBlock> contractBlocks)
         {
@@ -65,31 +88,59 @@ namespace ContractApplication.Repositories.Interfaces
             Database.Instance.Query("contract_block").Insert(columns, rows);
         }
 
-        public Contract? FindById(int id)
+        public void UpdateStatus(int contractId, ContractStatus contractStatus)
         {
-            //var comments = commentRepo.GetAllByListingId(id);
-
-            var contract = Database.Instance.Query("contract")
-                .Where("id", id)
-                .FirstOrDefault<Contract>();
-
-            if (contract == null)
-                return null;
-
-            var contractBlocks = Database.Instance.Query("contract_block")
-                .Where("contractId", contract.Id)
-                .Get<ContractBlock>();
-
-            return new Contract(
-                contract.Id,
-                contract.Title,
-                contract.UserId,
-                contract.Status,
-                contractBlocks.ToList(),
-                contract.CreatedAt,
-                contract.UpdatedAt
-            );
+            Database.Instance.Query("contract").Where("id", contractId).Update(new
+            {
+                status = contractStatus
+            });
         }
 
+        public void InviteReviewers(int contractId, List<ContractInvitation> invitations)
+        {
+            if (invitations == null || invitations.Count == 0)
+                return;
+
+            string[] columns = new string[] { "contractId", "userId", "isReviewer", "isApprover", "status", "approval", "createdAt" };
+
+            var rows = invitations.Select(i => new object[]
+            {
+                i.ContractId,
+                i.UserId,
+                i.IsReviewer,
+                i.IsApprover,
+                i.Status.ToString(),
+                i.Approval.ToString(),
+                i.CreatedAt
+            });
+
+            Database.Instance.Query("contract_invitations").Insert(columns, rows);
+        }
+
+        public List<UserWithInvitation> GetInternalUsersWithInvitations(int contractId)
+        {
+            var users = Database.Instance.Query("users as u")
+                .Select("u.*")
+                .SelectRaw("COALESCE(ci.isReviewer, 0) as IsReviewer")
+                .SelectRaw("COALESCE(ci.isApprover, 0) as IsApprover")
+                .LeftJoin("contract_invitations as ci", j => j
+                    .On("u.id", "ci.userId")
+                    .Where("ci.contractId", contractId))
+                .Where("u.type", UserType.Internal.ToString())
+                .Get<UserWithInvitation>()
+                .ToList();
+
+            return users;
+        }
+
+        public List<User> GetInvitedReviewersByContractId(int contractId)
+        {
+            return Database.Instance.Query("users as u")
+                .Select("u.*", "ci.isReviewer as IsReviewer", "ci.isApprover as IsApprover")
+                .Join("contract_invitations as ci", "u.id", "ci.userId")
+                .Where("ci.contractId", contractId)
+                .Get<User>()
+                .ToList();
+        }
     }
 }

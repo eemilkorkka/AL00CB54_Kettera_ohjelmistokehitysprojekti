@@ -128,8 +128,8 @@
                                Visibility="Collapsed"/>
                 </StackPanel>
 
-                <TextBlock Grid.Column="1"
-                           Text="Matti Meikäläinen · Sisäinen käyttäjä"
+                <Label Grid.Column="1"
+                           Name="loggedInUserInfo"
                            FontSize="12" Foreground="#8C8F94"
                            VerticalAlignment="Center"/>
             </Grid>
@@ -279,6 +279,7 @@
             <Button Name="Invite"
                     Content="Kutsu tarkastajat"
                     Style="{StaticResource SecondaryButtonStyle}"
+                    Click="Invite_Reviewers"
                     />
         </StackPanel>
 

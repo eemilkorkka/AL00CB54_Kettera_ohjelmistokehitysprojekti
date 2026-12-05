@@ -19,7 +19,7 @@
          Padding="14 0 14 0">
             <Grid>
                 <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="{Binding BlockToEdit.Title}" />
-                <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Admin ● Ylläpitäjä" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" />
             </Grid>
         </Border>
         <Border 

@@ -42,8 +42,6 @@ namespace ContractApplication.Models
         public DateTime UpdatedAt { get; set; }
 
         public List<ContractBlock> Blocks { get; set; } = new List<ContractBlock>();
-        //public List<ContractInvitation> Invitations { get; set; } = new List<ContractInvitation>();
-        //public List<Comment> Comments { get; set; } = new List<Comment>();
 
         public Contract() { }
 

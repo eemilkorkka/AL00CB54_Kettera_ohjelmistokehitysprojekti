@@ -32,6 +32,9 @@ namespace ContractApplication
             canvas.Children.Add(label);
 
             this.Content = canvas;
+
+            ContractManagement window = new ContractManagement(1);
+            window.Show();
         }
     }
 }

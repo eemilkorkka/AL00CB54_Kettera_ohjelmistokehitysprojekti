@@ -10,6 +10,7 @@ namespace ContractApplication.Repositories.Interfaces
     interface IUserRepository
     {
         List<User> GetAll();
+        List<User> GetAllInternalUsers();
         User? FindByUsername(string username);
         User? FindByEmail(string email);
         User? FindById(int id);

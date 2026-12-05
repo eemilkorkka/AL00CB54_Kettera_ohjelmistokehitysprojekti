@@ -1,11 +1,6 @@
 ﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
 using SqlKata.Execution;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ContractApplication.Repositories
 {

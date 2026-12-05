@@ -69,6 +69,7 @@ CREATE TABLE `contract_invitations` (
   `userId` INT NOT NULL,
   `status` ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
   `isApprover` BOOLEAN NOT NULL DEFAULT FALSE,
+  `isReviewer` BOOLEAN NOT NULL DEFAULT 0,
   `approval` ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
   `approvalDecidedAt` TIMESTAMP NULL,
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
