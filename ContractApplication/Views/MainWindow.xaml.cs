@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using ContractApplication.Views;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -31,6 +32,9 @@ namespace ContractApplication
             canvas.Children.Add(label);
 
             this.Content = canvas;
+
+            Blocks blocks = new Blocks();
+            blocks.Show();
         }
     }
 }

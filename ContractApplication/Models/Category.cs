@@ -12,6 +12,8 @@ namespace ContractApplication.Models
         public string Name { get; set; }
         public int BlockCount { get; set; }
         public DateTime CreatedAt { get; set; }
+        public string Display => $"{Name} ({BlockCount})";
+
 
         public Category() { }
 

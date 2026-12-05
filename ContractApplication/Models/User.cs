@@ -11,7 +11,7 @@ namespace ContractApplication.Models
         Admin,
         Member,
         Stakeholder
-    };
+    }
 
     public enum UserType
     {
