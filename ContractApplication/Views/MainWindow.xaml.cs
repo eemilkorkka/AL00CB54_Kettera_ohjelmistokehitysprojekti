@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using ContractApplication.Models;
 using ContractApplication.Views;
+using System.Windows.Navigation;
 
 namespace ContractApplication
 {
@@ -30,7 +31,14 @@ namespace ContractApplication
 
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Uusi sopimus -näkymä tulee tähän.");
+            var nav = new NavigationWindow
+            {
+                Content = new CreateContract(),
+                Width = 1280,
+                Height = 800
+            };
+            nav.Show();
+
         }
     }
 }
