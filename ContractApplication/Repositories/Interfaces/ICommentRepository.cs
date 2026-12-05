@@ -10,5 +10,6 @@ namespace ContractApplication.Repositories.Interfaces
     interface ICommentRepository
     {
         public List<Comment> GetAllByListingId(int id);
+
     }
 }
