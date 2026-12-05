@@ -33,7 +33,7 @@ namespace ContractApplication
         {
             var nav = new NavigationWindow
             {
-                Content = new CreateContract(),
+                //Content = new CreateContract(),
                 Width = 1280,
                 Height = 800
             };
