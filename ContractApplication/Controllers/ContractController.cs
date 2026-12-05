@@ -109,18 +109,18 @@ namespace ContractApplication.Controllers
             }
         }
 
-        public Result GetInvitedUsers(int contractId)
-        {
-            try
-            {
-                var users = contractRepository.GetInvitedReviewersByContractId(contractId);
-                return new Result<List<User>>(users, true);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.Message);
-                return new Result(false, "Tapahtui virhe sopimuksen tarkistajia hakiessa.");
-            }
-        }
+        //public Result GetInvitedUsers(int contractId)
+        //{
+        //    try
+        //    {
+        //        var users = contractRepository.GetInvitedReviewersByContractId(contractId);
+        //        return new Result<List<User>>(users, true);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Debug.WriteLine(ex.Message);
+        //        return new Result(false, "Tapahtui virhe sopimuksen tarkistajia hakiessa.");
+        //    }
+        //}
     }
 }

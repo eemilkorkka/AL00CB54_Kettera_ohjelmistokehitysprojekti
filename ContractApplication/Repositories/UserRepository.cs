@@ -1,6 +1,7 @@
 ﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
 using SqlKata.Execution;
+using System.Reflection.Metadata.Ecma335;
 
 namespace ContractApplication.Repositories
 {
@@ -68,7 +69,7 @@ namespace ContractApplication.Repositories
 
         public List<User> GetAll()
         {
-            throw new NotImplementedException();
+            return Database.Instance.Query("users").Get<User>().ToList();
         }
     }
 }

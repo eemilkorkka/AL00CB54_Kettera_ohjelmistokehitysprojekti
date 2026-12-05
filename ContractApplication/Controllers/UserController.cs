@@ -48,6 +48,20 @@ namespace ContractApplication.Controllers
             }
         }
 
+        public Result GetAllUsers()
+        {
+            try
+            {
+                var users = userRepository.GetAll();
+                return new Result<List<User>>(users, true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return new Result(false, "Tapahtui virhe käyttäjiä hakiessa.");
+            }
+        }
+
         public Result GetAllInternalUsers()
         {
             try

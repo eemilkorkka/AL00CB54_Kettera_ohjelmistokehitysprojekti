@@ -31,6 +31,8 @@ namespace ContractApplication.Models
         public Role Role { get; set; }
         public UserType Type { get; set; }
 
+        public string FullName => $"{FirstName} {LastName}";
+
         public User() { }
 
         public User(int id, string firstName, string lastName, string email, string username, string passwordHash, Role role, UserType type)
