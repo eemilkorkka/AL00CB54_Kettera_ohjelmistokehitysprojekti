@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace ContractApplication.Repositories
 {
-    class ContractViewRepository : IContractViewRepository
+    class ContractRepository : IContractRepository
     {
-        public List<ContractView> GetContract(int contractId)
+        public Contract? GetContract(int contractId)
         {
             return Database.Instance.Query("contract as c")
                 .Select(
@@ -21,7 +21,7 @@ namespace ContractApplication.Repositories
                     "c.userId",
                     "c.status",
                     "c.createdAt"
-                ).Where("c.id", contractId).Get<ContractView>().ToList();
+                ).Where("c.id", contractId).FirstOrDefault<Contract>();
         }
         
 

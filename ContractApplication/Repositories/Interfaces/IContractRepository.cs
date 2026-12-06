@@ -8,8 +8,8 @@ using ContractApplication.Models;
 
 namespace ContractApplication.Repositories.Interfaces
 {
-    internal interface IContractViewRepository
+    internal interface IContractRepository
     {
-        public List<ContractView> GetContract(int contractId);
+        public Contract? GetContract(int contractId);
     }
 }

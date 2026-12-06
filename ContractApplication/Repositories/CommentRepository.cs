@@ -35,8 +35,7 @@ namespace ContractApplication.Repositories
             {
                 body = Content,
                 userId = UserId,
-                contractId = ContractId,
-                createdAt = System.DateTime.Now
+                contractId = ContractId
             });
         }
     }
