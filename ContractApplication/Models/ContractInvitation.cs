@@ -27,6 +27,7 @@ namespace ContractApplication.Models
         public int UserId { get; set; }
         public bool IsApprover { get; set; } = false;
         public bool IsReviewer { get; set; } = false;
+        public bool IsRenter { get; set; } = false;
         public Status Status { get; set; } = Status.Pending;
         public Approval Approval { get; set; } = Approval.Pending;
         public DateTime ApprovalDecidedAt { get; set; } 
@@ -34,13 +35,15 @@ namespace ContractApplication.Models
 
         public ContractInvitation() { }
 
-        public ContractInvitation(int id, int contractId, int userId, bool isApprover, bool isReviewer, Status status, Approval approval, DateTime approvalDecidedAt, DateTime createdAt)
+        public ContractInvitation(int id, int contractId, int userId, bool isApprover, bool isReviewer, 
+            bool isRenter, Status status, Approval approval, DateTime approvalDecidedAt, DateTime createdAt)
         {
             Id = id;
             ContractId = contractId;
             UserId = userId;
             IsApprover = isApprover;
             IsReviewer = isReviewer;
+            IsRenter = isRenter;
             Status = status; 
             Approval = approval;
             ApprovalDecidedAt = approvalDecidedAt;

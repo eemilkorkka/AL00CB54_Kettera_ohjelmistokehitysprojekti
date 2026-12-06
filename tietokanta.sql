@@ -1,6 +1,6 @@
+DROP DATABASE IF EXISTS sopimus_db;
 CREATE DATABASE sopimus_db;
 USE sopimus_db;
-DROP DATABASE sopimus_db;
 
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -69,7 +69,8 @@ CREATE TABLE `contract_invitations` (
   `userId` INT NOT NULL,
   `status` ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
   `isApprover` BOOLEAN NOT NULL DEFAULT FALSE,
-  `isReviewer` BOOLEAN NOT NULL DEFAULT 0,
+  `isReviewer` BOOLEAN NOT NULL DEFAULT FALSE,
+  `isRenter` BOOLEAN NOT NULL DEFAULT FALSE,
   `approval` ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
   `approvalDecidedAt` TIMESTAMP NULL,
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

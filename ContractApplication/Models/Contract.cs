@@ -35,7 +35,7 @@ namespace ContractApplication.Models
     public class Contract
     {
         public int Id { get; set; }
-        public string Title { get; set; }         
+        public string Title { get; set; }
         public int UserId { get; set; }           
         public ContractStatus Status { get; set; } = ContractStatus.Draft;
         public DateTime CreatedAt { get; set; }

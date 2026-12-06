@@ -75,5 +75,23 @@ namespace ContractApplication.Controllers
                 return new Result(false, "Tapahtui virhe sisäisiä käyttäjiä hakiessa.");
             }
         }
+
+        public Result GetUserByEmail(string email)
+        {
+            try
+            {
+                var user = userRepository.FindByEmail(email);
+
+                if (user == null)
+                    return new Result(false, "Käyttäjää ei löytynyt.");
+
+                return new Result<User>(user, true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return new Result(false, "Tapahtui virhe käyttäjää hakiessa.");
+            }
+        }
     }
 }

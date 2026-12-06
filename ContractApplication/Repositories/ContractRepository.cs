@@ -101,7 +101,7 @@ namespace ContractApplication.Repositories.Interfaces
             if (invitations == null || invitations.Count == 0)
                 return;
 
-            string[] columns = new string[] { "contractId", "userId", "isReviewer", "isApprover", "status", "approval", "createdAt" };
+            string[] columns = new string[] { "contractId", "userId", "isReviewer", "isApprover", "isRenter", "status", "approval", "createdAt" };
 
             var rows = invitations.Select(i => new object[]
             {
@@ -109,6 +109,7 @@ namespace ContractApplication.Repositories.Interfaces
                 i.UserId,
                 i.IsReviewer,
                 i.IsApprover,
+                i.IsRenter,
                 i.Status.ToString(),
                 i.Approval.ToString(),
                 i.CreatedAt

@@ -5,8 +5,68 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ContractApplication"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Vuokrasopimukset" Height="650" Width="1100">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Yläpalkki -->
+        <Border Grid.Row="0" BorderBrush="#D6D7DA" BorderThickness="0,0,0,1" Padding="20,16">
+            <Grid>
+                <TextBlock Text="Vuokrasopimukset" FontSize="18" FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Matti Meikäläinen · Sisäinen käyttäjä"
+                           FontSize="12" Foreground="#8C8F94"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Työkalurivi -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,20,20,12">
+
+            <StackPanel Width="320" Margin="0,0,16,0">
+                <TextBlock Text="Haku" FontSize="11" Foreground="#8C8F94" Margin="0,0,0,4"/>
+                <TextBox Name="searchBox" Style="{StaticResource RoundedTextBoxStyle}"/>
+            </StackPanel>
+
+            <StackPanel Width="180" Margin="0,0,16,0">
+                <TextBlock Text="Tila" FontSize="11" Foreground="#8C8F94" Margin="0,0,0,4"/>
+                <ComboBox Name="statusBox" Height="32">
+                    <ComboBoxItem Content="Kaikki" IsSelected="True"/>
+                    <ComboBoxItem Content="Luonnos"/>
+                    <ComboBoxItem Content="Sisäisessä hyväksynnässä"/>
+                    <ComboBoxItem Content="Odottaa vuokralaista"/>
+                    <ComboBoxItem Content="Hyväksytty"/>
+                </ComboBox>
+            </StackPanel>
+
+            <Button Name="newContractButton" Content="Uusi sopimus"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    VerticalAlignment="Bottom"
+                    Click="newContractButton_Click"/>
+
+        </StackPanel>
+
+        <!-- Sopimuslista -->
+        <ListView Grid.Row="2" Name="contractList" Margin="20,0,20,20"
+                  BorderBrush="#D6D7DA" BorderThickness="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Otsikko" Width="400"
+                                    DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Vuokralainen" Width="250"
+                                    DisplayMemberBinding="{Binding Customer}"/>
+                    <GridViewColumn Header="Tila" Width="200"
+                                    DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Päivitetty" Width="140"
+                                    DisplayMemberBinding="{Binding Updated, StringFormat=dd.MM.yyyy}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
 
     </Grid>
 </Window>

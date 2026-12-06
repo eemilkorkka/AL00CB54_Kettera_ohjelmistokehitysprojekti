@@ -1,5 +1,7 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 
 namespace ContractApplication.Views
@@ -7,14 +9,32 @@ namespace ContractApplication.Views
     /// <summary>
     /// Interaction logic for ContractApprovals.xaml
     /// </summary>
-    public partial class ContractApprovals : Window
+    public partial class ContractApprovals : Window, INotifyPropertyChanged
     {
         private int? contractId = null;
         private readonly ContractController contractController;
+        private readonly UserController userController;
         public List<Approver> Approvers { get; private set; } = new List<Approver>();
         private Contract contract;
         public string WindowTitle => $"Hyväksyntä — {contract.Title}";
-        public bool CanInviteTenant => Approvers.Any() && Approvers.All(a => a.ApprovalStatus == ApprovalStatus.Approved);
+
+        private string tenantEmail = "";
+
+        public string TenantEmail
+        {
+            get => tenantEmail;
+            set
+            {
+                tenantEmail = value;
+                OnPropertyChanged(nameof(CanInviteTenant));
+            }
+        }
+
+        public bool AllApproved =>
+            Approvers.Any() && Approvers.All(a => a.ApprovalStatus == ApprovalStatus.Approved);
+
+        public bool CanInviteTenant => AllApproved && IsValidEmail(TenantEmail);
+
         public string InviteDescription
         {
             get
@@ -31,6 +51,8 @@ namespace ContractApplication.Views
             }
         }
 
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         public ContractApprovals(int contractId)
         {
             InitializeComponent();
@@ -38,6 +60,7 @@ namespace ContractApplication.Views
             this.contractId = contractId;
 
             contractController = new ContractController();
+            userController = new UserController();
 
             LoadContract();
             LoadApprovers();
@@ -79,6 +102,62 @@ namespace ContractApplication.Views
             {
                 Approvers = approvers.Data;
             }
+        }
+
+        private static bool IsValidEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email)) return false;
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email.Trim());
+                return addr.Address == email.Trim();
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+        }
+        private void Invite_Renter_Click(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            var userResult = userController.GetUserByEmail(tenantEmail);
+
+            if (!userResult.Success)
+            {
+                MessageBox.Show(userResult.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            ContractInvitation invitation = new ContractInvitation();
+
+            if (userResult is Result<User> user && user.Data != null)
+            {
+                invitation.ContractId = contractId.Value;
+                invitation.UserId = user.Data.Id;
+                invitation.IsReviewer = true;
+                invitation.IsRenter = true;
+                invitation.IsApprover = false;
+                invitation.CreatedAt = DateTime.Now;
+            }
+
+            var inviteResult = contractController.InviteReviewers(contractId.Value, new List<ContractInvitation> { invitation });
+
+            if (!inviteResult.Success)
+            {
+                MessageBox.Show(userResult.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Vuokralainen kutsuttu onnistuneesti.", "Vuokralainen kutsuttu", MessageBoxButton.OK);
+            }
+        }
+
+        protected void OnPropertyChanged(string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

@@ -77,11 +77,21 @@ namespace ContractApplication.Controllers
 
             try
             {
+                var approvers = contractRepository.GetApproversByContractId(contractId);
+                bool hasBeenApproved = approvers.Any() && approvers.All(a => a.ApprovalStatus == ApprovalStatus.Approved);
+
                 foreach (var invitation in invitations)
                 {
                     var userToInvite = userRepository.FindById(invitation.UserId);
-                    if (userToInvite == null || userToInvite.Type != UserType.Internal)
-                        return new Result(false, "Käyttäjää ei löytynyt tai käyttäjä ei ole sisäinen käyttäjä.");
+
+                    if (userToInvite == null )
+                        return new Result(false, "Käyttäjää ei löytynyt.");
+
+                    if (userToInvite.Type == UserType.External)
+                    {
+                        if (!hasBeenApproved)
+                            return new Result(false, "Kaikki sisäiset käyttäjät eivät ole vielä hyväksyneet sopimusta.");
+                    }
                 }
 
                 contractRepository.InviteReviewers(contractId, invitations);

@@ -93,12 +93,26 @@
                    Foreground="#8C8F94"
                    FontSize="13" />
 
+                <TextBlock Text="Vuokralaisen sähköposti"
+                   Margin="0 0 0 6"
+                   FontSize="12"
+                   Foreground="#8C8F94" />
+
+                <TextBox Text="{Binding TenantEmail, UpdateSourceTrigger=PropertyChanged}"
+                 Style="{StaticResource RoundedTextBoxStyle}"
+                 IsEnabled="{Binding AllApproved}"
+                 MaxWidth="250"
+                 HorizontalAlignment="Left"
+                 Width="250"
+                 Margin="0 0 0 16" />
+
                 <Button Content="Kutsu vuokralainen"
                     Style="{StaticResource PrimaryButtonStyle}"
                     Command="{Binding InviteTenantCommand}"
                     IsEnabled="{Binding CanInviteTenant}" 
                     Width="150"
                     HorizontalAlignment="Left"
+                    Click="Invite_Renter_Click"
                 />
             </StackPanel>
         </Border>
