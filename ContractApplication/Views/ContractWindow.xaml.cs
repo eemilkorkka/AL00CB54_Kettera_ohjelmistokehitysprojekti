@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -33,15 +34,38 @@ namespace ContractApplication.Views
 
             _contractId = contractId;
             var contract = _Contractcontroller.LoadContract(_contractId);
-            var comment = _commentController.GetForContract(_contractId);
-  
+            if (contract == null) { MessageBox.Show("Sopimusken avaaminen epäonnistui."); }
+            else
+            {
+                ContractContent.Text = contract.Body;
+                PageTitle.Content = contract.Title;
+            }
 
+
+            LoadComment();
+
+        }
+
+        private void LoadComment()
+        {
+            CommentList.ItemsSource = _commentController.GetForContract(_contractId).Data;
+            NewCommentBox.Clear();
         }
 
         public void postComment(string content)
         {
             _commentController.Add(_contractId, content);
-            _commentController.GetForContract(_contractId);
+            LoadComment();
+        }
+
+        private void SendCommentButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            string c = NewCommentBox.Text.Trim();
+            if (c == "") { MessageBox.Show("Et voi lähettää tyhjää kommenttia."); }
+            else { postComment(c); }
+
+
         }
     }
 }

@@ -5,8 +5,47 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ContractApplication.Views"
         mc:Ignorable="d"
-        Title="Window1" Height="450" Width="800">
+        Title="ContractWindow" Height="450" Width="800">
+
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Border Height="auto"
+     VerticalAlignment="Stretch"
+     BorderThickness="1"
+     BorderBrush="#D6D6D9"
+     Padding="14 0 14 0">
+            <Grid>
+                <Label x:Name="PageTitle" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="24 24 24 24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="75*" />
+                <ColumnDefinition Width="289*" />
+                <ColumnDefinition Width="12*"/>
+            </Grid.ColumnDefinitions>
+            
+            
+            <TextBox x:Name="ContractContent"  HorizontalAlignment="Left" Margin="10,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center" Width="524" Grid.ColumnSpan="2" Height="316" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+            <ListBox x:Name ="CommentList" Grid.Column="1" Margin="404,10,10,73" Grid.ColumnSpan="2">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0 0 0 6">
+                            <TextBlock Text="{Binding AuthorName}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding AuthorType}" FontWeight="Light"/>
+                            <TextBlock Text="{Binding Body}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBox x:Name="NewCommentBox" Grid.Column="1" HorizontalAlignment="Left" Margin="404,268,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="188" Height="25" Grid.ColumnSpan="2"/>
+            <Button x:Name="SendCommentButton" Grid.Column="1" Content="Lähetä" HorizontalAlignment="Left" Margin="404,298,0,0" VerticalAlignment="Top" Background="#FFBFBBBB" Height="28" Width="94" Click="SendCommentButton_Click"/>
+        </Grid>
     </Grid>
 </Window>

@@ -31,7 +31,7 @@ namespace ContractApplication.Repositories
 
         public void AddComment(string Content, int UserId, int ContractId)
         {
-            Database.Instance.Query("comment").AsInsert(new
+            Database.Instance.Query("comment").Insert(new
             {
                 body = Content,
                 userId = UserId,
