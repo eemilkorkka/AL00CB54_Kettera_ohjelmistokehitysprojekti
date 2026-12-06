@@ -26,7 +26,8 @@ namespace ContractApplication.Controllers
 
         // Contract ID pitää saada edellisestä siirtymästä, että voi ladata sopimuksen täälä ja sopimukseen kuuluvat kommentit
         // Kaikki kommentit joko listaan mistä filtteri valitsee näytettävät kommentit (-> user auth)
-        // Kommenttien lisääminen
+
+        // Kommenttien lisääminen // Pitäis olla toimiva, mutta pitää muistaa aina LADATA kommentit uudestaan aina kun niitä julkaisee!!!!!!
 
     }
 }
