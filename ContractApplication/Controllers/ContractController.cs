@@ -81,7 +81,7 @@ namespace ContractApplication.Controllers
                 {
                     var userToInvite = userRepository.FindById(invitation.UserId);
                     if (userToInvite == null || userToInvite.Type != UserType.Internal)
-                        return new Result(false, $"Käyttäjää ei löytynyt tai käyttäjä ei ole sisäinen käyttäjä.");
+                        return new Result(false, "Käyttäjää ei löytynyt tai käyttäjä ei ole sisäinen käyttäjä.");
                 }
 
                 contractRepository.InviteReviewers(contractId, invitations);
@@ -109,18 +109,18 @@ namespace ContractApplication.Controllers
             }
         }
 
-        //public Result GetInvitedUsers(int contractId)
-        //{
-        //    try
-        //    {
-        //        var users = contractRepository.GetInvitedReviewersByContractId(contractId);
-        //        return new Result<List<User>>(users, true);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Debug.WriteLine(ex.Message);
-        //        return new Result(false, "Tapahtui virhe sopimuksen tarkistajia hakiessa.");
-        //    }
-        //}
+        public Result GetApproversByContractId(int contractId)
+        {
+            try
+            {
+                var approvers = contractRepository.GetApproversByContractId(contractId);
+                return new Result<List<Approver>>(approvers, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe käyttäjiä hakiessa.");
+            }
+        }
     }
 }

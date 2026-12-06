@@ -28,7 +28,7 @@ namespace ContractApplication.Views
             }
         }
 
-        private ContractController contractController;
+        private readonly ContractController contractController;
         private int contractId;
 
         public InviteReviewers(int contractId)

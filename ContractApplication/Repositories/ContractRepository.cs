@@ -133,14 +133,16 @@ namespace ContractApplication.Repositories.Interfaces
             return users;
         }
 
-        //public List<User> GetInvitedReviewersByContractId(int contractId)
-        //{
-        //    return Database.Instance.Query("users as u")
-        //        .Select("u.*", "ci.isReviewer as IsReviewer", "ci.isApprover as IsApprover")
-        //        .Join("contract_invitations as ci", "u.id", "ci.userId")
-        //        .Where("ci.contractId", contractId)
-        //        .Get<User>()
-        //        .ToList();
-        //}
+        public List<Approver> GetApproversByContractId(int contractId)
+        {
+            return Database.Instance.Query("users as u")
+                .Select("u.*")
+                .Select("ci.approval as ApprovalStatus", "ci.approvalDecidedAt as ApprovedAt")
+                .Join("contract_invitations as ci", "u.id", "ci.userId")
+                .Where("ci.contractId", contractId)
+                .Where("ci.isApprover", true)
+                .Get<Approver>()
+                .ToList();
+        }
     }
 }

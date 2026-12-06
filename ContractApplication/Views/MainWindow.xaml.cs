@@ -33,7 +33,7 @@ namespace ContractApplication
 
             this.Content = canvas;
 
-            ContractManagement window = new ContractManagement(1);
+            ContractApprovals window = new ContractApprovals(1);
             window.Show();
         }
     }

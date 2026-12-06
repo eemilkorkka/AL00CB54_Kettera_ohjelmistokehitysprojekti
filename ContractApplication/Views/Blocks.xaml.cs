@@ -24,13 +24,13 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class Blocks : Window, INotifyPropertyChanged
     {
-        private CategoryService categoryService;
+        private readonly CategoryService categoryService;
         private List<Category> categories = new List<Category>();
 
         private List<Block> allBlocks = new List<Block>();
         private List<Block> blocksToDisplay = new List<Block>();
         private Block? selectedBlock = null;
-        private BlockController blockController;
+        private readonly BlockController blockController;
         private int selectedCategoryIndex = 0;
 
         public int SelectedCategoryIndex
