@@ -24,6 +24,8 @@ namespace ContractApplication
         {
             InitializeComponent();
             this.DataContext = this;
+            loggedInUserInfo.Text = Session.Display();
+
             contractController = new ContractController();
 
             if (!Session.UserId.HasValue)

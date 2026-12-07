@@ -30,7 +30,7 @@ namespace ContractApplication.Views
         public ContractWindow(int contractId)
         {
             InitializeComponent();
-
+            loggedInUserInfo.Content = Session.Display();
 
             _contractId = contractId;
             var tulos = _Contractcontroller.GetContractById(_contractId) as Result<Contract>;

@@ -35,9 +35,10 @@ namespace ContractApplication.Views
             InitializeComponent();
             this.DataContext = this;
             this.contractId = contractId;
+            loggedInUserInfo.Content = Session.Display();
 
             contractController = new ContractController();
-
+            
             LoadContract();
             LoadApprovers();
            

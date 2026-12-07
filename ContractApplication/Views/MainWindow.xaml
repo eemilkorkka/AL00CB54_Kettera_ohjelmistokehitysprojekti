@@ -24,7 +24,7 @@
             <Grid>
                 <TextBlock Text="Vuokrasopimukset" FontSize="18" FontWeight="Bold"
                            VerticalAlignment="Center"/>
-                <TextBlock Text="Matti Meikäläinen · Sisäinen käyttäjä"
+                <TextBlock Name="loggedInUserInfo" Text=""
                            FontSize="12" Foreground="#8C8F94"
                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
             </Grid>
