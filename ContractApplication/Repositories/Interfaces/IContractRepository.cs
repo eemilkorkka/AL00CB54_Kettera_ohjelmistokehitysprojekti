@@ -15,6 +15,6 @@ namespace ContractApplication.Repositories.Interfaces
         public void Update(int contractId, string title, List<ContractBlock> contractBlocks);
         public void UpdateStatus(int contractId, ContractStatus status);
         public List<UserWithInvitation> GetInternalUsersWithInvitations(int contractId);
-        public List<Approver> GetApproversByContractId(int contractId);   
+        public List<Approver> GetApproversByContractId(int contractId);
     }
 }

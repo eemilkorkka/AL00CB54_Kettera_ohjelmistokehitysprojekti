@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace ContractApplication.Models
 {
-    class Comment
+    public class Comment
     {
         #region Comment taulun sarakkeet
         public int Id { get; set; }

@@ -41,14 +41,16 @@ namespace ContractApplication
 
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
-            var nav = new NavigationWindow
-            {
-                //Content = new CreateContract(),
-                Width = 1280,
-                Height = 800
-            };
-            nav.Show();
+            new ContractManagement().Show();
+        }
 
+
+        private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (contractList.SelectedItem is Contract valittu)
+            {
+                new ContractManagement(valittu.Id).Show();
+            }
         }
     }
 }

@@ -29,9 +29,14 @@ namespace ContractApplication.Repositories
                 .ToList();
         }
 
-        public void Create(string body, int userId, int contractId)
+        public void AddComment(string Content, int UserId, int ContractId)
         {
-            Database.Instance.Query("comment").Insert(new { body, userId, contractId });
+            Database.Instance.Query("comment").Insert(new
+            {
+                body = Content,
+                userId = UserId,
+                contractId = ContractId
+            });
         }
     }
 }
