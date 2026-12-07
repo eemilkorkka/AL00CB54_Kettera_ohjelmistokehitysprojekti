@@ -9,9 +9,11 @@ namespace ContractApplication.Models
     public class Contract
     {
         public int Id { get; set; }
-        public string Title { get; set; }
-        public string Customer { get; set; }
-        public string Status { get; set; }
-        public DateTime Updated { get; set; }
+        public string Title { get; set; } = "";
+        public string Body { get; set; } = "";
+        public int UserId { get; set; }
+        public int Status { get; set; } // ENUM('completed', 'pending', 'rejected')
+        public DateTime CreatedAt { get; set; }
+
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +10,6 @@ namespace ContractApplication.Repositories.Interfaces
     interface ICommentRepository
     {
         public List<Comment> GetAllByListingId(int id);
-
+        public void AddComment(string content, int userid, int contractid);
     }
 }
