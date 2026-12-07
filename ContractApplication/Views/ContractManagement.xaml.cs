@@ -286,7 +286,6 @@ namespace ContractApplication.Views
                 ContractBlocks[i].Position = i;
         }
 
-<<<<<<< HEAD
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             if (contractId == null)
@@ -305,11 +304,11 @@ namespace ContractApplication.Views
 
             LoadBlocks();
             FilterBlocksByCategory(SelectedCategoryId);
-=======
+        }
+
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
 
->>>>>>> origin/main
         }
     }
 }
