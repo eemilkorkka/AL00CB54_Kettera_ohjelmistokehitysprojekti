@@ -296,5 +296,10 @@ namespace ContractApplication.Views
 
             new ContractWindow(contractId.Value).Show();
         }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            new BlockCreation().Show();
+        }
     }
 }

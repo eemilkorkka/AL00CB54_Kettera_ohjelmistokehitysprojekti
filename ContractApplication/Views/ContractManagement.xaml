@@ -167,7 +167,7 @@
                            VerticalAlignment="Center"/>
                             <Button Content="+ Uusi palikka"
                         Style="{StaticResource RowLinkButton}"
-                        HorizontalAlignment="Right"
+                        HorizontalAlignment="Right" Click="Button_Click_1"
                         />
                         </Grid>
                     </Border>
