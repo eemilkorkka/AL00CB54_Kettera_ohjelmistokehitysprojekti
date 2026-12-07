@@ -32,12 +32,6 @@ namespace ContractApplication
 
             LoadContracts();
             LoadInvitations();
-
-            this.Activated += (s, e) =>
-            {
-                LoadContracts();
-                LoadInvitations();
-            };
         }
 
         private void LoadContracts()
@@ -55,7 +49,6 @@ namespace ContractApplication
             {
                 Contracts = contract.Data;
                 contractList.ItemsSource = Contracts;
-                _Contracts = Contracts;
             }
         }
 
