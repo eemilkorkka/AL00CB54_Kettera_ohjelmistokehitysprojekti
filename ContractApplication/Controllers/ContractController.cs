@@ -34,6 +34,20 @@ namespace ContractApplication.Controllers
             }
         }
 
+        public Result GetAllContracts()
+        {
+            try
+            {
+                var contracts = contractRepository.GetAll();
+                return new Result<List<Contract>>(contracts, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe sopimuksia hakiessa.");
+            }
+        }
+
         public Result CreateContract(string title, int userId, List<ContractBlock> contractBlocks)
         {
             try

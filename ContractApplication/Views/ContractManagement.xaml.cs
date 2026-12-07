@@ -285,5 +285,10 @@ namespace ContractApplication.Views
             for (int i = 0; i < ContractBlocks.Count; i++)
                 ContractBlocks[i].Position = i;
         }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

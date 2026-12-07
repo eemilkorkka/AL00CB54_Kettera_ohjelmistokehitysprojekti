@@ -6,27 +6,34 @@ using System.Windows.Controls;
 using ContractApplication.Models;
 using ContractApplication.Views;
 using System.Windows.Navigation;
+using ContractApplication.Controllers;
 
 namespace ContractApplication
 {
     public partial class MainWindow : Window
     {
+        public List<Contract> Contracts { get; private set; }
+        private readonly ContractController contractController;
+
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = this;
+            contractController= new ContractController();
 
-            var lista = new List<Contract>
+            var result = contractController.GetAllContracts();
+
+            if (!result.Success)
             {
-                new Contract { Id = 1, Title = "Vuokrasopimus — Koivukatu 12 A 4",
-                               Customer = "Anna Korhonen", Status = "Luonnos",
-                               Updated = new DateTime(2026, 11, 3) },
+                MessageBox.Show(result.Error ?? "Tapahtui virhe sopimuksia hakiessa.", "Virhe",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
-                new Contract { Id = 2, Title = "Liikehuoneisto — Kauppakatu 3",
-                               Customer = "Kahvila Puro Oy", Status = "Sisäisessä hyväksynnässä",
-                               Updated = new DateTime(2026, 11, 2) }
-            };
-
-            contractList.ItemsSource = lista;
+            if (result is Result<List<Contract>> contract && contract.Data != null)
+            {
+                Contracts = contract.Data;
+            }
         }
 
         private void newContractButton_Click(object sender, RoutedEventArgs e)

@@ -1,0 +1,238 @@
+﻿<Window x:Class="ContractApplication.Views.ContractReview"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ContractApplication.Views"
+        mc:Ignorable="d"
+        Title="ContractReview" Height="450" Width="800">
+    <Window.Resources>
+        <Style x:Key="RowLinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#8C8F94"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#1C1C1E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PaletteItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="row"
+                    Background="Transparent"
+                    BorderBrush="#E4E4E7"
+                    BorderThickness="0,0,0,1"
+                    Padding="14,6">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="row" Property="Background" Value="#FAFAFB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PanelHeader" TargetType="Border">
+            <Setter Property="Background" Value="#F5F6F7"/>
+            <Setter Property="BorderBrush" Value="#D6D6D9"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="14,10"/>
+        </Style>
+
+        <Style x:Key="ContractNameBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1C1C1E"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D6D6D9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="box"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="#8C8F94"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="#1C1C1E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Yläpalkki ===== -->
+        <Border Grid.Row="0" BorderBrush="#D6D6D9" BorderThickness="0,0,0,1" Padding="20,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Left" Width="480">
+                    <TextBlock Text="SOPIMUKSEN NIMI"
+                           FontSize="11" FontWeight="Medium" Foreground="#8C8F94"
+                           Margin="0,0,0,4"/>
+                    <Label Name="contractName" Content="{Binding Contract.Title}" FontWeight="Bold" FontSize="18" />
+                    <TextBlock Name="contractNameError"
+                           Text="Anna sopimukselle nimi."
+                           FontSize="11" Foreground="#B3261E"
+                           Margin="0,4,0,0"
+                           Visibility="Collapsed"/>
+                </StackPanel>
+
+                <Label Grid.Column="1"
+                       Name="loggedInUserInfo"
+                       FontSize="12" Foreground="#8C8F94"
+                       VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Margin="20,16,20,0"
+            Background="#FAF5E1" BorderBrush="#E6D9A6" BorderThickness="1"
+            CornerRadius="4" Padding="14,10">
+            <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#66552B"
+                   Text="Olet tarkastaja. Lue sopimus ja hyväksy tai hylkää se."/>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="20,16,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource PanelHeader}">
+                        <Grid>
+                            <TextBlock Text="TARKASTAJAT"
+                       FontSize="11" FontWeight="Medium" Foreground="#8C8F94"
+                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="2" Name="blockPalette"
+                  ItemsSource="{Binding Approvers}"
+                  BorderThickness="0"
+                  HorizontalContentAlignment="Stretch"
+                  ItemContainerStyle="{StaticResource PaletteItemStyle}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FullName}" FontSize="14" FontWeight="Medium"/>
+                                        <TextBlock Text="{Binding Approval}" FontSize="12"/>
+                                    </StackPanel>
+
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+            <!-- Sopimuksen rakenne -->
+            <Border Grid.Column="2" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource PanelHeader}">
+                        <TextBlock Text="SOPIMUKSEN OSAT"
+                               FontSize="11" FontWeight="Medium" Foreground="#8C8F94"/>
+                    </Border>
+
+                    <ListBox Grid.Row="1" 
+                         ItemsSource="{Binding Contract.Blocks}"
+                         Name="contractParts"
+                         BorderThickness="0"
+                         HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                                            <TextBlock Text="{Binding DisplayNumber}" FontSize="13" FontWeight="Medium"/>
+                                            <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium" Margin="8 0 0 0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Body}"
+                                           FontSize="11" Foreground="#8C8F94"
+                                           Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ===== Napit ===== -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="20">
+            <Button Content="Esikatsele" Style="{StaticResource PrimaryButtonStyle}" />
+            <Button Content="Hyväksy" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" />
+            <Button Content="Hylkää" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" />
+        </StackPanel>
+    </Grid>
+</Window>

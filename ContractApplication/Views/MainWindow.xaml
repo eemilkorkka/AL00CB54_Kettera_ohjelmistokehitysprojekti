@@ -53,17 +53,18 @@
 
         <!-- Sopimuslista -->
         <ListView Grid.Row="2" Name="contractList" Margin="20,0,20,20"
-                  BorderBrush="#D6D7DA" BorderThickness="1">
+          ItemsSource="{Binding Contracts}"
+          BorderBrush="#D6D7DA" BorderThickness="1">
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Otsikko" Width="400"
-                                    DisplayMemberBinding="{Binding Title}"/>
+                            DisplayMemberBinding="{Binding Title}"/>
                     <GridViewColumn Header="Vuokralainen" Width="250"
-                                    DisplayMemberBinding="{Binding Customer}"/>
+                            DisplayMemberBinding="{Binding Renter}"/>
                     <GridViewColumn Header="Tila" Width="200"
-                                    DisplayMemberBinding="{Binding Status}"/>
+                            DisplayMemberBinding="{Binding Status}"/>
                     <GridViewColumn Header="Päivitetty" Width="140"
-                                    DisplayMemberBinding="{Binding Updated, StringFormat=dd.MM.yyyy}"/>
+                            DisplayMemberBinding="{Binding UpdatedAt, StringFormat=dd.MM.yyyy}"/>
                 </GridView>
             </ListView.View>
         </ListView>

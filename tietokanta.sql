@@ -100,3 +100,66 @@ CREATE TABLE `comment` (
 -- Bcrypt algoritmia käyttäen
 INSERT INTO users (firstName, lastName, username, password, role, type) VALUES ("Matti", "Meikäläinen", "test_admin", "$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW", "admin", "internal");
 
+-- =====================================================================
+-- Testidata demoa varten.
+-- Olettaa että tiedosto ajetaan alusta (DROP DATABASE), jolloin
+-- test_admin saa id:n 1 ja virpi id:n 2.
+-- =====================================================================
+
+-- Ulkoinen käyttäjä. Tunnus: virpi  Salasana: admin123
+INSERT INTO users (firstName, lastName, email, username, password, role, type) VALUES
+('Virpi', 'Vuokralainen', 'virpi@example.com', 'virpi',
+ '$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW',
+ 'Stakeholder', 'External');
+ 
+ INSERT INTO users (firstName, lastName, email, username, password, role, type) VALUES
+('Maija', 'Meikäläinen', 'maijameikalainen@example.com	', 'maijameikalainen',
+ '$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW',
+ 'Member', 'Internal');
+
+-- Palikkakategoriat
+INSERT INTO contract_block_category (id, name) VALUES
+(1, 'Asuinhuoneisto'),
+(2, 'Liikehuoneisto'),
+(3, 'Yleiset ehdot');
+
+-- Palikkapohjat
+INSERT INTO block (id, categoryId, title, body, createdAt, updatedAt) VALUES
+(1, 1, '1 § Vuokrakohde',
+ 'Vuokranantaja vuokraa vuokralaiselle osoitteessa Koivukatu 12 A 4, 15100 Lahti sijaitsevan 42 m² huoneiston.',
+ CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(2, 1, '2 § Vuokra-aika',
+ 'Vuokrasuhde alkaa 1.1.2027 ja on voimassa toistaiseksi. Irtisanomisaika on vuokralaiselle yksi kuukausi ja vuokranantajalle kolme kuukautta.',
+ CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(3, 3, '3 § Vuokra ja maksaminen',
+ 'Kuukausivuokra on 780 euroa. Vuokra maksetaan kuukauden 5. päivään mennessä vuokranantajan ilmoittamalle tilille.',
+ CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 3, '4 § Vakuus',
+ 'Vuokralainen maksaa ennen vuokrasuhteen alkamista yhden kuukauden vuokraa vastaavan vakuuden.',
+ CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Sopimukset
+INSERT INTO contract (id, title, body, userId, status) VALUES
+(1, 'Vuokrasopimus – Koivukatu 12 A 4', '', 1, 'inReview'),
+(2, 'Liikehuoneisto – Kauppakatu 3', '', 1, 'approved');
+
+-- Sopimukseen 1 kootut palikat
+INSERT INTO contract_block (contractId, position, sourceBlockId, title, body) VALUES
+(1, 0, 1, '1 § Vuokrakohde',
+ 'Vuokranantaja vuokraa vuokralaiselle osoitteessa Koivukatu 12 A 4, 15100 Lahti sijaitsevan 42 m² huoneiston.'),
+(1, 1, 2, '2 § Vuokra-aika',
+ 'Vuokrasuhde alkaa 1.1.2027 ja on voimassa toistaiseksi. Irtisanomisaika on vuokralaiselle yksi kuukausi ja vuokranantajalle kolme kuukautta.'),
+(1, 2, 3, '3 § Vuokra ja maksaminen',
+ 'Kuukausivuokra on 780 euroa. Vuokra maksetaan kuukauden 5. päivään mennessä vuokranantajan ilmoittamalle tilille.'),
+(1, 3, 4, '4 § Vakuus',
+ 'Vuokralainen maksaa ennen vuokrasuhteen alkamista yhden kuukauden vuokraa vastaavan vakuuden.');
+
+-- Vuokralainen kutsuttu sopimukseen 1
+INSERT INTO contract_invitations (contractId, userId, status) VALUES
+(1, 2, 'accepted');
+
+-- Kommentit sopimukseen 1
+INSERT INTO comment (body, userId, contractId) VALUES
+('Vuokra-aika tarkistettu, ehdot ok.', 1, 1),
+('Voisiko irtisanomisaikaa lyhentää kahteen kuukauteen?', 2, 1),
+('Vakuus tuntuu korkealta, onko se neuvoteltavissa?', 2, 1);
