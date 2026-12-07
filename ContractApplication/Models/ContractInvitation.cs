@@ -33,10 +33,12 @@ namespace ContractApplication.Models
         public DateTime ApprovalDecidedAt { get; set; } 
         public DateTime CreatedAt { get; set; }
 
+        public string? ContractTitle { get; set; }
+
         public ContractInvitation() { }
 
         public ContractInvitation(int id, int contractId, int userId, bool isApprover, bool isReviewer, 
-            bool isRenter, Status status, Approval approval, DateTime approvalDecidedAt, DateTime createdAt)
+            bool isRenter, Status status, Approval approval, DateTime approvalDecidedAt, DateTime createdAt, string? contractTitle)
         {
             Id = id;
             ContractId = contractId;
@@ -48,6 +50,7 @@ namespace ContractApplication.Models
             Approval = approval;
             ApprovalDecidedAt = approvalDecidedAt;
             CreatedAt = createdAt;
+            ContractTitle = contractTitle;
         }
     }
 }

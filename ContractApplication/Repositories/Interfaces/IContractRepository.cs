@@ -12,11 +12,14 @@ namespace ContractApplication.Repositories.Interfaces
         public Contract? FindById(int id);
         public List<Contract> GetAll();
         public List<Contract> GetRentersContracts(int renterId);
-        public void Create(string title, int userId, List<ContractBlock> contractBlocks);
+        public List<ContractInvitation> GetInvitationsByUserId(int userId);
+        public Contract Create(string title, int userId, List<ContractBlock> contractBlocks);
         public void Update(int contractId, string title, List<ContractBlock> contractBlocks);
         public void UpdateStatus(int contractId, ContractStatus status);
         public void AcceptContract(int contractId);
         public void RejectContract(int contractId);
+        public void AcceptInvitation(int invitationId);
+        public void RejectInvitation(int invitationId);
         public List<UserWithInvitation> GetInternalUsersWithInvitations(int contractId);
         public List<Approver> GetApproversByContractId(int contractId);
     }

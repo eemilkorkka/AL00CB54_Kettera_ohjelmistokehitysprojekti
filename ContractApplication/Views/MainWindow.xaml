@@ -104,11 +104,14 @@
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
                                     <Button Content="Hyväksy"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Padding="12,3" Margin="0,0,8,0"/>
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Padding="12,3" Margin="0,0,8,0"
+                                        Click="Accept_Invitation_Click"
+                                    />
                                     <Button Content="Hylkää"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Padding="12,3"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Padding="12,3"
+                                        Click="Reject_Invitation_Click" 
                                     />
                                 </StackPanel>
                             </DataTemplate>
@@ -119,3 +122,4 @@
         </ListView>
     </Grid>
 </Window>
+
