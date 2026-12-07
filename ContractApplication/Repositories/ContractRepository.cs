@@ -163,14 +163,21 @@ namespace ContractApplication.Repositories.Interfaces
         public List<Contract> GetAll()
         {
             return Database.Instance.Query("contract as c")
-             .LeftJoin("contract_invitations as ci", join => join
-                 .On("ci.contractId", "c.id")
+
+             .LeftJoin("contract_invitations as ci", join => join.On("ci.contractId", "c.id")
+
                  .Where("ci.isRenter", 1))
+
              .LeftJoin("users as u", "u.id", "ci.userId")
+
              .Select("c.*")
+
              .SelectRaw("GROUP_CONCAT(CONCAT(u.firstName, ' ', u.lastName) SEPARATOR ', ') AS renter")
+
              .GroupBy("c.id")
+
              .Get<Contract>()
+
              .ToList();
         }
 

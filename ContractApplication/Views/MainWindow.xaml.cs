@@ -17,6 +17,7 @@ namespace ContractApplication
     public partial class MainWindow : Window
     {
         public List<Contract> Contracts { get; private set; } = new List<Contract>();
+        public List<Contract> _Contracts = new List<Contract>();
         public ObservableCollection<ContractInvitation> Invitations { get; private set; } = new ObservableCollection<ContractInvitation>();
         private readonly ContractController contractController;
 
@@ -58,7 +59,23 @@ namespace ContractApplication
             {
                 Contracts = contract.Data;
                 contractList.ItemsSource = Contracts;
+                _Contracts = Contracts;
             }
+        }
+
+        private void SearchBoxTextChanged(object sender, TextChangedEventArgs e)
+        {
+            LoadFilteredContracts();
+        }
+
+        private void LoadFilteredContracts()
+        {
+            string q = searchBox.Text.Trim();
+
+            _Contracts = Contracts.Where(contract => contract.Title.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            if (q == "") { contractList.ItemsSource = Contracts; }
+            else { contractList.ItemsSource = _Contracts; }
         }
 
         private void LoadInvitations()
@@ -149,7 +166,7 @@ namespace ContractApplication
 
             Invitations.Remove(invitation);
         }
-        
+
         private void settingsButton_Click(object sender, RoutedEventArgs e)
         {
             new UserList().Show();
