@@ -24,7 +24,7 @@ namespace ContractApplication
         {
             _connectionString = new MySqlConnectionStringBuilder
             {
-                Server = "localhost",
+                Server = "127.0.0.1",
                 UserID = "root",
                 Database = "sopimus_db",
                 Password = "",
