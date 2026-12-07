@@ -64,6 +64,16 @@ namespace ContractApplication.Views
 
             LoadContract();
             LoadApprovers();
+
+            this.Activated += (s,e) =>
+            {
+                LoadApprovers();
+                OnPropertyChanged(nameof(Approvers));
+                OnPropertyChanged(nameof(AllApproved));
+                OnPropertyChanged(nameof(InviteDescription));
+                OnPropertyChanged(nameof(CanInviteTenant));
+
+            };
         }
 
         private void LoadContract()
