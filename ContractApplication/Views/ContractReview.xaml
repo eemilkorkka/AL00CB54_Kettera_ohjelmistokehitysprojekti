@@ -230,9 +230,9 @@
 
         <!-- ===== Napit ===== -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="20">
-            <Button Content="Esikatsele" Style="{StaticResource PrimaryButtonStyle}" />
-            <Button Content="Hyväksy" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" />
-            <Button Content="Hylkää" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" />
+            <Button Content="Esikatsele" Style="{StaticResource PrimaryButtonStyle}" Click="Preview_Click" />
+            <Button Content="Hyväksy" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" Click="Accept_Click" />
+            <Button Content="Hylkää" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" Click="Reject_Click" />
         </StackPanel>
     </Grid>
 </Window>

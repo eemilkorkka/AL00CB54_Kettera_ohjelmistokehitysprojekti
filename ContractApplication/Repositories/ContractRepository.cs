@@ -34,39 +34,14 @@ namespace ContractApplication.Repositories.Interfaces
 
         public void Create(string title, int userId, List<ContractBlock> contractBlocks)
         {
+            var now = DateTime.Now;
+
             int contractId = Database.Instance.Query("contract").InsertGetId<int>(new
             {
                 title,
-                userId
+                userId,
+                updatedAt = now
             });
-
-            if (contractBlocks.Count == 0) return;
-
-            string[] columns = new string[] { "contractId", "position", "sourceBlockId", "title", "body", "updatedAt" };
-
-            var rows = contractBlocks.Select((b, i) => new object[]
-            {
-                contractId,
-                i,                  
-                b.SourceBlockId,    
-                b.Title,
-                b.Body,
-                b.UpdatedAt
-            });
-
-            Database.Instance.Query("contract_block").Insert(columns, rows);
-        }
-
-        public void Update(int contractId, string title, List<ContractBlock> contractBlocks)
-        {
-            Database.Instance.Query("contract").Where("id", contractId).Update(new
-            {
-                title,
-                updatedAt = DateTime.Now
-            });
-
-            // Poistetaan olemassa olevat sopimuspalikat
-            Database.Instance.Query("contract_block").Where("contractId", contractId).Delete();
 
             if (contractBlocks.Count == 0) return;
 
@@ -79,7 +54,36 @@ namespace ContractApplication.Repositories.Interfaces
                 b.SourceBlockId,
                 b.Title,
                 b.Body,
-                b.UpdatedAt
+                now
+            });
+
+            Database.Instance.Query("contract_block").Insert(columns, rows);
+        }
+
+        public void Update(int contractId, string title, List<ContractBlock> contractBlocks)
+        {
+            var now = DateTime.Now;
+
+            Database.Instance.Query("contract").Where("id", contractId).Update(new
+            {
+                title,
+                updatedAt = now
+            });
+
+            Database.Instance.Query("contract_block").Where("contractId", contractId).Delete();
+
+            if (contractBlocks.Count == 0) return;
+
+            string[] columns = { "contractId", "position", "sourceBlockId", "title", "body", "updatedAt" };
+
+            var rows = contractBlocks.Select((b, i) => new object[]
+            {
+                contractId,
+                i,
+                b.SourceBlockId,
+                b.Title,
+                b.Body,
+                now
             });
 
             Database.Instance.Query("contract_block").Insert(columns, rows);
@@ -155,6 +159,39 @@ namespace ContractApplication.Repositories.Interfaces
              .GroupBy("c.id")
              .Get<Contract>()
              .ToList();
+        }
+
+        public void AcceptContract(int contractId)
+        {
+            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
+            {
+                approval = ApprovalStatus.Rejected.ToString(),
+                approvalDecidedAt = DateTime.Now
+            });
+        }
+
+        public void RejectContract(int contractId)
+        {
+            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
+            {
+                approval = ApprovalStatus.Approved.ToString(),
+                approvalDecidedAt = DateTime.Now
+            });
+        }
+
+        public List<Contract> GetRentersContracts(int renterId)
+        {
+            return Database.Instance.Query("contract as c")
+                .Join("contract_invitations as ci", join => join
+                    .On("ci.contractId", "c.id")
+                    .Where("ci.isRenter", 1))
+                .LeftJoin("users as u", "u.id", "ci.userId")
+                .Where("ci.userId", renterId)
+                .Select("c.*")
+                .SelectRaw("GROUP_CONCAT(CONCAT_WS(' ', u.firstName, u.lastName) SEPARATOR ', ') AS renter")
+                .GroupBy("c.id")
+                .Get<Contract>()
+                .ToList();
         }
     }
 }

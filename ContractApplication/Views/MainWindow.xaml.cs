@@ -9,13 +9,14 @@ using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Navigation;
 
 namespace ContractApplication
 {
     public partial class MainWindow : Window
     {
-        public List<Contract> Contracts { get; private set; }
+        public List<Contract> Contracts { get; private set; } = new List<Contract>();
         private readonly ContractController contractController;
 
         public MainWindow()
@@ -24,7 +25,7 @@ namespace ContractApplication
             this.DataContext = this;
             contractController= new ContractController();
 
-            var result = contractController.GetAllContracts();
+            var result = Session.Type == UserType.Internal ? contractController.GetAllContracts() : contractController.GetRentersContracts();
 
             if (!result.Success)
             {
@@ -36,6 +37,36 @@ namespace ContractApplication
             if (result is Result<List<Contract>> contract && contract.Data != null)
             {
                 Contracts = contract.Data;
+            }
+        }
+
+        private void ContractList_ItemDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            var item = ItemsControl.ContainerFromElement(contractList, e.OriginalSource as DependencyObject) as ListViewItem;
+
+            if (item?.DataContext is Contract contract)
+            {
+                if (Session.UserId == contract.UserId)
+                {
+                    ContractManagement window = new ContractManagement(contract.Id);
+                    window.Show();
+                    this.Close();
+                }
+                else
+                {
+                    if (Session.Type == UserType.Internal)
+                    {
+                        ContractReview window = new ContractReview(contract.Id);
+                        window.Show();
+                        this.Close();
+                    }
+                    else
+                    {
+                        ExternalContractView window = new ExternalContractView(contract.Id);
+                        window.Show();
+                        this.Close();
+                    }
+                }
             }
         }
 

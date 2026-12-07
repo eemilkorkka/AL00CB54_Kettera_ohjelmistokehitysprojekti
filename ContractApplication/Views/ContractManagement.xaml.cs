@@ -288,7 +288,18 @@ namespace ContractApplication.Views
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
+            MainWindow window = new MainWindow();
+            window.Show();
+            this.Close();
+        }
 
+        private void InviteRenter_Click(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            ContractApprovals window = new ContractApprovals(contractId.Value);
+            window.Show();
         }
     }
 }
