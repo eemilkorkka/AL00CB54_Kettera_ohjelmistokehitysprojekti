@@ -151,5 +151,10 @@ namespace ContractApplication
 
             Invitations.Remove(invitation);
         }
+        
+        private void settingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            new UserList().Show();
+        }
     }
 }
