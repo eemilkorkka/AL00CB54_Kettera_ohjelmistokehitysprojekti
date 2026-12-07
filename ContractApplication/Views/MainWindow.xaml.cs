@@ -1,4 +1,4 @@
-using ContractApplication.Controllers;
+﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
 using SqlKata;
