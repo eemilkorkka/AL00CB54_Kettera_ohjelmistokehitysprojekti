@@ -53,7 +53,8 @@
 
         <!-- Sopimuslista -->
         <ListView Grid.Row="2" Name="contractList" Margin="20,0,20,20"
-                  BorderBrush="#D6D7DA" BorderThickness="1">
+                  BorderBrush="#D6D7DA" BorderThickness="1"
+                  MouseDoubleClick="contractList_MouseDoubleClick">
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Otsikko" Width="500"

@@ -1,10 +1,11 @@
-using System;
-using System.Text;
-using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Controls;
 using ContractApplication.Models;
 using ContractApplication.Views;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Navigation;
 
 namespace ContractApplication
@@ -29,14 +30,16 @@ namespace ContractApplication
 
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
-            var nav = new NavigationWindow
-            {
-                //Content = new CreateContract(),
-                Width = 1280,
-                Height = 800
-            };
-            nav.Show();
+            new ContractManagement().Show();
+        }
 
+
+        private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (contractList.SelectedItem is Contract valittu)
+            {
+                new ContractManagement(valittu.Id).Show();
+            }
         }
     }
 }

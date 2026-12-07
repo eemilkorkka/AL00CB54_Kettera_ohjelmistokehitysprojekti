@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -14,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using ContractApplication.Controllers;
+using ContractApplication.Models;
 
 namespace ContractApplication.Views
 {
@@ -33,12 +33,17 @@ namespace ContractApplication.Views
 
 
             _contractId = contractId;
-            var contract = _Contractcontroller.LoadContract(_contractId);
-            if (contract == null) { MessageBox.Show("Sopimusken avaaminen epäonnistui."); }
+            var tulos = _Contractcontroller.GetContractById(_contractId) as Result<Contract>;
+
+            if (tulos == null || !tulos.Success || tulos.Data == null)
+            {
+                MessageBox.Show("Sopimuksen avaaminen epäonnistui.");
+            }
             else
             {
-                ContractContent.Text = contract.Body;
-                PageTitle.Content = contract.Title;
+                PageTitle.Content = tulos.Data.Title;
+                ContractContent.Text = string.Join("\n\n",
+                    tulos.Data.Blocks.Select(b => $"{b.Title}\n{b.Body}"));
             }
 
 
