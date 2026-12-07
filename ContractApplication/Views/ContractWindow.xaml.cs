@@ -33,6 +33,7 @@ namespace ContractApplication.Views
 
 
             _contractId = contractId;
+
             var tulos = _Contractcontroller.GetContractById(_contractId) as Result<Contract>;
 
             if (tulos == null || !tulos.Success || tulos.Data == null)
@@ -51,10 +52,6 @@ namespace ContractApplication.Views
 
         }
 
-        public ContractWindow()
-        {
-        }
-
         private void LoadComment()
         {
             CommentList.ItemsSource = _commentController.GetForContract(_contractId).Data;
@@ -65,6 +62,11 @@ namespace ContractApplication.Views
         {
             _commentController.Add(_contractId, content);
             LoadComment();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
 
         private void SendCommentButton_Click(object sender, RoutedEventArgs e)

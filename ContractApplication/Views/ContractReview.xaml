@@ -234,5 +234,10 @@
             <Button Content="Hyväksy" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" Click="Accept_Click" />
             <Button Content="Hylkää" Style="{StaticResource SecondaryButtonStyle}" Margin="8 0 0 0" Click="Reject_Click" />
         </StackPanel>
+
+        <Button Grid.Row="3" Content="Takaisin"
+                Style="{StaticResource SecondaryButtonStyle}"
+                HorizontalAlignment="Right" Margin="20"
+                Click="Cancel_Click" />
     </Grid>
 </Window>
