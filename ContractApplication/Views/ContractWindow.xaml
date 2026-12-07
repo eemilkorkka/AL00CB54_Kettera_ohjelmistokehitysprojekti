@@ -15,119 +15,16 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-<<<<<<< HEAD
-        <Border Height="auto"
-                VerticalAlignment="Stretch"
-                BorderThickness="1"
-                BorderBrush="#D6D6D9"
-                Padding="14 0 14 0">
-=======
         <!-- ===== Yläpalkki ===== -->
         <Border Grid.Row="0" BorderBrush="#D6D6D9" BorderThickness="0,0,0,1" Padding="20,16">
->>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
             <Grid>
-                <Label x:Name="PageTitle" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" />
-                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="" />
+                <Label x:Name="PageTitle" VerticalAlignment="Center" HorizontalAlignment="Left"
+                       FontWeight="Bold" FontSize="16" Padding="0"/>
+                <Label x:Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right"
+                       Foreground="#8C8F94" FontSize="12" Padding="0"/>
             </Grid>
         </Border>
 
-<<<<<<< HEAD
-        <Grid Grid.Row="1" Margin="24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="300" />
-            </Grid.ColumnDefinitions>
-
-            <!-- Sopimuksen palikat -->
-            <ListView x:Name="ContractContent"
-                      Grid.Column="0"
-                      BorderBrush="#D6D6D9" BorderThickness="1"
-                      HorizontalContentAlignment="Stretch"
-                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                      ScrollViewer.VerticalScrollBarVisibility="Auto">
-
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem">
-                        <Setter Property="Focusable" Value="False"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="ListViewItem">
-                                    <Border BorderBrush="#E4E4E7" BorderThickness="0,0,0,1"
-                                            Padding="12,10">
-                                        <ContentPresenter/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </ListView.ItemContainerStyle>
-
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Title}"
-                                           FontSize="14" FontWeight="SemiBold"
-                                           Margin="0,0,0,4"/>
-
-                                <Button Content="Kommentoi" Background="Transparent" Foreground="#8C8F94"
-                                        BorderThickness="0" Margin="6,0,0,0" Click="SetCommentId_Click" />
-                            </StackPanel>
-                            <TextBlock Text="{Binding Body}"
-                                       FontSize="13" Foreground="#5A5A5A"
-                                       TextWrapping="Wrap"/>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-
-            <!-- Kommentit: lista ylhäällä, syöttökenttä aina alhaalla -->
-            <Grid Grid.Column="2">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <ListBox x:Name="CommentList" Grid.Row="0"
-                         BorderBrush="#D6D6D9" BorderThickness="1"
-                         HorizontalContentAlignment="Stretch"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="0,0,0,6">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding AuthorName}" FontWeight="Bold" Margin="0,0,8,0" />
-                                    <TextBlock Text="{Binding BlockName}" FontWeight="Bold" />
-                                </StackPanel>
-
-                                <TextBlock Text="{Binding AuthorType}" FontWeight="Light"/>
-                                <TextBlock Text="{Binding Body}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-
-                <Grid Grid.Row="1" Margin="0,10,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBox x:Name="NewCommentBox" Grid.Column="0"
-                             MinHeight="30" MaxHeight="90"
-                             TextWrapping="Wrap" AcceptsReturn="True"
-                             VerticalContentAlignment="Center"
-                             VerticalScrollBarVisibility="Auto"
-                             Margin="0,0,8,0"/>
-
-                    <Button x:Name="SendCommentButton" Grid.Column="1"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Content="Lähetä" VerticalAlignment="Bottom"
-                            Click="SendCommentButton_Click"/>
-                </Grid>
-            </Grid>
-=======
         <!-- ===== Sisältö ===== -->
         <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
@@ -136,15 +33,50 @@
                 <ColumnDefinition Width="1*" MinWidth="260" />
             </Grid.ColumnDefinitions>
 
-            <!-- Sopimusteksti -->
-            <Border Grid.Column="0" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="6" Padding="12">
-                <TextBox x:Name="ContractContent"
-                         BorderThickness="0"
-                         Background="Transparent"
-                         TextWrapping="Wrap"
-                         IsReadOnly="True"
-                         VerticalScrollBarVisibility="Auto"
-                         VerticalContentAlignment="Top" />
+            <!-- Sopimuksen palikat -->
+            <Border Grid.Column="0" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="6">
+                <ListView x:Name="ContractContent"
+                          BorderThickness="0"
+                          Background="Transparent"
+                          HorizontalContentAlignment="Stretch"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <Border BorderBrush="#E4E4E7" BorderThickness="0,0,0,1"
+                                                Padding="12,10">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="14" FontWeight="SemiBold"
+                                               Margin="0,0,0,4"/>
+                                    <Button Content="Kommentoi"
+                                            Background="Transparent" Foreground="#8C8F94"
+                                            BorderThickness="0" Margin="6,0,0,0"
+                                            Click="SetCommentId_Click"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Body}"
+                                           FontSize="13" Foreground="#5A5A5A"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
             </Border>
 
             <!-- Kommentit -->
@@ -168,9 +100,13 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="0,0,0,12">
-                                    <TextBlock Text="{Binding AuthorName}" FontWeight="SemiBold" FontSize="13" />
-                                    <TextBlock Text="{Binding AuthorType}" FontSize="11" Foreground="#8C8F94" />
-                                    <TextBlock Text="{Binding Body}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding AuthorName}" FontWeight="SemiBold" FontSize="13"/>
+                                        <TextBlock Text="{Binding BlockName, StringFormat=' · {0}'}"
+                                                   FontSize="13" Foreground="#8C8F94"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AuthorType}" FontSize="11" Foreground="#8C8F94"/>
+                                    <TextBlock Text="{Binding Body}" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -193,7 +129,6 @@
                     </StackPanel>
                 </Grid>
             </Border>
->>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
         </Grid>
 
         <!-- ===== Takaisin ===== -->
