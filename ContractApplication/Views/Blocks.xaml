@@ -97,6 +97,7 @@
                     <Button Name="newBlockButton" Content="Uusi palikka" Style="{StaticResource PrimaryButtonStyle}" Click="newBlockButton_Click" />
                     <Button Name="copyButton" Content="Kopioi valittu" Style="{StaticResource SecondaryButtonStyle}" Margin="12 0 0 0" Click="copyButton_Click" />
                     <Button Name="editButton" Content="Muokkaa" Style="{StaticResource SecondaryButtonStyle}" Margin="12 0 0 0" Click="editButton_Click" />
+                    <Button Name="backButton" Content="Takaisin" Style="{StaticResource SecondaryButtonStyle}" Margin="12 0 0 0" Click="backButton_Click" />
                 </StackPanel>
                 
                 <Border Grid.Row="1" BorderBrush="#D6D6D9" BorderThickness="1" CornerRadius="4">

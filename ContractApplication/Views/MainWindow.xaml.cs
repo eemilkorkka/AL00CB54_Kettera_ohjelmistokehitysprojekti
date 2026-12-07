@@ -1,4 +1,4 @@
-using ContractApplication.Controllers;
+﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
 using SqlKata;
@@ -37,6 +37,12 @@ namespace ContractApplication
 
             LoadContracts();
             LoadInvitations();
+
+            this.Activated += (s, e) =>
+            {
+                LoadContracts();
+                LoadInvitations();
+            };
         }
 
         private void LoadContracts()
@@ -53,6 +59,7 @@ namespace ContractApplication
             if (result is Result<List<Contract>> contract && contract.Data != null)
             {
                 Contracts = contract.Data;
+                contractList.ItemsSource = Contracts;
             }
         }
 
@@ -72,6 +79,8 @@ namespace ContractApplication
 
             if (invitationsResult is Result<List<ContractInvitation>> invites && invites.Data != null)
             {
+                Invitations.Clear();
+
                 foreach (var invite in invites.Data)
                 {
                     Invitations.Add(invite);
@@ -89,7 +98,6 @@ namespace ContractApplication
                 {
                     ContractManagement window = new ContractManagement(contract.Id);
                     window.Show();
-                    this.Close();
                 }
                 else
                 {
@@ -97,13 +105,11 @@ namespace ContractApplication
                     {
                         ContractReview window = new ContractReview(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                     else
                     {
                         ExternalContractView window = new ExternalContractView(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                 }
             }
@@ -114,14 +120,6 @@ namespace ContractApplication
             new ContractManagement().Show();
         }
 
-
-        private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (contractList.SelectedItem is Contract valittu)
-            {
-                new ContractManagement(valittu.Id).Show();
-            }
-        }
 
         private void Accept_Invitation_Click(object sender, RoutedEventArgs e)
         {
