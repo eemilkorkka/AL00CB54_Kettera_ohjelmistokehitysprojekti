@@ -51,6 +51,10 @@ namespace ContractApplication.Views
 
         }
 
+        public ContractWindow()
+        {
+        }
+
         private void LoadComment()
         {
             CommentList.ItemsSource = _commentController.GetForContract(_contractId).Data;
