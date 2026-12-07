@@ -78,5 +78,45 @@ namespace ContractApplication.Views
             if (approversResult is Result<List<Approver>> approvers && approvers.Data != null)
                 Approvers = approvers.Data;
         }
+
+        private void Preview_Click(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            ContractWindow window = new ContractWindow(contractId.Value);
+            window.Show();
+            this.Close();
+        }
+
+        private void Accept_Click(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            var result = contractController.ApproveContract(contractId.Value);
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error ?? "Jokin meni pieleen sopimusta hyväksyessä", "Virhe",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+        }
+
+        private void Reject_Click(object sender, RoutedEventArgs e)
+        {
+            if (!contractId.HasValue)
+                return;
+
+            var result = contractController.RejectContract(contractId.Value);
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error ?? "Jokin meni pieleen sopimusta hylätessä", "Virhe",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+        }
     }
 }

@@ -43,11 +43,6 @@ namespace ContractApplication
                 MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (Session.Type == UserType.External)
-            {
-                new Views.ExternalContractView().Show();
-            }
-
 
             this.Close();
         }

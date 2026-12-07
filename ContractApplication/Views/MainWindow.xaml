@@ -58,6 +58,14 @@
         <ListView Grid.Row="2" Name="contractList" Margin="20,0,20,20"
           ItemsSource="{Binding Contracts}"
           BorderBrush="#D6D7DA" BorderThickness="1">
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <EventSetter Event="MouseDoubleClick" Handler="ContractList_ItemDoubleClick"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Otsikko" Width="400"
@@ -71,6 +79,5 @@
                 </GridView>
             </ListView.View>
         </ListView>
-
     </Grid>
 </Window>

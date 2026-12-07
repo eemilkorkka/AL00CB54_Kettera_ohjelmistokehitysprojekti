@@ -2,6 +2,8 @@
 using ContractApplication.Repositories;
 using ContractApplication.Repositories.Interfaces;
 using System.Diagnostics;
+using System.Diagnostics.Contracts;
+using Contract = ContractApplication.Models.Contract;
 
 namespace ContractApplication.Controllers
 {
@@ -26,6 +28,23 @@ namespace ContractApplication.Controllers
                     return new Result(false, "Sopimusta ei löytynyt.");
 
                 return new Result<Contract>(contract, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Sopimuksen haku epäonnistui.");
+            }
+        }
+
+        public Result GetRentersContracts()
+        {
+            try
+            {
+                if (!Session.UserId.HasValue)
+                    return new Result(false, "Kirjaudu sisään!");
+
+                var contracts = contractRepository.GetRentersContracts(Session.UserId.Value);
+                return new Result<List<Contract>>(contracts, true);
             }
             catch (Exception ex)
             {
@@ -144,6 +163,34 @@ namespace ContractApplication.Controllers
             {
                 Debug.WriteLine(ex.Message);
                 return new Result(false, "Tapahtui virhe käyttäjiä hakiessa.");
+            }
+        }
+
+        public Result ApproveContract(int contractId)
+        {
+            try
+            {
+                contractRepository.AcceptContract(contractId);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe sopimusta hyväksyessä.");
+            }
+        }
+
+        public Result RejectContract(int contractId)
+        {
+            try
+            {
+                contractRepository.RejectContract(contractId);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe sopimusta hylätessä.");
             }
         }
     }

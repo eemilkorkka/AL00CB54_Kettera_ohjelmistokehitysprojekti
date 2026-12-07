@@ -117,6 +117,7 @@ namespace ContractApplication.Views
                 return false;
             }
         }
+
         private void Invite_Renter_Click(object sender, RoutedEventArgs e)
         {
             if (!contractId.HasValue)
