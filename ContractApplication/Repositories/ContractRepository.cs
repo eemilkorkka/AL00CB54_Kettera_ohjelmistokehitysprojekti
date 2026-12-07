@@ -106,7 +106,7 @@ namespace ContractApplication.Repositories.Interfaces
         {
             Database.Instance.Query("contract").Where("id", contractId).Update(new
             {
-                status = contractStatus
+                status = contractStatus.ToString()
             });
         }
 
@@ -176,20 +176,26 @@ namespace ContractApplication.Repositories.Interfaces
 
         public void AcceptContract(int contractId)
         {
-            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
-            {
-                approval = ApprovalStatus.Approved.ToString(),
-                approvalDecidedAt = DateTime.Now
-            });
+            Database.Instance.Query("contract_invitations")
+                .Where("contractId", contractId)
+                .Where("userId", Session.UserId)
+                .Update(new
+                {
+                    approval = ApprovalStatus.Approved.ToString(),
+                    approvalDecidedAt = DateTime.Now
+                });
         }
 
         public void RejectContract(int contractId)
         {
-            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
-            {
-                approval = ApprovalStatus.Rejected.ToString(),
-                approvalDecidedAt = DateTime.Now
-            });
+            Database.Instance.Query("contract_invitations")
+                .Where("contractId", contractId)
+                .Where("userId", Session.UserId)
+                .Update(new
+                {
+                    approval = ApprovalStatus.Rejected.ToString(),
+                    approvalDecidedAt = DateTime.Now
+                });
         }
 
         public List<Contract> GetRentersContracts(int renterId)

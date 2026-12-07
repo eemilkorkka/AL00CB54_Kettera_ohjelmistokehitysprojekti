@@ -76,7 +76,10 @@ namespace ContractApplication.Views
             }
 
             if (approversResult is Result<List<Approver>> approvers && approvers.Data != null)
+            {
                 Approvers = approvers.Data;
+                blockPalette.ItemsSource = Approvers;
+            }
         }
 
         private void Preview_Click(object sender, RoutedEventArgs e)
@@ -102,11 +105,9 @@ namespace ContractApplication.Views
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-        }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
+            LoadApprovers();
+            MessageBox.Show("Sopimus hyväksytty.", "Hyväksytty", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void Reject_Click(object sender, RoutedEventArgs e)
@@ -122,6 +123,9 @@ namespace ContractApplication.Views
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
+            LoadApprovers();
+            MessageBox.Show("Sopimus hylätty.", "Hylätty", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

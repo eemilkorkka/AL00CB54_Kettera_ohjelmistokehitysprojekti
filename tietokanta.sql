@@ -113,7 +113,7 @@ INSERT INTO users (firstName, lastName, email, username, password, role, type) V
  'Stakeholder', 'External');
  
  INSERT INTO users (firstName, lastName, email, username, password, role, type) VALUES
-('Maija', 'Meikäläinen', 'maijameikalainen@example.com	', 'maijameikalainen',
+('Maija', 'Meikäläinen', 'maijameikalainen@example.com', 'maijameikalainen',
  '$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW',
  'Member', 'Internal');
 

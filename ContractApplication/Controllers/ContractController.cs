@@ -171,6 +171,12 @@ namespace ContractApplication.Controllers
             try
             {
                 contractRepository.AcceptContract(contractId);
+
+                var approvers = contractRepository.GetApproversByContractId(contractId);
+
+                if (approvers.Any() && approvers.All(a => a.ApprovalStatus == ApprovalStatus.Approved))
+                    contractRepository.UpdateStatus(contractId, ContractStatus.Approved);
+
                 return new Result(true);
             }
             catch (Exception ex)
@@ -185,6 +191,7 @@ namespace ContractApplication.Controllers
             try
             {
                 contractRepository.RejectContract(contractId);
+                contractRepository.UpdateStatus(contractId, ContractStatus.Rejected);
                 return new Result(true);
             }
             catch (Exception ex)
