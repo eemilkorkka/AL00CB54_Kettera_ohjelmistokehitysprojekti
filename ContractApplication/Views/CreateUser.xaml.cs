@@ -25,6 +25,7 @@ namespace ContractApplication.Views
         public CreateUser()
         {
             InitializeComponent();
+            loggedInUserInfo.Content = Session.Display();
 
             userController = new UserController();
         }

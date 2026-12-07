@@ -1,17 +1,11 @@
 ﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
-using SqlKata;
-using SqlKata.Compilers;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Navigation;
+
 namespace ContractApplication
 {
     public partial class MainWindow : Window
@@ -25,6 +19,8 @@ namespace ContractApplication
         {
             InitializeComponent();
             this.DataContext = this;
+            loggedInUserInfo.Text = Session.Display();
+
             contractController = new ContractController();
 
             if (!Session.UserId.HasValue)
@@ -80,6 +76,9 @@ namespace ContractApplication
 
         private void LoadInvitations()
         {
+            if (!Session.UserId.HasValue)
+                return;
+
             var invitationsResult = contractController.GetContractInvitationsByUserId(Session.UserId.Value);
 
             if (!invitationsResult.Success)
@@ -120,7 +119,7 @@ namespace ContractApplication
                     }
                     else
                     {
-                        ExternalContractView window = new ExternalContractView(contract.Id);
+                        ContractWindow window = new ContractWindow(contract.Id);
                         window.Show();
                     }
                 }
@@ -130,8 +129,8 @@ namespace ContractApplication
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
             new ContractManagement().Show();
+            this.Close();
         }
-
 
         private void Accept_Invitation_Click(object sender, RoutedEventArgs e)
         {

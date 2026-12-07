@@ -24,7 +24,7 @@ namespace ContractApplication.Controllers
             return new Result<List<Comment>>(comments, true);
         }
 
-        public Result Add(int contractId, string body)
+        public Result Add(int contractId, string body, int? contractBlockId)
         {
             if (Session.UserId == null)
                 return new Result(false, "Et ole kirjautunut sisään.");
@@ -32,7 +32,7 @@ namespace ContractApplication.Controllers
             if (string.IsNullOrWhiteSpace(body))
                 return new Result(false, "Kommentti ei voi olla tyhjä.");
 
-            commentRepository.AddComment(body, Session.UserId.Value, contractId);
+            commentRepository.AddComment(body, Session.UserId.Value, contractId, contractBlockId);
             return new Result(true);
         }
     }

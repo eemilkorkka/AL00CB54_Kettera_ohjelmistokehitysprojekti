@@ -25,14 +25,19 @@ namespace ContractApplication.Views
 
         private ContractController _Contractcontroller = new ContractController();
         private CommentController _commentController = new CommentController();
+        private Contract Contract { get; set; }
         private int _contractId;
+        private int? _selectedBlockId;
 
         public ContractWindow(int contractId)
         {
             InitializeComponent();
-
+            loggedInUserInfo.Content = Session.Display();
 
             _contractId = contractId;
+<<<<<<< HEAD
+            LoadContract();
+=======
 
             var tulos = _Contractcontroller.GetContractById(_contractId) as Result<Contract>;
 
@@ -48,19 +53,61 @@ namespace ContractApplication.Views
             }
 
 
+>>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
             LoadComment();
-
         }
 
+<<<<<<< HEAD
+        private void LoadContract()
+        {
+            var result = _Contractcontroller.GetContractById(_contractId);
+
+            if (!result.Success)
+            {
+                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (result is Result<Contract> contract && contract.Data != null)
+            {
+                Contract = contract.Data;
+                PageTitle.Content = Contract.Title;
+                ContractContent.ItemsSource = Contract.Blocks;
+            }
+        }
+
+=======
+>>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
         private void LoadComment()
         {
-            CommentList.ItemsSource = _commentController.GetForContract(_contractId).Data;
+            var result = _commentController.GetForContract(_contractId);
+
+            if (!result.Success || result.Data == null)
+            {
+                CommentList.ItemsSource = null;
+                NewCommentBox.Clear();
+                return;
+            }
+
+            var comments = result.Data;
+
+            foreach (var comment in comments)
+            {
+                if (comment.ContractBlockId.HasValue)
+                {
+                    var block = Contract?.Blocks.FirstOrDefault(b => b.Id == comment.ContractBlockId.Value);
+                    comment.BlockName = block?.Title;
+                }
+            }
+
+            CommentList.ItemsSource = comments;
             NewCommentBox.Clear();
         }
 
         public void postComment(string content)
         {
-            _commentController.Add(_contractId, content);
+            _commentController.Add(_contractId, content, _selectedBlockId);
+            _selectedBlockId = null;
             LoadComment();
         }
 
@@ -76,7 +123,15 @@ namespace ContractApplication.Views
             if (c == "") { MessageBox.Show("Et voi lähettää tyhjää kommenttia."); }
             else { postComment(c); }
 
+        }
 
+        private void SetCommentId_Click(object sender, RoutedEventArgs e)
+        {
+            if ((sender as Button)?.DataContext is not ContractBlock block)
+                return;
+
+            _selectedBlockId = block.Id;
+            NewCommentBox.Focus();
         }
     }
 }
