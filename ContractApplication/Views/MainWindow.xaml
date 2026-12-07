@@ -53,6 +53,11 @@
                     Style="{StaticResource PrimaryButtonStyle}"
                     VerticalAlignment="Bottom"
                     Click="newContractButton_Click"/>
+            <Button Name="settingsButton" Content="Asetukset"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    VerticalAlignment="Bottom"
+                    Margin="12,0,0,0"
+                    Click="settingsButton_Click"/>
 
         </StackPanel>
 
