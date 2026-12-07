@@ -135,8 +135,8 @@ INSERT INTO block (id, categoryId, title, body, createdAt, updatedAt) VALUES
 
 -- Sopimukset
 INSERT INTO contract (id, title, body, userId, status) VALUES
-(1, 'Vuokrasopimus – Koivukatu 12 A 4', '', 1, 'pending'),
-(2, 'Liikehuoneisto – Kauppakatu 3', '', 1, 'completed');
+(1, 'Vuokrasopimus – Koivukatu 12 A 4', '', 1, 'inReview'),
+(2, 'Liikehuoneisto – Kauppakatu 3', '', 1, 'approved');
 
 -- Sopimukseen 1 kootut palikat
 INSERT INTO contract_block (contractId, position, sourceBlockId, title, body) VALUES
