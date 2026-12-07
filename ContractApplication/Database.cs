@@ -24,11 +24,11 @@ namespace ContractApplication
         {
             _connectionString = new MySqlConnectionStringBuilder
             {
-                Server = Environment.GetEnvironmentVariable("SOPIMUS_DB_SERVER") ?? "localhost",
-                Port = uint.TryParse(Environment.GetEnvironmentVariable("SOPIMUS_DB_PORT"), out var port) ? port : 3306,
-                UserID = Environment.GetEnvironmentVariable("SOPIMUS_DB_USER") ?? "root",
-                Password = Environment.GetEnvironmentVariable("SOPIMUS_DB_PASSWORD") ?? "",
+                Server = "172.27.47.183",
+                UserID = "root",
                 Database = "sopimus_db",
+                Password = "",
+                Port = 3307,
             }.ConnectionString;
         }
 
