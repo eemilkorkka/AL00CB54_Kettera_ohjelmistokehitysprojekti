@@ -167,7 +167,7 @@
                            VerticalAlignment="Center"/>
                             <Button Content="+ Uusi palikka"
                         Style="{StaticResource RowLinkButton}"
-                        HorizontalAlignment="Right"
+                        HorizontalAlignment="Right" Click="Button_Click_1"
                         />
                         </Grid>
                     </Border>
@@ -275,7 +275,7 @@
                     Click="Save_Draft" />
             <Button Content="Esikatsele"
                     Style="{StaticResource SecondaryButtonStyle}"
-                    Margin="0,0,10,0" />
+                    Margin="0,0,10,0" Click="Button_Click" />
             <Button Name="Invite"
                     Content="Kutsu tarkastajat"
                     Style="{StaticResource SecondaryButtonStyle}"

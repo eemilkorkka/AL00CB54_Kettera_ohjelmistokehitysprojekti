@@ -11,7 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Navigation;
-
+using System.Windows.Input;
 namespace ContractApplication
 {
     public partial class MainWindow : Window

@@ -50,6 +50,7 @@ namespace ContractApplication.Views
 
         public EditBlock(int blockId)
         {
+            InitializeComponent();
             this.blockId = blockId;
             isContractBlock = false;
             loggedInUserInfo.Content = Session.Display();
@@ -63,12 +64,13 @@ namespace ContractApplication.Views
                 BlockToEdit = blockToEdit;
             }
 
-            InitializeComponent();
+            
             this.DataContext = this;
         }
 
         public EditBlock(ContractBlock contractBlock)
         {
+            InitializeComponent();
             blockId = contractBlock.Id;
             isContractBlock = true;
             ContractBlockToEdit = contractBlock;
@@ -85,7 +87,7 @@ namespace ContractApplication.Views
                 }
             }
 
-            InitializeComponent();
+            
             this.DataContext = this;
         }
 

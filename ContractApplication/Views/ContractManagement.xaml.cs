@@ -286,6 +286,26 @@ namespace ContractApplication.Views
                 ContractBlocks[i].Position = i;
         }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (contractId == null)
+            {
+                MessageBox.Show("Tallenna sopimus ensin, niin voit avata esikatselun.");
+                return;
+            }
+
+            new ContractWindow(contractId.Value).Show();
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            var ikkuna = new BlockCreation();
+            ikkuna.ShowDialog();
+
+            LoadBlocks();
+            FilterBlocksByCategory(SelectedCategoryId);
+        }
+
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             MainWindow window = new MainWindow();
