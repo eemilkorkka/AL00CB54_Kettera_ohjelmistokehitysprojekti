@@ -32,7 +32,7 @@ namespace ContractApplication.Controllers
             if (string.IsNullOrWhiteSpace(body))
                 return new Result(false, "Kommentti ei voi olla tyhjä.");
 
-            commentRepository.Create(body, Session.UserId.Value, contractId);
+            commentRepository.AddComment(body, Session.UserId.Value, contractId);
             return new Result(true);
         }
     }

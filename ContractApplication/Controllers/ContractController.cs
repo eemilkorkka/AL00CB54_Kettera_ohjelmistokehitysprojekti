@@ -7,8 +7,8 @@ namespace ContractApplication.Controllers
 {
     internal class ContractController
     {
-        private ContractRepository contractRepository;
-        private UserRepository userRepository;
+        private readonly ContractRepository contractRepository;
+        private readonly UserRepository userRepository;
 
         public ContractController()
         {

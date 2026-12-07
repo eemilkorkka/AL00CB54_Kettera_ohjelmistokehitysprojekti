@@ -98,4 +98,3 @@ CREATE TABLE `comment` (
 -- Luodaan testi käyttäjä, jonka käyttäjänimi on test_admin ja salasana on admin123. Raakatekstin sijaan salasanat kirjataan hash-arvoina, jotka generoidaan
 -- Bcrypt algoritmia käyttäen
 INSERT INTO users (firstName, lastName, username, password, role, type) VALUES ("Matti", "Meikäläinen", "test_admin", "$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW", "admin", "internal");
-
