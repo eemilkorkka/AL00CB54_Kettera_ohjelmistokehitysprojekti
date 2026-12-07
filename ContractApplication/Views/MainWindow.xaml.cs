@@ -102,6 +102,7 @@ namespace ContractApplication
                 {
                     ContractManagement window = new ContractManagement(contract.Id);
                     window.Show();
+                    this.Close();
                 }
                 else
                 {
