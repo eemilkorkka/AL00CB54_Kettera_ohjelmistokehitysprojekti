@@ -71,8 +71,8 @@ namespace ContractApplication.Controllers
         {
             try
             {
-                contractRepository.Create(title, userId, contractBlocks);
-                return new Result(true);
+                var createdContract = contractRepository.Create(title, userId, contractBlocks);
+                return new Result<Contract>(createdContract, true);
             }
             catch (Exception ex)
             {
@@ -191,6 +191,48 @@ namespace ContractApplication.Controllers
             {
                 Debug.WriteLine(ex.Message);
                 return new Result(false, "Tapahtui virhe sopimusta hylätessä.");
+            }
+        }
+
+        public Result AcceptInvitation(int invitationId)
+        {
+            try
+            {
+                contractRepository.AcceptInvitation(invitationId);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe kutsua hyväksyessä.");
+            }
+        }
+
+        public Result RejectInvitation(int invitationId)
+        {
+            try
+            {
+                contractRepository.RejectInvitation(invitationId);
+                return new Result(true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe kutsua hylätessä.");
+            }
+        }
+
+        public Result GetContractInvitationsByUserId(int userId)
+        {
+            try
+            {
+                var invitations = contractRepository.GetInvitationsByUserId(userId);
+                return new Result<List<ContractInvitation>>(invitations, true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new Result(false, "Tapahtui virhe sopimuskutsuja hakiessa.");
             }
         }
     }

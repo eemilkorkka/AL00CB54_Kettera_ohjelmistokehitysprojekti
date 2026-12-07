@@ -277,7 +277,15 @@ namespace ContractApplication.Views
                 return;
             }
             else
+            {
+                if (result is Result<Contract> contract && contract.Data != null)
+                {
+                    contractId = contract.Data.Id;
+                }
+
                 MessageBox.Show("Sopimus luotu onnistuneesti!", "Sopimus luotu", MessageBoxButton.OK);
+            }
+             
         }
 
         private void Renumber()
