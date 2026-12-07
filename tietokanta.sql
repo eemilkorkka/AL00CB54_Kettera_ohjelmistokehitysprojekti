@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 CREATE TABLE `contract` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL,
+  `body` TEXT COMMENT 'Content of the post',
   `userId` INT NOT NULL COMMENT 'Creator',
   `status` ENUM('draft', 'inReview', 'approved', 'rejected') NOT NULL DEFAULT 'draft',
   `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
