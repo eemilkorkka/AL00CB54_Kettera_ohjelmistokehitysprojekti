@@ -1,31 +1,42 @@
+using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
+using SqlKata;
+using SqlKata.Compilers;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Navigation;
 
 namespace ContractApplication
 {
     public partial class MainWindow : Window
     {
+        public List<Contract> Contracts { get; private set; }
+        private readonly ContractController contractController;
+
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = this;
+            contractController= new ContractController();
 
-            var lista = new List<Contract>
+            var result = contractController.GetAllContracts();
+
+            if (!result.Success)
             {
-                new Contract { Id = 1, Title = "Vuokrasopimus — Koivukatu 12 A 4",
-                                Status = ContractStatus.Draft, CreatedAt = new DateTime(2026, 11, 3) },
+                MessageBox.Show(result.Error ?? "Tapahtui virhe sopimuksia hakiessa.", "Virhe",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
-                new Contract { Id = 2, Title = "Liikehuoneisto — Kauppakatu 3",
-                                Status = ContractStatus.InReview, CreatedAt = new DateTime(2026, 11, 2) }
-            };
-
-            contractList.ItemsSource = lista;
+            if (result is Result<List<Contract>> contract && contract.Data != null)
+            {
+                Contracts = contract.Data;
+            }
         }
 
         private void newContractButton_Click(object sender, RoutedEventArgs e)
