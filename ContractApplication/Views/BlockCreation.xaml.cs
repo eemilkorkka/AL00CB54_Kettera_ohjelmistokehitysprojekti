@@ -10,10 +10,10 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class BlockCreation : Window
     {
-        private CategoryService categoryService = new CategoryService();
+        private readonly CategoryService categoryService = new CategoryService();
         public List<Category> Categories { get; private set; } = new List<Category>();
         public int SelectedCategory { get; set; }
-        private BlockController blockController = new BlockController();
+        private readonly BlockController blockController = new BlockController();
         private int? blockIdToCopy;
 
         public BlockCreation()

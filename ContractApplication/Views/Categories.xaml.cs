@@ -17,8 +17,8 @@ namespace ContractApplication.Views
     public partial class Categories : Window
     {
         public ObservableCollection<Category> CategoryItems { get; }
-        private CategoryController categoryController;
-        private CategoryService categoryService;
+        private readonly CategoryController categoryController;
+        private readonly CategoryService categoryService;
 
         public Categories()
         {

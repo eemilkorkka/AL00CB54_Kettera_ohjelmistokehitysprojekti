@@ -24,13 +24,13 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class Blocks : Window, INotifyPropertyChanged
     {
-        private CategoryService categoryService;
+        private readonly CategoryService categoryService;
         private List<Category> categories = new List<Category>();
 
         private List<Block> allBlocks = new List<Block>();
         private List<Block> blocksToDisplay = new List<Block>();
-        private Block selectedBlock = null;
-        private BlockController blockController;
+        private Block? selectedBlock = null;
+        private readonly BlockController blockController;
         private int selectedCategoryIndex = 0;
 
         public int SelectedCategoryIndex
@@ -85,7 +85,7 @@ namespace ContractApplication.Views
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public Blocks()
         {
@@ -162,6 +162,9 @@ namespace ContractApplication.Views
 
         private void copyButton_Click(object sender, RoutedEventArgs e)
         {
+            if (selectedBlock == null)
+                return;
+
             BlockCreation window = new BlockCreation(selectedBlock.Id);
             window.Show();
             this.Close();
@@ -169,6 +172,9 @@ namespace ContractApplication.Views
 
         private void editButton_Click(object sender, RoutedEventArgs e)
         {
+            if (selectedBlock == null)
+                return;
+
             EditBlock window = new EditBlock(selectedBlock.Id);
             window.Show();
             this.Close();

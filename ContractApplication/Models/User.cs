@@ -21,15 +21,16 @@ namespace ContractApplication.Models
 
     public class User
     {
-
         public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string? Email { get; set; } 
         public string Username { get; set; }
-        public string PasswordHash { get; set; }
+        public string? PasswordHash { get; set; }
         public Role Role { get; set; }
         public UserType Type { get; set; }
+
+        public string FullName => $"{FirstName} {LastName}";
 
         public User() { }
 
@@ -44,5 +45,11 @@ namespace ContractApplication.Models
             Role = role;
             Type = type;
         }
+    }
+
+    public class UserWithInvitation : User
+    {
+        public bool IsReviewer { get; set; }
+        public bool IsApprover { get; set; }
     }
 }

@@ -19,7 +19,7 @@
          Padding="14 0 14 0">
             <Grid>
                 <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="{Binding BlockToEdit.Title}" />
-                <Label VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Admin ● Ylläpitäjä" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" />
             </Grid>
         </Border>
         <Border 
@@ -48,7 +48,7 @@
 
                 <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,16">
                     <Label Content="Palikan nimi" Margin="-2,0,0,0" />
-                    <TextBox Name="blockName" Text="{Binding BlockToEdit.Title}" Style="{StaticResource RoundedTextBoxStyle}"/>
+                    <TextBox Name="blockName" Text="{Binding DisplayTitle}" Style="{StaticResource RoundedTextBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Margin="16,0,0,16">
                     <Label Content="Kategoria" Margin="-2,0,0,0" />
@@ -67,7 +67,7 @@
                     <Label Content="Sisältö" Margin="-2,0,0,0" />
                     <TextBox
                         Height="70"
-                        Text="{Binding BlockToEdit.Body}" 
+                        Text="{Binding DisplayBody}" 
                         Name="body" 
                         TextWrapping="Wrap" 
                         AcceptsReturn="True" 

@@ -12,19 +12,48 @@ namespace ContractApplication.Views
     /// </summary>
     public partial class EditBlock : Window
     {
-        private BlockController blockController;
-        private CategoryService categoryService;
+        private BlockController blockController = new BlockController();
+        private CategoryService categoryService = new CategoryService();
         public List<Category> Categories { get; private set; }
         public int SelectedCategory { get; set; }
         public Block? BlockToEdit { get; private set; }
+        public ContractBlock? ContractBlockToEdit { get; private set; }
+
         private int blockId;
+        private bool isContractBlock = false;
+
+        #region UI bindingia varten
+        public string? DisplayTitle
+        {
+            get => isContractBlock && ContractBlockToEdit != null ? ContractBlockToEdit.Title : BlockToEdit?.Title;
+            set
+            {
+                if (isContractBlock && ContractBlockToEdit != null)
+                    ContractBlockToEdit.Title = value;
+                else if (BlockToEdit != null)
+                    BlockToEdit.Title = value;
+            }
+        }
+
+        public string? DisplayBody
+        {
+            get => isContractBlock && ContractBlockToEdit != null ? ContractBlockToEdit.Body : BlockToEdit?.Body;
+            set
+            {
+                if (isContractBlock && ContractBlockToEdit != null)
+                    ContractBlockToEdit.Body = value;
+                else if (BlockToEdit != null)
+                    BlockToEdit.Body = value;
+            }
+        }
+        #endregion
 
         public EditBlock(int blockId)
         {
-            blockController = new BlockController();
             this.blockId = blockId;
+            isContractBlock = false;
+            loggedInUserInfo.Content = Session.Display();
 
-            categoryService = new CategoryService();
             Categories = categoryService.LoadCategories();
             var blockToEdit = LoadBlockData(blockId);
 
@@ -32,6 +61,28 @@ namespace ContractApplication.Views
             {
                 SelectedCategory = blockToEdit.CategoryId;
                 BlockToEdit = blockToEdit;
+            }
+
+            InitializeComponent();
+            this.DataContext = this;
+        }
+
+        public EditBlock(ContractBlock contractBlock)
+        {
+            blockId = contractBlock.Id;
+            isContractBlock = true;
+            ContractBlockToEdit = contractBlock;
+            loggedInUserInfo.Content = Session.Display();
+
+            Categories = categoryService.LoadCategories();
+
+            if (contractBlock.SourceBlockId.HasValue)
+            {
+                var blockData = LoadBlockData(contractBlock.SourceBlockId.Value);
+                if (blockData != null)
+                {
+                    SelectedCategory = blockData.CategoryId;
+                }
             }
 
             InitializeComponent();
@@ -58,28 +109,44 @@ namespace ContractApplication.Views
 
         public void Save_Click(object sender, RoutedEventArgs e)
         {
-            var result = blockController.EditBlock(blockId, blockName.Text, body.Text, SelectedCategory);
-
-            if (!result.Success)
+            if (isContractBlock && ContractBlockToEdit != null)
             {
-                MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
+                ContractBlockToEdit.Title = blockName.Text;
+                ContractBlockToEdit.Body = body.Text;
+                ContractBlockToEdit.UpdatedAt = DateTime.Now;
+                this.Close();
             }
+            else if (!isContractBlock && BlockToEdit != null)
+            {
+                var result = blockController.EditBlock(blockId, blockName.Text, body.Text, SelectedCategory);
 
-            this.Close();
+                if (!result.Success)
+                {
+                    MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                this.Close();
+            }
         }
 
         public void Copy_Click(object sender, RoutedEventArgs e)
         {
-            BlockCreation blockCopyWindow = new BlockCreation(blockId);
-            blockCopyWindow.Show();
-            this.Close();
+            if (!isContractBlock && BlockToEdit != null)
+            {
+                BlockCreation blockCopyWindow = new BlockCreation(blockId);
+                blockCopyWindow.Show();
+                this.Close();
+            }
         }
 
         public void Cancel_Click(object sender, RoutedEventArgs e)
         {
-            Blocks window = new Blocks();
-            window.Show();
+            if (!isContractBlock)
+            {
+                Blocks window = new Blocks();
+                window.Show();
+            }
             this.Close();
         }
     }
