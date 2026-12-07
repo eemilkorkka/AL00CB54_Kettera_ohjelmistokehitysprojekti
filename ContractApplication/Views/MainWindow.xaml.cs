@@ -101,7 +101,7 @@ namespace ContractApplication
                     }
                     else
                     {
-                        ExternalContractView window = new ExternalContractView(contract.Id);
+                        ContractWindow window = new ContractWindow(contract.Id);
                         window.Show();
                         this.Close();
                     }
@@ -112,8 +112,8 @@ namespace ContractApplication
         private void newContractButton_Click(object sender, RoutedEventArgs e)
         {
             new ContractManagement().Show();
+            this.Close();
         }
-
 
         private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

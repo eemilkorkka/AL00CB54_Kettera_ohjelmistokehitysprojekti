@@ -19,6 +19,7 @@ namespace ContractApplication.Repositories
                     "c.body",
                     "c.userId",
                     "c.contractId",
+                    "c.contractBlockId",
                     "c.createdAt",
                     "u.type as AuthorType"
                 )
@@ -29,13 +30,14 @@ namespace ContractApplication.Repositories
                 .ToList();
         }
 
-        public void AddComment(string Content, int UserId, int ContractId)
+        public void AddComment(string content, int userId, int contractId, int? contractBlockId)
         {
             Database.Instance.Query("comment").Insert(new
             {
-                body = Content,
-                userId = UserId,
-                contractId = ContractId
+                body = content,
+                userId,
+                contractId,
+                contractBlockId
             });
         }
     }
