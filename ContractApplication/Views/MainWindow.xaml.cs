@@ -17,6 +17,7 @@ namespace ContractApplication
     public partial class MainWindow : Window
     {
         public List<Contract> Contracts { get; private set; } = new List<Contract>();
+        public List<Contract> _Contracts = new List<Contract>();
         public ObservableCollection<ContractInvitation> Invitations { get; private set; } = new ObservableCollection<ContractInvitation>();
         private readonly ContractController contractController;
 
@@ -35,6 +36,12 @@ namespace ContractApplication
 
             LoadContracts();
             LoadInvitations();
+
+            this.Activated += (s, e) =>
+            {
+                LoadContracts();
+                LoadInvitations();
+            };
         }
 
         private void LoadContracts()
@@ -51,7 +58,24 @@ namespace ContractApplication
             if (result is Result<List<Contract>> contract && contract.Data != null)
             {
                 Contracts = contract.Data;
+                contractList.ItemsSource = Contracts;
+                _Contracts = Contracts;
             }
+        }
+
+        private void SearchBoxTextChanged(object sender, TextChangedEventArgs e)
+        {
+            LoadFilteredContracts();
+        }
+
+        private void LoadFilteredContracts()
+        {
+            string q = searchBox.Text.Trim();
+
+            _Contracts = Contracts.Where(contract => contract.Title.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            if (q == "") { contractList.ItemsSource = Contracts; }
+            else { contractList.ItemsSource = _Contracts; }
         }
 
         private void LoadInvitations()
@@ -67,6 +91,8 @@ namespace ContractApplication
 
             if (invitationsResult is Result<List<ContractInvitation>> invites && invites.Data != null)
             {
+                Invitations.Clear();
+
                 foreach (var invite in invites.Data)
                 {
                     Invitations.Add(invite);
@@ -84,7 +110,6 @@ namespace ContractApplication
                 {
                     ContractManagement window = new ContractManagement(contract.Id);
                     window.Show();
-                    this.Close();
                 }
                 else
                 {
@@ -92,13 +117,11 @@ namespace ContractApplication
                     {
                         ContractReview window = new ContractReview(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                     else
                     {
                         ExternalContractView window = new ExternalContractView(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                 }
             }
@@ -109,14 +132,6 @@ namespace ContractApplication
             new ContractManagement().Show();
         }
 
-
-        private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (contractList.SelectedItem is Contract valittu)
-            {
-                new ContractManagement(valittu.Id).Show();
-            }
-        }
 
         private void Accept_Invitation_Click(object sender, RoutedEventArgs e)
         {
@@ -151,7 +166,7 @@ namespace ContractApplication
 
             Invitations.Remove(invitation);
         }
-        
+
         private void settingsButton_Click(object sender, RoutedEventArgs e)
         {
             new UserList().Show();
