@@ -14,6 +14,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -79,5 +81,37 @@
                 </GridView>
             </ListView.View>
         </ListView>
+
+        <TextBlock Grid.Row="3" Text="Kutsut" FontSize="14" FontWeight="SemiBold"
+                   Margin="20,0,20,8"/>
+
+        <!-- Kutsut: lista -->
+        <ListView Grid.Row="4" Name="invitationList" Margin="20,0,20,20"
+          ItemsSource="{Binding Invitations}"
+          BorderBrush="#D6D7DA" BorderThickness="1"
+          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Sopimus" Width="700"
+                            DisplayMemberBinding="{Binding ContractTitle}"/>
+                    <GridViewColumn Header="" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Hyväksy"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,3" Margin="0,0,8,0"/>
+                                    <Button Content="Hylkää"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="12,3"
+                                    />
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
     </Grid>
 </Window>
+
