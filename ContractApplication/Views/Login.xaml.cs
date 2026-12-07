@@ -1,4 +1,5 @@
 ﻿using ContractApplication.Controllers;
+using ContractApplication.Models;
 using ContractApplication.Repositories;
 using ContractApplication.Repositories.Interfaces;
 using System;
@@ -14,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using ContractApplication.Models;
 
 
 namespace ContractApplication
@@ -41,6 +43,11 @@ namespace ContractApplication
                 MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            if (Session.Type == UserType.External)
+            {
+                new Views.ExternalContractView().Show();
+            }
+
 
             this.Close();
         }
