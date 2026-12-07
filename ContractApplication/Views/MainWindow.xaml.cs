@@ -18,12 +18,12 @@ namespace ContractApplication
             var lista = new List<Contract>
             {
                 new Contract { Id = 1, Title = "Vuokrasopimus — Koivukatu 12 A 4",
-                               Customer = "Anna Korhonen", Status = "Luonnos",
-                               Updated = new DateTime(2026, 11, 3) },
+                               Status = 1,
+                               CreatedAt = new DateTime(2026, 11, 3) },
 
                 new Contract { Id = 2, Title = "Liikehuoneisto — Kauppakatu 3",
-                               Customer = "Kahvila Puro Oy", Status = "Sisäisessä hyväksynnässä",
-                               Updated = new DateTime(2026, 11, 2) }
+                               Status = 2,
+                               CreatedAt = new DateTime(2026, 11, 2) }
             };
 
             contractList.ItemsSource = lista;
