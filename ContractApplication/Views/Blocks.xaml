@@ -23,7 +23,7 @@
          Padding="14 0 14 0">
             <Grid>
                 <Label VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Left" FontSize="16" Content="Vuokrasopimuspalikat" />
-                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="Maija Meikäläinen ● Sisäinen käyttäjä" />
+                <Label Name="loggedInUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8C8F94" FontSize="12" Content="" />
             </Grid>
         </Border>
         

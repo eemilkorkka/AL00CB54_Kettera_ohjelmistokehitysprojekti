@@ -56,6 +56,9 @@ namespace ContractApplication
 
         private void LoadInvitations()
         {
+            if (!Session.UserId.HasValue)
+                return;
+
             var invitationsResult = contractController.GetContractInvitationsByUserId(Session.UserId.Value);
 
             if (!invitationsResult.Success)
@@ -151,7 +154,7 @@ namespace ContractApplication
 
             Invitations.Remove(invitation);
         }
-        
+
         private void settingsButton_Click(object sender, RoutedEventArgs e)
         {
             new UserList().Show();

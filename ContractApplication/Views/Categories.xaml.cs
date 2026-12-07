@@ -24,7 +24,8 @@ namespace ContractApplication.Views
         {
             InitializeComponent();
             DataContext = this;
-            
+            loggedInUserInfo.Content = Session.Display();
+
             CategoryItems = new ObservableCollection<Category>();
             categoryController = new CategoryController();
             categoryService = new CategoryService();

@@ -18,13 +18,16 @@ namespace ContractApplication.Views
 
         public BlockCreation()
         {
-            InitializeWindow(null);
+            InitializeWindow(null); 
+            loggedInUserInfo.Content = Session.Display();
+
         }
 
         public BlockCreation(int blockIdToCopy)
         {
             this.blockIdToCopy = blockIdToCopy;
             InitializeWindow(blockIdToCopy);
+            loggedInUserInfo.Content = Session.Display();
         }
 
         private void InitializeWindow(int? blockIdToCopy)
