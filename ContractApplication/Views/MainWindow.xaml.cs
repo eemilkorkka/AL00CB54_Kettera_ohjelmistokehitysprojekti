@@ -1,12 +1,15 @@
-using System;
-using System.Text;
-using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Controls;
+using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
+using SqlKata;
+using SqlKata.Compilers;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Navigation;
-using ContractApplication.Controllers;
 
 namespace ContractApplication
 {

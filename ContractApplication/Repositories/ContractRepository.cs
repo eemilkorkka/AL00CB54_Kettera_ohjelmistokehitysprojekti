@@ -151,7 +151,7 @@ namespace ContractApplication.Repositories.Interfaces
                  .Where("ci.isRenter", 1))
              .LeftJoin("users as u", "u.id", "ci.userId")
              .Select("c.*")
-             .SelectRaw("GROUP_CONCAT(CONCAT(u.firstName, ' ', u.lastName) SEPARATOR ', ') AS renterNames")
+             .SelectRaw("GROUP_CONCAT(CONCAT(u.firstName, ' ', u.lastName) SEPARATOR ', ') AS renter")
              .GroupBy("c.id")
              .Get<Contract>()
              .ToList();
