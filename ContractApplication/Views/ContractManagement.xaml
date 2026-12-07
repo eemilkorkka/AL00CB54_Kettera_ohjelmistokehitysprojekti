@@ -120,7 +120,7 @@
                     <TextBox Name="contractName"
                              Style="{StaticResource ContractNameBox}"
                              MaxLength="120"
-                             Text="Vuokrasopimus — Koivukatu 12 A 4"/>
+                             Text="{Binding Contract.Title}" />
                     <TextBlock Name="contractNameError"
                                Text="Anna sopimukselle nimi."
                                FontSize="11" Foreground="#B3261E"
@@ -279,8 +279,14 @@
             <Button Name="Invite"
                     Content="Kutsu tarkastajat"
                     Style="{StaticResource SecondaryButtonStyle}"
+                    Margin="0,0,10,0"
                     Click="Invite_Reviewers"
                     />
+            <Button Name="Cancel"
+                Content="Peruuta"
+                Style="{StaticResource SecondaryButtonStyle}"
+                Click="Cancel_Click"
+            />
         </StackPanel>
 
     </Grid>

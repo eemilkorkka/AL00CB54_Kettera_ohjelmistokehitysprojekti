@@ -111,6 +111,11 @@ INSERT INTO users (firstName, lastName, email, username, password, role, type) V
 ('Virpi', 'Vuokralainen', 'virpi@example.com', 'virpi',
  '$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW',
  'Stakeholder', 'External');
+ 
+ INSERT INTO users (firstName, lastName, email, username, password, role, type) VALUES
+('Maija', 'Meikäläinen', 'maijameikalainen@example.com	', 'maijameikalainen',
+ '$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW',
+ 'Member', 'Internal');
 
 -- Palikkakategoriat
 INSERT INTO contract_block_category (id, name) VALUES
@@ -140,13 +145,13 @@ INSERT INTO contract (id, title, body, userId, status) VALUES
 
 -- Sopimukseen 1 kootut palikat
 INSERT INTO contract_block (contractId, position, sourceBlockId, title, body) VALUES
-(1, 1, 1, '1 § Vuokrakohde',
+(1, 0, 1, '1 § Vuokrakohde',
  'Vuokranantaja vuokraa vuokralaiselle osoitteessa Koivukatu 12 A 4, 15100 Lahti sijaitsevan 42 m² huoneiston.'),
-(1, 2, 2, '2 § Vuokra-aika',
+(1, 1, 2, '2 § Vuokra-aika',
  'Vuokrasuhde alkaa 1.1.2027 ja on voimassa toistaiseksi. Irtisanomisaika on vuokralaiselle yksi kuukausi ja vuokranantajalle kolme kuukautta.'),
-(1, 3, 3, '3 § Vuokra ja maksaminen',
+(1, 2, 3, '3 § Vuokra ja maksaminen',
  'Kuukausivuokra on 780 euroa. Vuokra maksetaan kuukauden 5. päivään mennessä vuokranantajan ilmoittamalle tilille.'),
-(1, 4, 4, '4 § Vakuus',
+(1, 3, 4, '4 § Vakuus',
  'Vuokralainen maksaa ennen vuokrasuhteen alkamista yhden kuukauden vuokraa vastaavan vakuuden.');
 
 -- Vuokralainen kutsuttu sopimukseen 1

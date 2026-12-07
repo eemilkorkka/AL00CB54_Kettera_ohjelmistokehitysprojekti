@@ -1,8 +1,8 @@
-
-﻿using ContractApplication.Controllers;
-using ContractApplication.Models;
+﻿﻿using ContractApplication.Models;
 using ContractApplication.Repositories.Interfaces;
+using SqlKata;
 using SqlKata.Execution;
+
 
 namespace ContractApplication.Repositories.Interfaces
 {
@@ -141,6 +141,20 @@ namespace ContractApplication.Repositories.Interfaces
                 .Where("ci.isApprover", true)
                 .Get<Approver>()
                 .ToList();
+        }
+
+        public List<Contract> GetAll()
+        {
+            return Database.Instance.Query("contract as c")
+             .LeftJoin("contract_invitations as ci", join => join
+                 .On("ci.contractId", "c.id")
+                 .Where("ci.isRenter", 1))
+             .LeftJoin("users as u", "u.id", "ci.userId")
+             .Select("c.*")
+             .SelectRaw("GROUP_CONCAT(CONCAT(u.firstName, ' ', u.lastName) SEPARATOR ', ') AS renter")
+             .GroupBy("c.id")
+             .Get<Contract>()
+             .ToList();
         }
     }
 }

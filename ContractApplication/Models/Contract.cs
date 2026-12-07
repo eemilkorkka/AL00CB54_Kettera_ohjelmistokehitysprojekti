@@ -42,11 +42,12 @@ namespace ContractApplication.Models
         public DateTime UpdatedAt { get; set; }
 
         public List<ContractBlock> Blocks { get; set; } = new List<ContractBlock>();
+        public string Renter { get; set; }
 
         public Contract() { }
 
         public Contract(int id, string title, int userId, ContractStatus status, List<ContractBlock> contractBlocks,
-                        DateTime createdAt, DateTime updatedAt)
+                        DateTime createdAt, DateTime updatedAt, string? renter = "")
         {
             Id = id;
             Title = title;
@@ -55,6 +56,7 @@ namespace ContractApplication.Models
             Blocks = contractBlocks;
             CreatedAt = createdAt;
             UpdatedAt = updatedAt;
+            Renter = renter;
         }
     }
 }

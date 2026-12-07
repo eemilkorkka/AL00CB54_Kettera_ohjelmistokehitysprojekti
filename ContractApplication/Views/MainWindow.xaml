@@ -3,10 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:ContractApplication.Converters"
         xmlns:local="clr-namespace:ContractApplication"
         mc:Ignorable="d"
         Title="Vuokrasopimukset" Height="650" Width="1100">
-
+    <Window.Resources>
+        <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter" />
+    </Window.Resources>
     <Grid Background="White">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -53,16 +56,18 @@
 
         <!-- Sopimuslista -->
         <ListView Grid.Row="2" Name="contractList" Margin="20,0,20,20"
-                  BorderBrush="#D6D7DA" BorderThickness="1"
-                  MouseDoubleClick="contractList_MouseDoubleClick">
+          ItemsSource="{Binding Contracts}"
+          BorderBrush="#D6D7DA" BorderThickness="1">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Otsikko" Width="500"
-                        DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Otsikko" Width="400"
+                            DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Vuokralainen" Width="250"
+                            DisplayMemberBinding="{Binding Renter}"/>
                     <GridViewColumn Header="Tila" Width="200"
-                        DisplayMemberBinding="{Binding Status}"/>
+                            DisplayMemberBinding="{Binding Status}"/>
                     <GridViewColumn Header="Päivitetty" Width="140"
-                        DisplayMemberBinding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}"/>
+                            DisplayMemberBinding="{Binding UpdatedAt, StringFormat=dd.MM.yyyy}"/>
                 </GridView>
             </ListView.View>
         </ListView>
