@@ -299,7 +299,11 @@ namespace ContractApplication.Views
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            new BlockCreation().Show();
+            var ikkuna = new BlockCreation();
+            ikkuna.ShowDialog();
+
+            LoadBlocks();
+            FilterBlocksByCategory(SelectedCategoryId);
         }
     }
 }
