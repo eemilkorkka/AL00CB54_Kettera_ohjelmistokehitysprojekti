@@ -83,5 +83,10 @@ namespace ContractApplication
                 new ContractManagement(valittu.Id).Show();
             }
         }
+
+        private void settingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            new UserList().Show();
+        }
     }
 }
