@@ -48,6 +48,11 @@ namespace ContractApplication.Views
             commentList.ItemsSource = tulos.Data;
         }
 
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
         private void sendButton_Click(object sender, RoutedEventArgs e)
         {
             var tulos = commentController.Add(contractId, commentBox.Text);

@@ -64,6 +64,16 @@ namespace ContractApplication.Views
 
             LoadContract();
             LoadApprovers();
+
+            this.Activated += (s,e) =>
+            {
+                LoadApprovers();
+                OnPropertyChanged(nameof(Approvers));
+                OnPropertyChanged(nameof(AllApproved));
+                OnPropertyChanged(nameof(InviteDescription));
+                OnPropertyChanged(nameof(CanInviteTenant));
+
+            };
         }
 
         private void LoadContract()
@@ -154,6 +164,11 @@ namespace ContractApplication.Views
             {
                 MessageBox.Show("Vuokralainen kutsuttu onnistuneesti.", "Vuokralainen kutsuttu", MessageBoxButton.OK);
             }
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
 
         protected void OnPropertyChanged(string? propertyName = null)

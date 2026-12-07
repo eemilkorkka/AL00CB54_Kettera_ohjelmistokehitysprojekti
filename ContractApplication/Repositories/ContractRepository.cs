@@ -178,7 +178,7 @@ namespace ContractApplication.Repositories.Interfaces
         {
             Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
             {
-                approval = ApprovalStatus.Rejected.ToString(),
+                approval = ApprovalStatus.Approved.ToString(),
                 approvalDecidedAt = DateTime.Now
             });
         }
@@ -187,7 +187,7 @@ namespace ContractApplication.Repositories.Interfaces
         {
             Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
             {
-                approval = ApprovalStatus.Approved.ToString(),
+                approval = ApprovalStatus.Rejected.ToString(),
                 approvalDecidedAt = DateTime.Now
             });
         }

@@ -104,6 +104,11 @@ namespace ContractApplication.Views
             }
         }
 
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
         private void Reject_Click(object sender, RoutedEventArgs e)
         {
             if (!contractId.HasValue)

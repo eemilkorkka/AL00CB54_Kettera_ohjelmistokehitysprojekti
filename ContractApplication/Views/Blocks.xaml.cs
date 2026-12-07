@@ -179,5 +179,10 @@ namespace ContractApplication.Views
             window.Show();
             this.Close();
         }
+
+        private void backButton_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
     }
 }
