@@ -33,9 +33,7 @@ CREATE TABLE IF NOT EXISTS `contract_block_category` (
 -- Palikka templatet
 CREATE TABLE IF NOT EXISTS `block` (
   `id` INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-  `category` VARCHAR(255) NOT NULL,
-  `contract_id` INT NOT NULL,
-  `category_id` INT NOT NULL,
+  `categoryId` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `body` TEXT COMMENT 'Content of the block',
   `originalBlockId` INT NULL,
@@ -85,4 +83,3 @@ CREATE TABLE IF NOT EXISTS `comment` (
 -- Luodaan testi käyttäjä, jonka käyttäjänimi on test_admin ja salasana on admin123. Raakatekstin sijaan salasanat kirjataan hash-arvoina, jotka generoidaan
 -- Bcrypt algoritmia käyttäen
 INSERT INTO users (firstName, lastName, username, password, role, type) VALUES ("Matti", "Meikäläinen", "test_admin", "$2a$12$2v4CeAzUERBxFPpHKkzQX.Swrw8UKF2kPj.5VWPD4J3Xlo4wT5CMW", "admin", "internal");
-
