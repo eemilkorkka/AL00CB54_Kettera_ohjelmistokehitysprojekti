@@ -35,10 +35,29 @@ namespace ContractApplication.Views
             loggedInUserInfo.Content = Session.Display();
 
             _contractId = contractId;
+<<<<<<< HEAD
             LoadContract();
+=======
+
+            var tulos = _Contractcontroller.GetContractById(_contractId) as Result<Contract>;
+
+            if (tulos == null || !tulos.Success || tulos.Data == null)
+            {
+                MessageBox.Show("Sopimuksen avaaminen epäonnistui.");
+            }
+            else
+            {
+                PageTitle.Content = tulos.Data.Title;
+                ContractContent.Text = string.Join("\n\n",
+                    tulos.Data.Blocks.Select(b => $"{b.Title}\n{b.Body}"));
+            }
+
+
+>>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
             LoadComment();
         }
 
+<<<<<<< HEAD
         private void LoadContract()
         {
             var result = _Contractcontroller.GetContractById(_contractId);
@@ -57,6 +76,8 @@ namespace ContractApplication.Views
             }
         }
 
+=======
+>>>>>>> 22a448e6a50f99e75fa2334a6fca7176026e11fb
         private void LoadComment()
         {
             var result = _commentController.GetForContract(_contractId);
@@ -88,6 +109,11 @@ namespace ContractApplication.Views
             _commentController.Add(_contractId, content, _selectedBlockId);
             _selectedBlockId = null;
             LoadComment();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
 
         private void SendCommentButton_Click(object sender, RoutedEventArgs e)

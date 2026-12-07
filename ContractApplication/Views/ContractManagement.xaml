@@ -282,6 +282,7 @@
                     Margin="0,0,10,0"
                     Click="Invite_Reviewers"
                     />
+            
             <Button Name="InviteRenter"
                 Content="Kutsu vuokralainen"
                 Style="{StaticResource SecondaryButtonStyle}"

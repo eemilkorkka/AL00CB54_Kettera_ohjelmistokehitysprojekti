@@ -47,6 +47,11 @@ namespace ContractApplication.Views
                 MessageBox.Show(result.Error, "Virhe", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            else
+            {
+                MessageBox.Show("Käyttäjä luotu onnistuneesti. Voit poistua", "Onnistui", MessageBoxButton.OK, MessageBoxImage.Information);
+                this.Close();
+            }
         }
     }
 }

@@ -1,17 +1,11 @@
-using ContractApplication.Controllers;
+﻿using ContractApplication.Controllers;
 using ContractApplication.Models;
 using ContractApplication.Views;
-using SqlKata;
-using SqlKata.Compilers;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Navigation;
+
 namespace ContractApplication
 {
     public partial class MainWindow : Window
@@ -37,6 +31,12 @@ namespace ContractApplication
 
             LoadContracts();
             LoadInvitations();
+
+            this.Activated += (s, e) =>
+            {
+                LoadContracts();
+                LoadInvitations();
+            };
         }
 
         private void LoadContracts()
@@ -53,6 +53,7 @@ namespace ContractApplication
             if (result is Result<List<Contract>> contract && contract.Data != null)
             {
                 Contracts = contract.Data;
+                contractList.ItemsSource = Contracts;
             }
         }
 
@@ -72,6 +73,8 @@ namespace ContractApplication
 
             if (invitationsResult is Result<List<ContractInvitation>> invites && invites.Data != null)
             {
+                Invitations.Clear();
+
                 foreach (var invite in invites.Data)
                 {
                     Invitations.Add(invite);
@@ -89,7 +92,6 @@ namespace ContractApplication
                 {
                     ContractManagement window = new ContractManagement(contract.Id);
                     window.Show();
-                    this.Close();
                 }
                 else
                 {
@@ -97,13 +99,11 @@ namespace ContractApplication
                     {
                         ContractReview window = new ContractReview(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                     else
                     {
                         ContractWindow window = new ContractWindow(contract.Id);
                         window.Show();
-                        this.Close();
                     }
                 }
             }
@@ -113,14 +113,6 @@ namespace ContractApplication
         {
             new ContractManagement().Show();
             this.Close();
-        }
-
-        private void contractList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (contractList.SelectedItem is Contract valittu)
-            {
-                new ContractManagement(valittu.Id).Show();
-            }
         }
 
         private void Accept_Invitation_Click(object sender, RoutedEventArgs e)
