@@ -183,7 +183,7 @@ namespace ContractApplication.Repositories.Interfaces
 
         public void AcceptContract(int contractId)
         {
-            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
+            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Where("contractId", contractId).Update(new
             {
                 approval = ApprovalStatus.Approved.ToString(),
                 approvalDecidedAt = DateTime.Now
@@ -192,7 +192,7 @@ namespace ContractApplication.Repositories.Interfaces
 
         public void RejectContract(int contractId)
         {
-            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Update(new
+            Database.Instance.Query("contract_invitations as ci").Where("userId", Session.UserId).Where("contractId", contractId).Update(new
             {
                 approval = ApprovalStatus.Rejected.ToString(),
                 approvalDecidedAt = DateTime.Now

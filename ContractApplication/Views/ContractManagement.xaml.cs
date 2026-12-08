@@ -182,6 +182,12 @@ namespace ContractApplication.Views
 
             int oldPos = contractBlock.Position;
             int newPos = contractBlock.Position - 1;
+
+            if (oldPos == 0)
+            {
+                newPos = ContractBlocks.Count - 1;
+            }
+
             ContractBlocks.Move(oldPos, newPos);
             Renumber();
         }
@@ -193,6 +199,12 @@ namespace ContractApplication.Views
 
             int oldPos = contractBlock.Position;
             int newPos = contractBlock.Position + 1;
+
+            if (oldPos == ContractBlocks.Count - 1)
+            {
+                newPos = 0;
+            }
+
             ContractBlocks.Move(oldPos, newPos);
             Renumber();
         }

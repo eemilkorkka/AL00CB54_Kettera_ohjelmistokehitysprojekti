@@ -103,6 +103,10 @@ namespace ContractApplication.Views
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            else
+            {
+                MessageBox.Show("Sopimus hyväksytty onnistuneesti!", "Sopimus hyväksytty", MessageBoxButton.OK);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
@@ -122,6 +126,10 @@ namespace ContractApplication.Views
                 MessageBox.Show(result.Error ?? "Jokin meni pieleen sopimusta hylätessä", "Virhe",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
+            }
+            else
+            {
+                MessageBox.Show("Sopimus hylätty onnistuneesti!", "Sopimus hylätty", MessageBoxButton.OK);
             }
         }
     }
